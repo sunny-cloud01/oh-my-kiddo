@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  fetchAll, questions, stagesFromLabels, lintEntry, commentTags, gitShow, snapshot, renderStatus,
+  fetchAll, questions, stagesFromLabels, lintEntry, commentTags, approvedAfterCheck, gitShow, snapshot, renderStatus,
   ENTRIES, REG, STATUS_FILE, OPEN_STATUSES, HANDOFF_LABEL, STATUSES,
 } from './lib.mjs';
 
@@ -91,7 +91,7 @@ for (const q of qs) {
   if (q.status === '完成') {
     const tags = commentTags(q);
     if (!tags.includes('核对')) errs.push(`${t}：完成了，但没有 [核对] 记录`);
-    if (!tags.includes('决定')) errs.push(`${t}：完成了，但没有 [决定] 记录`);
+    if (!approvedAfterCheck(q)) errs.push(`${t}：完成了，但最后一次 [核对] 之后没有 [决定]`);
   }
 }
 

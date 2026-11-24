@@ -160,11 +160,18 @@ export function commentTags(q) {
   return q.comments.map((c) => (c.body.match(/^## \[(.+?)\]/) || [])[1]).filter(Boolean);
 }
 
-// 最后一个 [问题] 之后没有 [决定]，就算还在等你回答
+// 最后一个 [问题] 之后没有 [决定] 或 [经验]，就算还在等你回答
 export function hasOpenQuestion(q) {
   const tags = commentTags(q);
   const lastQ = tags.lastIndexOf('问题');
-  return lastQ !== -1 && tags.lastIndexOf('决定') < lastQ;
+  return lastQ !== -1 && Math.max(tags.lastIndexOf('决定'), tags.lastIndexOf('经验')) < lastQ;
+}
+
+// 完成的门槛：最后一次 [核对] 之后，你给过 [决定]
+export function approvedAfterCheck(q) {
+  const tags = commentTags(q);
+  const lastCheck = tags.lastIndexOf('核对');
+  return lastCheck !== -1 && tags.lastIndexOf('决定') > lastCheck;
 }
 
 export function lastHandoff(issues) {

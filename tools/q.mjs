@@ -2,7 +2,7 @@
 // GitHub Issues 唯一的写入口（相当于 provital 的 pnpm work）。用法：node tools/q.mjs help
 import fs from 'node:fs';
 import {
-  gh, repo, fetchAll, questions, findQ, nextId, handoffIssue, commentTags, hasOpenQuestion, lastHandoff,
+  gh, repo, fetchAll, questions, findQ, nextId, handoffIssue, commentTags, hasOpenQuestion, approvedAfterCheck, lastHandoff,
   lintEntry, comment, issueBody, stageLabel, layerLabels, stagesFromLabels,
   STATUSES, FLOW, BACKWARD, OPEN_STATUSES, MINE_LABEL,
 } from './lib.mjs';
@@ -109,7 +109,7 @@ try {
       if (to === '完成') {
         const tags = commentTags(q);
         if (!tags.includes('核对')) throw new Error('还没有 [核对]：先派独立子代理核对出处');
-        if (!tags.includes('决定')) throw new Error('还没有 [决定]：要你说「行」才算完成');
+        if (!approvedAfterCheck(q)) throw new Error('最后一次 [核对] 之后还没有 [决定]：要你看过核对结果、说「行」才算完成');
       }
       post(q.number, comment('备注', `状态：${q.status} → ${to}${why ? `。理由：${why}` : ''}`));
       relabel(q.number, q.status, to);
