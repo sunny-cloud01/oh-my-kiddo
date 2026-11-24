@@ -1,0 +1,257 @@
+// 共用：读写 GitHub Issues、条目格式检查、进度看板。只用 Node 自带模块 + gh 命令行。
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const REG = path.join(ROOT, 'registry.json');
+export const ENTRIES = path.join(ROOT, 'entries');
+export const STATUS_FILE = path.join(ROOT, 'STATUS.md');
+
+export const STATUSES = ['待办', '问你', '起草', '核对', '完成', '合并', '搁置'];
+export const OPEN_STATUSES = ['待办', '问你', '起草', '核对'];
+export const ACTIVE = ['问你', '起草', '核对'];
+// 允许的状态变化。合并、搁置用各自的命令。
+export const FLOW = {
+  待办: ['问你', '起草'],
+  问你: ['起草'],
+  起草: ['核对', '问你'],
+  核对: ['完成', '起草'],
+  完成: ['起草'],
+  搁置: ['待办'],
+  合并: [],
+};
+// 往回走必须写理由
+export const BACKWARD = new Set(['起草>问你', '核对>起草', '完成>起草', '搁置>待办']);
+export const TAGS = ['经验', '起草', '核对', '问题', '决定', '交接', '备注'];
+export const LAYER_LABELS = { '①': '层:① 红线', '②': '层:② 原则', '③': '层:③ 经验' };
+export const HANDOFF_LABEL = '元:交接';
+export const MINE_LABEL = '你提过';
+export const ID_RE = /^(Q\d{3}) (.+)$/;
+
+export function repo() {
+  if (process.env.GITHUB_REPOSITORY) return process.env.GITHUB_REPOSITORY;
+  const url = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: ROOT }).toString().trim();
+  const m = url.match(/github\.com[:/](.+?)(\.git)?$/);
+  if (!m) throw new Error(`看不懂 origin 地址：${url}`);
+  return m[1];
+}
+
+// 用仓库主人的账号调 gh，不改本机的默认账号（默认账号留给别的项目）
+let TOKEN = null;
+function ownerToken() {
+  if (process.env.GITHUB_ACTIONS) return process.env.GH_TOKEN;
+  if (TOKEN) return TOKEN;
+  const owner = repo().split('/')[0];
+  try {
+    TOKEN = execFileSync('gh', ['auth', 'token', '--hostname', 'github.com', '--user', owner], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    throw new Error(`本机 gh 没登录 ${owner}。先跑：gh auth login --hostname github.com --git-protocol https --web（浏览器里登 ${owner}），再 gh auth switch 切回原来的默认账号`);
+  }
+  return TOKEN;
+}
+
+export function gh(args) {
+  return execFileSync('gh', args, {
+    cwd: ROOT,
+    stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 64 << 20,
+    env: { ...process.env, GH_TOKEN: ownerToken() },
+  }).toString();
+}
+
+export function today() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export function stageLabel(n, name) {
+  return `关卡:${String(n).padStart(2, '0')} ${name}`;
+}
+
+export function layerLabels(layer) {
+  return Object.entries(LAYER_LABELS).filter(([k]) => layer.includes(k)).map(([, v]) => v);
+}
+
+export function issueBody({ stage, stageName, layer, hints, refs }) {
+  return [
+    `**关卡**：第 ${stage} 关 ${stageName}`,
+    `**层**：${layer}`,
+    `**可能的出处（未核实）**：${hints}`,
+    `**原书 / 样例**：${refs}`,
+    '',
+    '条目写好后放在仓库 `entries/` 下，文件名就是这个问题的编号。讨论用评论，每条评论第一行写标签：`## [经验]` `[起草]` `[核对]` `[问题]` `[决定]` `[备注]`。',
+  ].join('\n');
+}
+
+export function comment(tag, text) {
+  if (!TAGS.includes(tag)) throw new Error(`标签只能是：${TAGS.join(' / ')}`);
+  const t = String(text || '').trim();
+  if (!t) throw new Error('内容不能为空');
+  return `## [${tag}] ${today()}\n\n${t}`;
+}
+
+export function stagesFromLabels() {
+  const names = JSON.parse(gh(['label', 'list', '-R', repo(), '--limit', '200', '--json', 'name']) || '[]').map((x) => x.name);
+  const stages = {};
+  for (const n of names) {
+    const m = n.match(/^关卡:(\d+) (.+)$/);
+    if (m) stages[Number(m[1])] = m[2];
+  }
+  return stages;
+}
+
+const QUERY = `query($owner:String!,$name:String!,$endCursor:String){repository(owner:$owner,name:$name){issues(first:50,after:$endCursor,orderBy:{field:CREATED_AT,direction:ASC}){pageInfo{hasNextPage endCursor} nodes{number title state stateReason labels(first:30){nodes{name}} comments(last:100){nodes{body createdAt}}}}}}`;
+
+// 拉下全部 issue，整理成统一结构
+export function fetchAll() {
+  const [owner, name] = repo().split('/');
+  const out = gh(['api', 'graphql', '--paginate', '-F', `owner=${owner}`, '-F', `name=${name}`, '-f', `query=${QUERY}`, '--jq', '.data.repository.issues.nodes[] | @json']);
+  const issues = out.split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((n) => {
+    const labels = n.labels.nodes.map((x) => x.name);
+    const m = n.title.match(ID_RE);
+    const statusLabels = labels.filter((l) => l.startsWith('状态:'));
+    const stageL = labels.filter((l) => l.startsWith('关卡:'));
+    return {
+      number: n.number,
+      title: n.title,
+      id: m ? m[1] : null,
+      q: m ? m[2] : n.title,
+      open: n.state === 'OPEN',
+      stateReason: n.stateReason,
+      labels,
+      statusLabels,
+      status: statusLabels.length === 1 ? statusLabels[0].slice(3) : null,
+      stageLabels: stageL,
+      stage: stageL.length === 1 ? Number(stageL[0].match(/^关卡:(\d+)/)[1]) : null,
+      layers: Object.keys(LAYER_LABELS).filter((k) => labels.includes(LAYER_LABELS[k])),
+      mine: labels.includes(MINE_LABEL),
+      isHandoff: labels.includes(HANDOFF_LABEL),
+      comments: n.comments.nodes,
+    };
+  });
+  return issues;
+}
+
+export function questions(issues) {
+  return issues.filter((i) => i.id).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+export function findQ(issues, id) {
+  const q = issues.find((i) => i.id === id);
+  if (!q) throw new Error(`没有 ${id}`);
+  return q;
+}
+
+export function handoffIssue(issues) {
+  const h = issues.filter((i) => i.isHandoff);
+  if (h.length !== 1) throw new Error(`带「${HANDOFF_LABEL}」标签的 issue 应该正好一个，现在 ${h.length} 个`);
+  return h[0];
+}
+
+export function nextId(issues) {
+  const max = Math.max(0, ...questions(issues).map((q) => Number(q.id.slice(1))));
+  return 'Q' + String(max + 1).padStart(3, '0');
+}
+
+export function commentTags(q) {
+  return q.comments.map((c) => (c.body.match(/^## \[(.+?)\]/) || [])[1]).filter(Boolean);
+}
+
+// 最后一个 [问题] 之后没有 [决定]，就算还在等你回答
+export function hasOpenQuestion(q) {
+  const tags = commentTags(q);
+  const lastQ = tags.lastIndexOf('问题');
+  return lastQ !== -1 && tags.lastIndexOf('决定') < lastQ;
+}
+
+export function lastHandoff(issues) {
+  const h = issues.find((i) => i.isHandoff);
+  const c = h?.comments.filter((x) => x.body.startsWith('## [交接]'));
+  return c?.length ? c[c.length - 1].body : null;
+}
+
+export function entryPath(id) {
+  return path.join(ENTRIES, `${id}.md`);
+}
+
+// 条目格式检查。返回问题清单，空数组表示通过。
+export function lintEntry(q, { final = false } = {}) {
+  const p = entryPath(q.id);
+  if (!fs.existsSync(p)) return [`${q.id}：缺条目文件 entries/${q.id}.md`];
+  const t = fs.readFileSync(p, 'utf8');
+  const errs = [];
+  const need = (re, what) => {
+    if (!re.test(t)) errs.push(`${q.id}：条目缺「${what}」`);
+  };
+  need(/^### .+/m, '### 标题');
+  need(/^<!-- 成本标签: .*钱=.*时间=.*毅力=.*收益=.*-->/m, '成本标签（钱 / 时间 / 毅力 / 收益）');
+  need(/^<!-- 应用: .*月龄=.*情况=.*类别=.*-->/m, '应用标签（月龄 / 情况 / 类别）');
+  need(/^- 说人话：\S/m, '说人话');
+  need(/^- 依据：\S/m, '依据');
+  need(/^- 证据等级：[ABC]\b/m, '证据等级（A / B / C）');
+  need(/^- 来源：\S/m, '来源');
+  need(/^- 复核：\d{4}-\d{2}-\d{2}/m, '复核日期');
+  if (q.layers.includes('①')) {
+    need(/^> 原文/m, '红线层要照抄官方原文（> 原文…）');
+    need(/未经医生审核/, '红线层要标「未经医生审核」');
+  }
+  if (q.layers.length === 1 && q.layers[0] === '③') need(/^- 证据等级：C\b/m, '纯经验条目证据等级只能是 C');
+  if (final && /待核/.test(t)) errs.push(`${q.id}：完成的条目里还有「待核」`);
+  return errs;
+}
+
+export function gitShow(rel) {
+  try {
+    return execFileSync('git', ['show', `HEAD:${rel}`], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+  } catch {
+    return null;
+  }
+}
+
+export function snapshot(issues, stages) {
+  return {
+    note: '由 node tools/check.mjs --write 从 GitHub Issues 生成的镜像，用来发现被删的问题，也是离线备份。别手改。',
+    stages,
+    questions: questions(issues).map((q) => ({ id: q.id, issue: q.number, q: q.q, stage: q.stage, layers: q.layers.join(''), status: q.status })),
+  };
+}
+
+export function renderStatus(issues, stages) {
+  const qs = questions(issues);
+  const count = (s) => qs.filter((q) => q.status === s).length;
+  const live = qs.filter((q) => q.status !== '合并');
+  const done = count('完成');
+  const pct = live.length ? Math.round((done / live.length) * 100) : 0;
+  const filled = Math.round(pct / 5);
+  const lines = [];
+  lines.push('# 进度看板', '', '> 由 `node tools/check.mjs --write` 从 GitHub Issues 生成，别手改。', '');
+  lines.push(`${'■'.repeat(filled)}${'□'.repeat(20 - filled)} ${pct}%（完成 ${done} / 有效 ${live.length}）`, '');
+  lines.push(STATUSES.map((s) => `${s} ${count(s)}`).join(' · '), '');
+
+  lines.push('## 按关卡', '', '| 关 | 名称 | 总数 | 完成 | 进行中 | 待办 |', '|---|---|---|---|---|---|');
+  for (const [n, name] of Object.entries(stages)) {
+    const s = qs.filter((q) => String(q.stage) === n && q.status !== '合并');
+    const c = (f) => s.filter(f).length;
+    lines.push(`| ${n} | ${name} | ${s.length} | ${c((q) => q.status === '完成')} | ${c((q) => ACTIVE.includes(q.status))} | ${c((q) => q.status === '待办')} |`);
+  }
+
+  const active = qs.filter((q) => ACTIVE.includes(q.status));
+  lines.push('', '## 进行中', '');
+  if (!active.length) lines.push('（无）');
+  for (const q of active) lines.push(`- ${q.id}（#${q.number}）【${q.status}】${q.q}`);
+
+  const open = qs.filter(hasOpenQuestion);
+  lines.push('', '## 等你回答', '');
+  if (!open.length) lines.push('（无）');
+  for (const q of open) lines.push(`- ${q.id}（#${q.number}）${q.q}：看最后一条 [问题]，没回就按默认答案做`);
+
+  lines.push('', '## 最近交接', '');
+  lines.push(lastHandoff(issues)?.replace(/^## /, '### ') || '（还没有）');
+
+  lines.push('', '## 全部问题', '', '| 编号 | issue | 关 | 问题 | 层 | 状态 |', '|---|---|---|---|---|---|');
+  for (const q of qs) lines.push(`| ${q.id} | #${q.number} | ${q.stage} | ${q.mine ? '✋ ' : ''}${q.q} | ${q.layers.join('')} | ${q.status} |`);
+  return lines.join('\n') + '\n';
+}

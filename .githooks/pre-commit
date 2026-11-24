@@ -1,0 +1,4 @@
+#!/bin/sh
+# 提交前：检查问题有没有被删、状态和条目对不对，通过后刷新镜像和看板
+node tools/check.mjs --write || exit 1
+git add registry.json STATUS.md

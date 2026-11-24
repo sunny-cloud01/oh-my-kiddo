@@ -1,0 +1,17 @@
+name: check
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * *" # 每天北京时间 9 点：发现网页上手改出的问题
+permissions:
+  contents: read
+  issues: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/check.mjs --strict
+        env:
+          GH_TOKEN: ${{ github.token }}
