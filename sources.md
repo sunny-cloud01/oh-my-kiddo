@@ -199,3 +199,42 @@
 | 诺如隔离 | 症状消失后 3 天（72 小时） | NHS / NICE：48 小时 |
 | 反流婴儿抬高床头、侧卧 | 儿研所 / 朝阳医院科普：床头抬高 15–30 度；朝阳：左侧卧 | NHS / NICE：别垫高床头，仰卧睡 |
 | 腹泻时喝奶 | 规范：继续母乳，乳糖不耐受换低乳糖配方；北京日报和佑安科普写别喝牛奶 / 忌乳制品 | NHS / NICE：继续喂奶，奶粉别冲稀 |
+
+## 第 6 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 中药注册规定2023 | 国家药监局《中药注册管理专门规定》（2023年第20号公告，2023-07-01施行） | 公告 <https://www.gov.cn/zhengce/zhengceku/2023-02/15/content_5741583.htm>；正文 <https://www.gov.cn/zhengce/zhengceku/2023-02/15/5741583/files/ecf7af2b8292463f9f80301ad7c96cb4.docx> | 政府文件，可直接引用。第75条：「尚不明确」满3年再注册不予通过；第63条：儿童用法用量不明确 | 读过 |
+| 药监小儿清热止咳 | 国家药监局公告附件1：小儿清热止咳制剂非处方药说明书修订要求（约2024-09，按文件名时间戳推断） | <https://www.nmpa.gov.cn/directory/web/nmpa/images/1726211535738067556.docx> | 政府文件。1岁以下慎用并需医师指导、含麻黄、38.5℃/3天就医 | 读过附件，公告正文页没打开 |
+| 药监小儿化痰止咳 | 国家药监局公告附件1：小儿化痰止咳制剂非处方药说明书修订要求（约2022-03） | <https://www.nmpa.gov.cn/directory/web/nmpa/images/1647931102536055682.docx> | 政府文件。中西药复方、含盐酸麻黄碱、婴儿医师指导 | 读过附件 |
+| 药监小儿止咳糖浆 | 国家药监局公告附件：小儿止咳糖浆非处方药说明书修订要求（约2024-06） | <https://www.nmpa.gov.cn/directory/web/nmpa/images/1719308305846012368.docx> | 政府文件。两岁以下医师指导、含氯化铵 | 读过附件 |
+| 药监小儿化食丸 | 国家药监局公告附件2：小儿化食丸说明书修订要求（约2024-09） | <https://www.nmpa.gov.cn/directory/web/nmpa/images/1725269976529007405.docx> | 政府文件。不宜长期服用 | 读过附件 |
+| 药监小儿咽扁 | 国家药监局公告附件1：小儿咽扁颗粒说明书修订要求（约2021-09） | <https://www.nmpa.gov.cn/directory/web/nmpa/images/1631783836948077765.doc> | 政府文件（本关没用上） | 读过附件 |
+| 药监复方感冒灵 | 国家药监局公告附件2：复方感冒灵制剂处方药说明书修订要求（约2024-07） | <https://www.nmpa.gov.cn/directory/web/nmpa/images/1719909700897096805.docx> | 政府文件。含对乙酰氨基酚、氯苯那敏、咖啡因，不能同服成份相似的抗感冒药 | 读过附件 |
+| 药监儿童用药信息程序 | 国家药监局《已上市药品说明书增加儿童用药信息工作程序（试行）》（约2023-05） | <https://www.nmpa.gov.cn/directory/web/nmpa/images/1685514341696045489.docx> | 政府文件（本关没直接引） | 读过 |
+| 儿童用药意见2026 | 国家卫健委等8部门《关于改革完善儿童用药供应保障机制的实施意见》（国卫药政发〔2026〕10号）及两篇政府网解读 | 正文 <https://www.gov.cn/zhengce/zhengceku/202605/content_7068031.htm>；解读 <https://www.gov.cn/zhengce/202605/content_7068039.htm>、<https://www.gov.cn/zhengce/202605/content_7069117.htm> | 政府文件。说明书儿童信息缺乏、「儿童酌减」模糊表述 | 读过 |
+| 药监过期药答复 | 国家药监局 国药监提函〔2021〕45号（答复政协第1641号提案：家庭过期药品） | 健康界转载 <https://www.cn-healthcare.com/article/20210907/content-559812.html> | 政府文件，可引用。过期药属废药品，按有害垃圾分类投放 | 只读过全文转载，药监局原页没打开 |
+| 上海垃圾分类2024 | 上海市绿化和市容管理局《上海市生活垃圾分类投放指引（2024版）》（沪绿容〔2024〕278号） | <https://www.shanghai.gov.cn/gwk/search/content/40b9feaa-53db-472f-8a6b-2c3cf0465def> | 政府文件。废药品属有害垃圾、宜连带包装投放 | 读过 |
+| 儿研所喂药混搭 | 北京市卫健委转首都儿科研究所《给娃喂药 不能“混搭”》（2021-02-19） | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202105/t20210519_2392964.html> | 政府网站，可引用。药用水冲服、益生菌例外、不吓唬不惩罚 | 读过 |
+| 积水潭咳嗽 | 北京市卫健委转北京积水潭医院《宝宝咳嗽怎么办》（2021-03-16） | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202103/t20210316_2308617.html> | 政府网站。只用开封糖浆保存；文中「中成药止咳糖浆婴儿期可安全使用」与药监局要求冲突，别引 | 读过 |
+| 湖南误服2023 | 湖南省卫健委网站《误把鱼肝油做糖吃下60颗，娃娃中毒了》（2023-05-26） | <http://wjw.hunan.gov.cn/xxgk/gzdt/szdt/202304/t20230414_29313683.html> | 政府网站。药箱高于1.5米带锁、别说药是糖、过期药别随手丢；文中在家催吐的做法别引 | 读过 |
+| 湖南误服2020 | 湖南省卫健委网站转红网《3岁女童维生素AD滴剂当糖果吞》（2020-04-12） | <http://wjw.hunan.gov.cn/wjw/xxgk/gzdt/dfxx/202004/t20200412_11876822.html> | 政府网站（本关没直接引） | 读过 |
+| 深圳右美沙芬 | 深圳政府在线《全国严管！这款儿童常用止咳药，别再乱吃了！》（2024-10-11，来源含深圳市儿童医院、深圳卫健委） | <https://www.sz.gov.cn/hdjl/ywzsk/jyj/fwxsjz/dyytywsysjy/content/post_11624344.html> | 政府网站。单方右美沙芬2024-07-01起列二类精神药品 | 读过；药监局三部门公告原文没读 |
+| 天津常备药 | 天津市卫健委转人民网《药剂师温馨提醒：居家要常备这10种非处方药》（2015） | 见 urls.tsv | 政府网站转载。只取「少备」「儿童成人分开放」；清单本身过时 | 读过 |
+| 卫健委发布会2026-09 | 国家卫健委 2026-09-07「时令节气与健康」发布会，北医三院药师赵荣生（开封期限、过期药、漏服、送服） | 光明网 <https://m.gmw.cn/2026-09/11/content_1304562683.htm>；新浪转人民网 <https://cj.sina.com.cn/articles/view/3172302792/bd157fc802001jbao>；极目新闻 <https://www.ctdsb.net/c1476_202609/2851064.html> | 只读过媒体报道 | 原文实录没找到 |
+| 天坛说明书十问 | 光明网转中国经济网：北京天坛医院药学部赵志刚等《关于药品说明书的十问十答》（2026-06-23） | <https://m.gmw.cn/2026-06/23/content_38843124.htm> | 媒体采访，短引。成分、「尚不明确」 | 读过 |
+| 扬州喂药 | 扬子晚报/紫牛新闻：扬州市妇女儿童医院儿童喂药科普（2025-09-03） | <https://www.yzwb.net/news/jiangsu/202509/t20250903_258816.html> | 媒体报道，短引。捏鼻灌药呛咳病例 | 读过 |
+| 感冒灵2026 | 每日经济新闻：感冒灵口服制剂说明书统一修订（2026-07-28） | <https://www.nbd.com.cn/articles/2026-07-28/4517868.html> | 媒体报道，公告原页没打开 | 读过报道 |
+| 说明书益生菌/补液盐 | 枯草杆菌二联活菌颗粒、布拉氏酵母菌散、口服补液盐散(Ⅲ)说明书（第三方转录，39药品通） | <https://ypk.39.net/500803/manual/>；<https://ypk.39.net/2002450/manual/>；<https://ypk.39.net/887721/manual> | 引用说明书事实，不代表推荐品牌 | 读过转录 |
+| NHS抗生素 | NHS. Antibiotics（最后审核 2022-11-11） | <https://www.nhs.uk/conditions/antibiotics/> | OGL v3，转述并附声明。已不写「吃完全程」 | 读过（已在 sources.md） |
+| BMJ疗程2017 | Llewelyn MJ, et al. The antibiotic course has had its day. BMJ 2017;358:j3418 | <https://doi.org/10.1136/bmj.j3418>；作者终稿 <https://discovery.ucl.ac.uk/1567708/> | 期刊，只转述 | 读过作者终稿 |
+| MedlinePlus液体药 | MedlinePlus. Liquid medication administration（A.D.A.M.，2025-10-01） | <https://medlineplus.gov/ency/article/002209.htm> | A.D.A.M. 版权，只转述 | 读过 |
+| AAP用药差错2021 | Yin HS, et al. Preventing Home Medication Administration Errors. Pediatrics 2021;148(6):e2021054666 | <https://doi.org/10.1542/peds.2021-054666> | AAP：只转述加链接 | 只读过摘要 |
+| 补喂调查2022 | Thangaraju P, et al. J Pediatr Pharmacol Ther 2022;27(5):457-462，PubMed 35845567 | <https://pubmed.ncbi.nlm.nih.gov/35845567/> | 只转述 | 只读过摘要 |
+| 斯坦福药箱 | Stanford Medicine Children’s Health. Essentials for Your Family’s Medicine Cabinet | <https://healthier.stanfordchildrens.org/en/essentials-for-your-familys-medicine-cabinet/> | 医院博客，只转述 | 读过 |
+| NHS儿童布洛芬 | NHS. How and when to give ibuprofen for children（2026-08-21 审核） | <https://www.nhs.uk/medicines/ibuprofen-for-children/how-and-when-to-give-ibuprofen-for-children/> | OGL v3。交替用时记下时间；多喂一次要问医疗建议 | 读过（已在 sources.md） |
+| 问题 | 国内 | 国外 |
+| 抗生素好了能不能停 | 2015 指导原则：用到退热、症状消退后 72–96 小时；科普：别自行停药 | NHS 网站只说按说明或医嘱吃，不再写吃完全程；BMJ 2017 分析认为「吃完防耐药」无证据 |
+| 药混进食物 | 儿研所 / 卫健委发布会：用温开水，说明书允许的才混 | 西雅图儿童医院：可以和少量甜味糖浆混合掩盖苦味 |
+| 家庭药箱抗过敏药 | 给孩子用要医生开（Q019） | 斯坦福儿童医院列为五样必备之一 |
+| 液体药开封后期限 | 卫健委发布会：口服液 1 个月；北京卫健委：液体退热药 3–6 个月；积水潭：糖浆室温不超过半个月 | — |
