@@ -149,3 +149,53 @@
 | 幼儿急疹回托育 | 卫健委医政司：注意隔离，没给天数 | NHS：退烧后状态好就能回，不用等疹退 |
 | 流感疫苗起始年龄 | 所有 ≥6 月龄，6 月龄–5 岁优先 | NHS：健康儿童常规从 2 岁起 |
 | 幼儿急疹退热防惊厥 | 卫健委医政司 2016：积极退热，避免高热惊厥 | NICE：退热药不能预防热性惊厥（国内 2016 惊厥共识同） |
+
+## 第 4 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 腹泻规范 | 国家卫健委、国家中医药局《儿童急性感染性腹泻病诊疗规范（2020年版）》 | 官方 PDF：<https://www.nhc.gov.cn/yzygj/c100068/202009/a0720947d2c744b49fc91b32d82293ef/files/1732871131341_46707.pdf> | 政府文件，可以直接引用。附表 2 是脱水程度评估表（文字版 PDF 可读） | **读过官方原文**（替换原来「只读过转载，待核官方原文」） |
+| 疾控诺如指南2025 | 中国疾控中心《诺如病毒胃肠炎暴发调查和防控技术指南（2025版）》，含附件 7 消毒方法 | <https://www.chinacdc.cn/jkyj/crb2/bl/grxfxb/jswj_fxb/202511/P020251104582727514200.docx> | 技术文件，可以引用；面向机构，家庭以下一条为准 | 读过 |
+| 疾控诺如家庭消毒 | 中国疾控中心环境所《诺如感染患者居家期间，家庭如何做好消毒？》2025-02-17 | <https://iehs.chinacdc.cn/jkfh/jkzn/202502/t20250217_304290.html> | 可以引用。含家庭用含氯消毒剂浓度、酒精无效 | 读过 |
+| 疾控局诺如提示 | 国家疾控局网站转新华社《诺如病毒感染进入高发期 国家疾控局提示做好防护》2023-10-13 | <https://www.ndcpa.gov.cn/jbkzzx/c100010/common/content/content_1713796138811125760.html> | 政府网站转载的报道 | 读过 |
+| 疾控轮状科普 | 中国疾控中心《为什么轮状病毒胃肠炎也称作小儿“秋季腹泻”》2026-07-31 | <https://www.chinacdc.cn/jkkp/crb/bcr/202607/t20260731_1838523.html> | 可以引用 | 读过 |
+| 广东疾控轮状疫苗 | 广东省疾控中心《这种病毒竟然能让孩子拉到脱水！疫苗安排上！》2024-12-20 | <https://cdcp.gd.gov.cn/jkjy/jkzt/crbyfykz/crbkpyd/content/post_4636945.html> | 可以引用；表里有商品名，别引商品名 | 读过 |
+| 清华长庚诺如 | 北京市卫健委转载清华长庚《娃又吐又拉别慌，一文读懂儿童诺如病毒感染》2026-01-13 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202601/t20260113_4425557.html> | 政府网站，可以引用 | 读过 |
+| 清华长庚呕吐 | 北京市卫健委转载清华长庚《孩子呕吐别慌张，正确应对有策略》2025-02-19 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202502/t20250219_4014574.html> | 同上。含「请立即就医」清单 | 读过 |
+| 清华长庚便血 | 北京市卫健委转载清华长庚《孩子便血或呕血，先别慌！》2026-07-24 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202607/t20260724_4783541.html> | 同上。肠套叠、吐血 | 读过 |
+| 清华长庚攒肚 | 北京市卫健委转载清华长庚《是“攒肚儿”还是“便秘”？》2024-01-29 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202402/t20240204_3555788.html> | 同上；讲婴儿 | 读过 |
+| 清华长庚十二指肠 | 北京市卫健委转载清华长庚《儿童十二指肠梗阻》2025-01-20 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jbzs/202501/t20250120_3993293.html> | 同上 | 读过 |
+| 首儿所肠扭转 | 北京市卫健委《首儿所新生儿外科成功救治胃穿孔合并肠扭转宝宝》2024-12-19 | <https://wjw.beijing.gov.cn/xwzx_20031/jcdt/202412/t20241219_3969346.html> | 同上；「呕吐黄绿色胆汁要警惕外科急腹症」 | 读过 |
+| 儿研所胃肠炎 | 北京市卫健委转载首都儿科研究所《孩子得了“急性胃肠炎”怎么办？》2023-07-20 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jbzs/202307/t20230725_3206683.html> | 同上；4–6 小时未尿湿尿布 | 读过 |
+| 儿研所防脱水 | 北京市卫健委转载首都儿科研究所《小儿腹泻，“防脱水”比“止泻”更重要》2021-09-16 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202109/t20210916_2495636.html> | 同上 | 读过 |
+| 儿研所开塞露 | 北京市卫健委转载首都儿科研究所《经常用开塞露来帮助宝宝排便好吗？》2025-01-15 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202501/t20250115_3989745.html> | 同上 | 读过 |
+| 儿研所便秘 | 北京市卫健委转载首都儿科研究所《便秘：了解清楚原因再施治》2021-05-21 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202105/t20210521_2395251.html> | 同上 | 读过 |
+| 儿研所吐奶 | 北京市卫健委转载首都儿科研究所《小宝宝吐奶的危险信号》2022-09-14 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202209/t20220914_2815470.html> | 同上；「危险信号」一句原文语句不完整 | 读过 |
+| 朝阳呕吐 | 北京市卫健委转载北京朝阳医院《小儿呕吐》2023-12-28 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202312/t20231229_3520861.html> | 同上；溢乳 / 喷射性呕吐分类 | 读过 |
+| 佑安腹泻 | 北京市卫健委转载北京佑安医院《儿童腹泻：家长必备的识别与护理指南在这里》2025-06-06 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202506/t20250611_4111379.html> | 同上；里面有补锌剂量、乳制品忌口等和规范不一致处，别整段采用 | 读过 |
+| 首都之窗诺如 | 首都之窗转北京日报《四招应对冬季诺如病毒高发期》2026-01-14（市场监管局提示） | <https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202601/t20260114_4429010.html> | 政府网站转载的报道 | 读过 |
+| 医保局肠套叠 | 国家医保局《儿童肠套叠：不容忽视的肠道“叠叠乐”》2024-11-16 | <https://www.nhsa.gov.cn/art/2024/11/16/art_14_14721.html> | 政府网站，可以引用 | 读过 |
+| 上海卫健委便秘 | 上海市卫健委《宝宝便秘怎么办？》2020-07-22（摘自金山医院公众号） | <https://wsjkw.sh.gov.cn/jthl/20200722/cc874bf66a6c42c9b49822582f5b9523.html> | 政府网站，可以引用 | 读过 |
+| 吉林药监便秘 | 吉林省药监局转中国医药报《正确处理儿童便秘》2025-10-15 | <https://mpa.jl.gov.cn/gzfw/kpzs/ypaqzs/twzs2/202510/t20251015_9336302.html> | 政府网站，可以引用；含开塞露用法 | 读过 |
+| 黄石腹泻处方 | 黄石市卫健委网站《儿童腹泻病患者健康教育处方》PDF | <http://wjw.huangshi.gov.cn/ztzl/jkkpzyk/202309/P020230911401160288728.pdf> | 政府网站；本关条目没引用，备用 | 读过 |
+| 补液盐说明书 | 口服补液盐散（Ⅲ）说明书（第三方转录，国药准字H20090205） | <https://ypk.39.net/887721/manual> | 引用说明书事实，不代表推荐品牌 | 读过 |
+| 蒙脱石散说明书 | 蒙脱石散说明书（第三方转录，两家） | <https://ypk.39.net/674770/manual/>；<https://ypk.39.net/508373/manual/> | 同上 | 读过 |
+| 开塞露说明书 | 开塞露（含甘油 / 含山梨醇）说明书（第三方转录） | <https://ypk.39.net/502714/manual>；<https://ypk.39.net/699546/manual/> | 同上；含山梨醇那份转录的成份栏写成甘油，疑为转录错误 | 读过 |
+| NHS脱水 | NHS. Dehydration | <https://www.nhs.uk/conditions/dehydration/> | OGL v3，改编要写许可声明 | 读过 |
+| NHS诺如 | NHS. Norovirus (vomiting bug) | <https://www.nhs.uk/conditions/norovirus/> | 同上 | 读过 |
+| NHS反流 | NHS. Reflux in babies | <https://www.nhs.uk/conditions/reflux-in-babies/> | 同上 | 读过 |
+| NHS便秘 | NHS. Constipation in children | <https://www.nhs.uk/baby/health/constipation-in-children/> | 同上 | 读过 |
+| NHS轮状疫苗 | NHS. Rotavirus vaccine | <https://www.nhs.uk/vaccinations/rotavirus-vaccine/> | 同上 | 读过 |
+| NHS头外伤 | NHS. Head injury and concussion | <https://www.nhs.uk/conditions/head-injury-and-concussion/> | 同上 | 读过 |
+| NICE便秘 | NICE CG99. Constipation in children and young people (2010, 2017 更新) | <https://www.nice.org.uk/guidance/cg99/chapter/Recommendations> | 只转述加链接 | 读过 |
+| NICE反流 | NICE NG1. Gastro-oesophageal reflux disease in children and young people (2015, 2019 更新) | <https://www.nice.org.uk/guidance/ng1/chapter/Recommendations> | 只转述加链接 | 读过 |
+| Cochrane蒙脱石 | Pérez-Gaxiola G, et al. (2018). Smectite for acute infectious diarrhoea in children. CD011526 | <https://www.cochrane.org/evidence/CD011526_smectite-treating-children-acute-diarrhoea>（中文摘要 <https://www.cochrane.org/zh-hans/evidence/CD011526_smectite-treating-children-acute-diarrhoea>） | 短引 | 读过摘要 |
+| Cochrane益生菌 | Collinson S, et al. (2020). Probiotics for treating acute infectious diarrhoea. CD003048.pub4 | <https://www.cochrane.org/evidence/CD003048_probiotics-treating-acute-infectious-diarrhoea> | 短引；中文摘要页是 2010 年旧版，别用 | 读过摘要 |
+| ANSM黏土药 | ANSM（法国药监）. Médicaments à base d’argile ... chez l’enfant（2019，2021 更新） | <https://ansm.sante.fr/informations-de-securite/medicaments-a-base-dargile-dans-le-traitement-symptomatique-de-la-diarrhee-aigue-chez-lenfant> | 政府网站，短引 | 读过 |
+| 问题 | 国内 | 国外 |
+| 蒙脱石散 2 岁以下 | 规范推荐、说明书 1 岁以下有用法 | 法国 ANSM 2019：2 岁以下不用（可能含微量铅）；Cochrane：可能缩短约 1 天，证据低 |
+| 益生菌治腹泻 | 规范：可酌情选用 | Cochrane 2020：可能不影响病程 |
+| 开塞露 / 直肠给药 | 科普：偶尔应急可以，别长期用 | NICE CG99：首选口服聚乙二醇，直肠给药放在口服无效之后 |
+| 诺如隔离 | 症状消失后 3 天（72 小时） | NHS / NICE：48 小时 |
+| 反流婴儿抬高床头、侧卧 | 儿研所 / 朝阳医院科普：床头抬高 15–30 度；朝阳：左侧卧 | NHS / NICE：别垫高床头，仰卧睡 |
+| 腹泻时喝奶 | 规范：继续母乳，乳糖不耐受换低乳糖配方；北京日报和佑安科普写别喝牛奶 / 忌乳制品 | NHS / NICE：继续喂奶，奶粉别冲稀 |
