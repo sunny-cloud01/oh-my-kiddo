@@ -22,6 +22,13 @@
 | 营养学会2022 | 中国营养学会《中国婴幼儿喂养指南（2022）》7～24月龄部分 | 核心信息：<http://dg.cnsoc.org/article/04/gc5cUak3RhSGheqSaRljnA.html> | 保留版权，短引 | 只读过核心信息 |
 | 营养学会白皮书 | 中国营养学会《婴幼儿辅食科学分阶喂养白皮书》2026-06 | <https://www.cnsoc.org/knowledge/files/@CmsXh_b7dba2b5-3845-4c2b-a16b-a7ad998ec4f7.pdf> | 保留版权，短引；赞助方不明 | 读过 |
 | 托育膳食 | 《托育机构0～3岁儿童膳食营养指引》T/CASNHP 11—2026 | <https://www.ttbz.org.cn/upload/1/cms/content/20260729/2082349076733759488.pdf> | 团体标准，短引 | 读过 |
+| 热性惊厥共识2016 | 中华医学会儿科学分会神经学组《热性惊厥诊断治疗与管理专家共识（2016）》，中华儿科杂志 2016;54(10):723-727 | <https://seleguide.yiigle.com/uploads/guide_html/%E7%83%AD%E6%80%A7%E6%83%8A%E5%8E%A5%E8%AF%8A%E6%96%AD%E6%B2%BB%E7%96%97%E4%B8%8E%E7%AE%A1%E7%90%86%E4%B8%93%E5%AE%B6%E5%85%B1%E8%AF%86(2016).html> | 期刊文章，短引 | 读过全文；2017 实用版没打开 |
+| 北京卫健委惊厥 | 北京市卫健委《每周急救话题：孩子高热惊厥，快速就医莫慌张》2024-12-17 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jzjj/202412/t20241217_3968051.html> | 政府网站，可以引用（正文里调度员「拍打脚心」一句别引） | 读过 |
+| 首都之窗辟谣 | 首都之窗转载中国互联网联合辟谣平台（2023）：热性惊厥误区 | <https://www.beijing.gov.cn/fuwu/bmfw/bmzt/2023gjjtr/jtjjwq/202304/t20230423_3063797.html> | 政府网站，可以引用 | 读过 |
+| 佑安科普 | 北京佑安医院科普，北京市卫健委转载 2025-12 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202512/t20251216_4344983.html> | 政府网站，可以引用 | 读过 |
+| 卫健委发布会2025-01 | 国家卫健委 2025-01-05 发布会（北京儿童医院王荃），新京报转载央视 | 惊厥：<https://m.bjnews.com.cn/detail/1736063547129614.html>；抗菌药：<https://m.bjnews.com.cn/detail/1736073211129681.html> | 只读过媒体报道 | 原页面没找到 |
+| 抗菌药物原则2015 | 国家卫健委等《抗菌药物临床应用指导原则（2015年版）》 | <http://www.nhc.gov.cn/ewebeditor/uploadfile/2015/09/20150928170007470.pdf> | 政府文件，可以引用 | 读过 |
+| 健康素养47 | 《中国公民健康素养（2015年版）》第 47 条，深圳盐田区卫健局页面引用 | <https://www.sz.gov.cn/ztfw/ylws/wyw_183957/ywzsk_184570/content/post_12327059.html> | 政府网站，可以引用 | 读过转引 |
 | 原书 | 《高性价比人生指南》，eternity4719/HowToLiveBetter（提交 49fceab，2026-11-16） | <https://github.com/eternity4719/HowToLiveBetter> | CC BY 4.0，写明出处 | 读过第 20、30、34、13 节相关条目 |
 
 ## 国外
@@ -38,6 +45,12 @@
 | NHS饮品 | NHS. Drinks and cups for babies and young children | <https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/> | 同上 | 读过 |
 | NHS过敏 | NHS. Food allergies in babies and young children | <https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/> | 同上 | 读过 |
 | NICE发热 | NICE NG143. Fever in under 5s (2019, 2021 更新) | <https://www.nice.org.uk/guidance/ng143/chapter/Recommendations> | 英国境外使用要书面许可：只转述加链接 | 读过 |
+| NHS惊厥 | NHS. Febrile seizures | <https://www.nhs.uk/conditions/febrile-seizures/> | OGL v3，转述并附声明 | 读过 |
+| NHS布洛芬 | NHS. How and when to give ibuprofen for children | <https://www.nhs.uk/medicines/ibuprofen-for-children/how-and-when-to-give-ibuprofen-for-children/> | 同上 | 读过 |
+| NHS对乙酰氨基酚 | NHS. How and when to give paracetamol for children | <https://www.nhs.uk/medicines/paracetamol-for-children/how-and-when-to-give-paracetamol-for-children/> | 同上 | 读过 |
+| NHS抗生素 | NHS. Antibiotics | <https://www.nhs.uk/conditions/antibiotics/> | 同上 | 读过 |
+| NICE腹泻 | NICE CG84. Diarrhoea and vomiting caused by gastroenteritis in under 5s | <https://www.nice.org.uk/guidance/cg84/chapter/Recommendations> | 只转述加链接 | 读过 |
+| WHO耐药 | WHO. Antimicrobial resistance fact sheet (2026-07-16) | <https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance> | 只转述 | 读过 |
 | AAP噎呛 | AAP HealthyChildren. Choking Prevention | <https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx> | 保留全部权利：只放链接 | 读过 |
 
 ## 已知的国内外分歧
@@ -54,6 +67,10 @@
 | 烧几天去看 | 发热共识：>39 ℃ 持续 48 小时或持续发热超 3 天；说明书：解热不超过 3 天 | NICE / NHS：5 天 |
 | 脱水时用布洛芬 | 说明书没列为禁忌；发热共识：胃肠不适伴发热宜选对乙酰氨基酚 | NHS：脱水的孩子别用布洛芬 |
 | 阿司匹林 | 没找到药监局儿童禁用公告 | NHS：16 岁以下不给 |
+| 有惊厥史的孩子发烧时退热 | 2026 发热共识大纲：积极使用解热镇痛药；2016 惊厥共识：不应过分积极；退热药不能防止发作 | NICE：退热药不能预防热性惊厥 |
+| 布洛芬间隔 | 国内混悬液说明书：4–6 小时，24 小时 ≤4 次 | NHS：6–8 小时，1–9 岁一天 ≤3 次 |
+| 惊厥后抽血 | 2016 惊厥共识：血常规、电解质等应常规检查 | AAP（2011）：单纯性一般不需要 |
+| 惊厥何时叫急救 | 超过 5 分钟、有过持续状态、抽完意识不清；北京卫健委写「及时拨打120」 | NHS：第一次抽也要叫急救 |
 
 ## 补充
 
