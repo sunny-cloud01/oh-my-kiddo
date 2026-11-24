@@ -300,3 +300,33 @@
 | Plunket睡眠1-2岁 | Whānau Āwhina Plunket（新西兰）. Sleep: 1-2 years | <https://www.plunket.org.nz/child-development/sleep/sleep-1-2-years/sleep-1-2-years/> | 保留全部权利：只转述。白天一到两觉、12–18 月并成一觉 | 读过 |
 | AASM行为干预2006 | Morgenthaler TI, et al. (2006) Practice parameters…, Sleep 29(10):1277-81；Mindell JA, et al. (2006) Behavioral treatment…, Sleep 29(10):1263-76 | PubMed 17068980；17068979 | 期刊，只转述摘要 | 只读过 PubMed 摘要 |
 | 睡眠训练5年随访 | Price AM, et al. (2012). Five-year follow-up of harms and benefits of behavioral infant sleep intervention. Pediatrics 130(4):643-51 | PubMed 22966034 | 期刊，只转述摘要 | 只读过 PubMed 摘要 |
+
+## 第 10 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 罕见病指南2025 | 国家卫健委办公厅《86个罕见病病种诊疗指南（2025年版）》，国卫办医政函〔2025〕252号（2025-06-17） | <https://www.gov.cn/zhengce/zhengceku/202507/content_7031426.htm>；附件 PDF <https://www.gov.cn/zhengce/zhengceku/202507/P020250710595668350272.pdf> | 政府文件，可以直接引用。第 16 节先天性胆道闭锁：大便变浅至白陶土色、尿呈浓茶色；大便比色卡筛查；Kasai 术生后 45 天内最佳 | 读过（第 16 节） |
+| 托育保育大纲 | 国家卫健委《托育机构保育指导大纲（试行）》，国卫人口发〔2021〕2号（2021-01-12） | 宣城市卫健委转载全文：<https://wjw.xuancheng.gov.cn/OpennessContent/download/2219410.html> | 政府文件，可以直接引用。13–24 月鼓励表达大小便、学坐便盆；25–36 月培养主动如厕 | 读过转载全文 |
+| 佑安腹泻 | 北京市卫健委转载首都医科大学附属北京佑安医院《儿童腹泻：家长必备的识别与护理指南在这里》2025-06-06 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202506/t20250611_4111379.html> | 政府网站，可以引用。危险信号含血便、果酱样便、白色陶土样便 | 读过 |
+| 杭州尿布疹 | 杭州市卫健委《“尿布疹”反反复复？十大误区别踩》2025-02-24（来源：健康杭州；杭州市儿童医院皮肤科） | <http://wsjkw.hangzhou.gov.cn/art/2025/2/24/art_1229113704_58940231.html> | 政府网站，可以引用。三种类型、不需激素、念珠菌型激素加重、便后 5 分钟内清水洗、尽量不用湿巾。原文点了药膏商品名，别照搬 | 读过 |
+| 承德尿布疹 | 承德市卫健委《婴儿尿布疹母乳喂养不“背锅”》2020-07-15（来源：健康报网；复旦大学附属妇产科医院） | <https://wjw.chengde.gov.cn/art/2020/7/15/art_450_632092.html> | 政府网站，可以引用 | 读过 |
+| 承德包皮 | 承德市卫健委《包皮撸起来就不用挨一刀吗》2021-03-23（来源：健康报网） | <https://wjw.chengde.gov.cn/art/2021/3/23/art_450_709916.html> | 政府网站，可以引用。三岁前别硬撸；80% 到 8 岁能上翻；3 岁后仍紧就诊；嵌顿要送医 | 读过 |
+| 山西女童外阴 | 山西省卫健委网站《小女孩要防妇科病 少穿开裆裤》2011-05-10（原载《生命时报》，北京儿童医院、首都儿科研究所小儿妇科） | <https://sxws.sx.gov.cn/art/2011/5/10/art_1467288_17509080.html> | 政府网站，可以引用；2011 年旧文，棉尿布、煮盆两条没采用 | 读过 |
+| 12320包皮 | 北京12320在聆听（首都儿童医学中心）《孩子的包皮要不要割？这三种情况不用太担心》2026-06-24，光明网转载 | <https://m.gmw.cn/2026-06/24/content_1304507984.htm> | 北京市卫健委 12320 公众号内容的媒体转载，短引；卫健委网站上没找到同文 | 读过（转载） |
+| 12320洗屁屁 | 北京12320在聆听（首都儿童医学中心）《新手爸妈收藏！给宝宝洗屁屁注意这三点》2026-07-13，光明网转载 | <https://m.gmw.cn/2026-07/13/content_1304531478.htm> | 同上。每日流水冲洗 ≤2 次、女孩从前向后、男孩不上翻 | 读过（转载） |
+| 12320五个坑 | 北京12320在聆听（首都儿童医学中心）《给宝宝清洁屁屁时容易踩的五个坑》2026-07-16，光明网转载 | <https://m.gmw.cn/2026-07/16/content_1304533359.htm> | 同上。湿巾、爽身粉、强撸包皮、42 ℃ 烫伤、过度清洁 | 读过（转载） |
+| NHS尿布疹 | NHS. Nappy rash（2026-08-28 审核） | <https://www.nhs.uk/baby/caring-for-a-newborn/nappy-rash/> | OGL v3，转述并附声明 | 读过 |
+| NHS如厕 | NHS Best Start in Life. Potty training your child（无审核日期；旧版 how-to-potty-train 页已下线） | <https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/> | OGL v3，转述并附声明。18 个月–2 岁半；不必等信号；至少隔天一次软便 | 读过 |
+| NHS包茎 | NHS. Tight foreskin (phimosis)（2026-03-06 审核） | <https://www.nhs.uk/conditions/phimosis/> | 同上。多数 5 岁前翻不开；嵌顿叫急救 | 读过 |
+| NHS龟头炎 | NHS. Balanitis | <https://www.nhs.uk/conditions/balanitis/> | 同上 | 读过 |
+| NHS阴唇粘连 | NHS. Labial fusion（2023-02-08 审核，已过下次审核日） | <https://www.nhs.uk/conditions/labial-fusion/> | 同上 | 读过 |
+| NHS便血 | NHS. Bleeding from the bottom (rectal bleeding)（2023-04-12 审核） | <https://www.nhs.uk/conditions/bleeding-from-the-bottom-rectal-bleeding/> | 同上。黑便、铁剂、红色食物 | 读过 |
+| NHS新生儿黄疸 | NHS. Newborn jaundice（2026-03-24 审核） | <https://www.nhs.uk/conditions/jaundice-newborn/> | 同上。浅奶油色大便要紧急就医 | 读过 |
+| AAP尿布疹 | AAP HealthyChildren. Common Diaper Rashes & Treatments（2024-12-18 更新） | <https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Diaper-Rash.aspx> | 保留全部权利：只转述加链接 | 读过 |
+| AAP如厕 | AAP HealthyChildren. The Right Age to Potty Train（2022-05-24 更新） | <https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/The-Right-Age-to-Toilet-Train.aspx> | 同上 | 读过 |
+| AAP大便颜色 | AAP HealthyChildren. The Many Colors of Baby Poop（2024-07-11 更新） | <https://www.healthychildren.org/English/ages-stages/baby/Pages/The-Many-Colors-of-Poop.aspx> | 同上 | 读过 |
+| 话题 | 国内 | 国外 |
+| 如厕训练何时开始 | 照护指南：2 岁后逐渐减少白天尿布；托育大纲：13–24 月学坐便盆、25–36 月主动如厕 | NHS：18 个月–2 岁半，不必等信号；AAP：看准备信号，美国平均 2–3 岁开始 |
+| 男孩 3 岁后包皮 | 承德卫健委转载：3 岁起可轻柔上翻清洗，3 岁后仍紧就诊；首都儿童医学中心：切勿强行上翻，多数青春期分开 | NHS：多数 5 岁前翻不开、有的 10 岁以后，粘着的别翻 |
+| 尿布疹用湿巾 | 杭州：尽量避免湿巾 | NHS：清水或无香精无酒精湿巾均可 |
+| 大便带血 | 照护指南：立即就诊 | NHS：孩子大便有血看全科医生（非紧急），黑便或暗红尽快 |
