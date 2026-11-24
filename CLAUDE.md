@@ -92,7 +92,7 @@ node tools/q.mjs handoff --body "…"
 - 卫健委、药监局等政府文件可以直接引用。
 - WHO 文件是 CC BY-NC-SA：只转述，别大段搬，否则整个仓库会被它的许可传染。
 - 英国 NICE、美国 AAP：只转述加链接。
-- 英国 NHS 翻成中文算改编：写「Contains public sector information licensed under the Open Government Licence v3.0」，不能写成「NHS 说」。
+- 英国 NHS 翻成中文算改编：可以写明「英国 NHS 网站……（转述）」，来源后面附「Contains public sector information licensed under the Open Government Licence v3.0」；不能暗示 NHS 认可或审过本书。
 - 引《高性价比人生指南》的内容写明出处（CC BY 4.0）。
 - 本仓库内容打算用 CC BY 4.0（还没加 LICENSE，等用户定）。
 
