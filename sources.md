@@ -382,3 +382,105 @@
 | 英国绿皮书第6章 | UKHSA. Immunisation against infectious disease (Green Book), Chapter 6: Contraindications and special considerations（2017-08） | <https://www.gov.uk/government/publications/contraindications-and-special-considerations-the-green-book-chapter-6> | OGL v3.0，转述。无发热的小病不推迟；急性病（如 >38.5 ℃）推迟到康复 | 读过相关段落 |
 | NHS接种家长须知 | NHS. Vaccination tips for parents | <https://www.nhs.uk/vaccinations/vaccination-tips-for-parents/> | OGL v3.0，转述 | 读过 |
 | NHS接种时间表 | NHS. NHS vaccinations and when to have them | <https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/> | OGL v3.0，转述。多数疫苗错过了能补 | 读过 |
+
+## 第 11 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 托育伤害指南 | 国家卫健委办公厅《托育机构婴幼儿伤害预防指南（试行）》，国卫办人口函〔2021〕19号 | 沈阳市卫健委转载全文：<https://wjw.shenyang.gov.cn/zwgk/fdzdgknr/rkjcyjtfz/202208/t20220803_3800204.html> | 政府文件，可以直接引用。窒息、跌倒、烧烫伤（热水器出水 <45 ℃）、溺水、中毒、异物、道路交通七类 | 读过转载全文；国家卫健委原页 curl 412 未打开 |
+| 未保法 | 《中华人民共和国未成年人保护法》（2020 年修订）第十八条 | 国家网信办转载：<https://www.cac.gov.cn/2020-10/22/c_1604928959588622.htm> | 法律条文，可以引用。监护人排除触电烫伤跌落隐患、配备儿童安全座椅、防溺水和动物伤害 | 读过转载 |
+| 狂犬规范2023 | 国家疾控局综合司、国家卫健委办公厅《狂犬病暴露预防处置工作规范（2023年版）》，国疾控综传防发〔2023〕14号；附解读问答 | <https://www.ndcpa.gov.cn/jbkzzx/c100014/common/content/content_1706569159854649344.html>；<https://www.ndcpa.gov.cn/jbkzzx/c100013/common/content/content_1706557615154524160.html> | 政府文件，可以直接引用。暴露分级、伤口冲洗 15 分钟、疫苗不分年龄体重、2 岁以下打大腿 | 读过原文 |
+| 溺水9策略 | 国务院妇儿工委办公室、中国疾控中心慢病中心、联合国儿童基金会驻华办事处《儿童溺水预防9大策略》（约 2017） | <http://www.pwccw.gd.gov.cn/attachment/0/13/13826/1275122.pdf> | 政府机构材料，短引。1–4 岁高危地点是脸盆、浴盆、水缸 | 读过 PDF |
+| 四川意外2022a | 四川省卫健委《儿童出现意外伤害，如何应对？》2022-08-01 | <https://wsjkw.sc.gov.cn/scwsjkw/fybj/2022/8/1/e14623802f604e15a16af8b837345ad2.shtml> | 政府网站，可以引用。溺水不控水、烫伤冲脱泡盖送（15～20 分钟、不用冰）、误服药、动物咬伤 | 读过 |
+| 四川意外2022b | 四川省卫健委《孩子遭遇意外，第一时间应该做什么？》2022-08-16 | <https://wsjkw.sc.gov.cn/scwsjkw/fybj/2022/8/16/216014f52d30455a8e1c952b23cf7888.shtml> | 政府网站，可以引用。坠落别抱起摇晃、磕头后送医检查、烫伤送医部位、窗户护栏 | 读过 |
+| 四川异物2020 | 四川省卫健委《宝宝不小心吞下异物怎么办？》2020-05-22 | <https://wsjkw.sc.gov.cn/scwsjkw/fybj/2020/5/22/403a27f357224c62b23bc119487c3990.shtml> | 政府网站，可以引用。可疑吞咽史立即就诊，别喝醋咽馒头 | 读过 |
+| 龙岗坠床 | 深圳市龙岗区卫健局《孩子摔到头别急着抱起》2015-07-07 | <https://www.lg.gov.cn/bmzz/wjj/xxgk/qt/jkjy/content/post_2708402.html> | 政府网站，可以引用。摔后两日内的送医信号 | 读过 |
+| 淄博坠床 | 淄博市卫健委网站转载淄博市妇幼保健院《小儿坠床 当心颅内伤》2022-05-19 | <https://ws.zibo.gov.cn/art/2022/5/19/art_1335_2289616.html> | 政府网站，短引。24–48 小时观察 | 读过 |
+| 广东疾控误吞 | 广东省疾控中心《监测发现：这3种小物件易被孩子误吞……》2025 | <https://cdcp.gd.gov.cn/jkjy/jkzt/zlkz/content/post_4686546.html> | 政府网站，可以引用。纽扣电池、洗衣凝珠、巴克球 | 读过 |
+| 广东市监儿童产品 | 广东省市场监管局产品伤害消费安全警示（2025-03-20），牡丹江市政府网站转载 | <https://www.mdj.gov.cn/mdjsrmzf/c100138/202504/c03_1000767.shtml> | 政府网站，可以引用。电池、凝珠、巴克球、电热水壶烫伤（冲≥20 分钟）、学步车 | 读过转载 |
+| 沈阳电池 | 沈阳市卫健委《误服电池的致命风险》2025-12-16 | <https://wjw.shenyang.gov.cn/ztzl/xsxxjkdjt/202512/t20251216_4954934.html> | 政府网站，短引 | 读过 |
+| 福州磁珠 | 福州市卫健委转载福州儿童医院科普《吞16颗磁珠4个电池 男孩多处肠穿孔》2026-06-25 | <https://www.fuzhou.gov.cn/zgfzzt/swjw/fzwj/jkkp/202606/t20260625_5337908.htm> | 政府网站，短引 | 读过 |
+| 疾控清洁剂 | 中国疾控中心职业卫生与中毒控制所《暑假安全提示：警惕强酸强碱清洁剂》2025-07-22 | <https://niohp.chinacdc.cn/kpdw/202507/t20250722_308659.htm> | 政府网站，可以引用（原书第 13 节第 20 条已用） | 读过 |
+| 新华疾控暑期 | 新华网健康科普（中国疾控中心学校卫生中心万浩等）2026-07-06 | <https://www.news.cn/health/20260706/6b339446bf7e44058b6b771f852968c3/c.html> | 媒体刊发的疾控专家科普，短引。插座防护塞、防撞护角、热水器 50 ℃ 以下、动物致伤 | 读过 |
+| 市监5类提示2024 | 市场监管总局儿童推车等 5 类儿童用品消费提示（2024-06），澄江市政府网转载 | <https://www.yncj.gov.cn/cjxzfxxgk/aqxf7590/20240614/1537033.html> | 政府文件，可以引用。推车、机动车儿童乘员用约束系统（CCC、ISOFIX、按体重身高选组别） | 读过转载；市场监管总局原页没找到 |
+| 中消协坐垫 | 新华社《中消协：警惕网售儿童安全坐垫产品风险》2025-08-18 | <https://www.news.cn/20250818/07b0f11db85b4b11bc11abd43d172cfb/c.html> | 媒体报道，短引 | 读过 |
+| GB27887-2024 | GB 27887-2024《机动车儿童乘员用约束系统》（强标，2024-09-29 发布，2025-07-01 实施） | <https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p1=0&p.p2=27887> | 只读到检索结果，标准正文没读 | 只读过检索页 |
+| 儿童呵护用品标准2026 | 中国经济网转中国消费者报：GB 46516—2025（强标）及 GB/T 14748—2025、GB/T 14749—2025、GB/T 46508—2025 于 2026-11-01 实施 | <http://www.ce.cn/cysc/zljd/gd/202611/t20261104_3282563.shtml> | 媒体报道，短引。旧 GB 14748-2006、GB 14749-2006 已废止 | 读过；标准正文没读 |
+| 上海市监座椅 | 上海市市场监管局《安全座椅要选对》2021-03-18 | <https://scjgj.sh.gov.cn/1512/20210318/2c9bf2f678403eec017844cf94723f31.html> | 政府网站，可以引用。不装副驾；表 2 是旧版 GB 27887-2011 分组 | 读过 |
+| 深圳公安座椅 | 深圳市公安局《正确使用儿童安全座椅》2020-10-15 | <https://ga.sz.gov.cn/ZWGK/QT/YJGJ/content/post_8176558.html> | 政府网站，可以引用。尽可能反向、安装后拉摇 | 读过 |
+| 深圳市监乘梯 | 深圳市市场监管局《携带儿童乘梯注意事项》2024-03-29 | <https://amr.sz.gov.cn/xxgk/qt/ztlm/tzsbaq/aqxzs/content/post_11219034.html> | 政府网站，可以引用 | 读过 |
+| 北京市监扶梯 | 北京市市场监管局《乘坐扶梯别大意，这四个位置……》2026-05-12 | <https://scjgj.beijing.gov.cn/zwxx/scjgdt/202605/t20260512_4647902.html> | 政府网站，可以引用 | 读过 |
+| 普陀暑期特设 | 上海市政府网站《@普陀家长们，暑期特种设备乘用安全提示请查收》2026-07-22 | <https://www.shanghai.gov.cn/nw17239/20260722/9cab498ffea54dda9e09b6f23d60a9ba.html> | 政府网站，可以引用 | 读过 |
+| 安康夹手 | 安康市卫健委《女孩手夹伤奶奶撒花椒面遭截肢！土办法别乱用》2018-12-20 | <https://wjw.ankang.gov.cn/Content-276039.html> | 政府网站，短引 | 读过 |
+| 甘肃背带 | 甘肃省市场监管局婴幼儿背带（袋）消费提示 2026-03-16，靖远县政府网转载 | <https://www.jingyuan.gov.cn/zfxxgk/bmhxzxxgk/bmdw/scjgj/fdzdgknr/xfzwq/art/2026/art_d2b84b44b4a14b8e989f9d5a744f785f.html> | 政府网站，可以引用。M 型坐姿 | 读过转载 |
+| 深圳市监驱蚊 | 深圳市市场监管局《常见驱蚊防蚊产品成分》2023-10-13 | <https://amr.sz.gov.cn/xxgk/qt/ztlm/spaq/nyzs/content/post_10878841.html> | 政府网站，可以引用。驱蚊产品属农药、要农药登记证号 | 读过 |
+| 广东疾控驱蚊 | 广东省疾控中心《手把手教你挑对驱蚊液》2025-08-01 | <https://cdcp.gd.gov.cn/jkjy/jkts/content/post_4752694.html> | 政府网站，可以引用。3 岁以下少用、2 月龄以下禁用 | 读过 |
+| 深圳卫健防蚊2026 | 深圳市医疗卫生专业服务中心（深圳卫健委网站）防蚊科普 2026-06-05，引国家疾控局 2026 年防控方案 | <https://wjw.sz.gov.cn/szylws/gzdt/content/post_12827477.html> | 政府网站，可以引用 | 读过；国家方案原文没读 |
+| 东莞疾控驱蚊 | 东莞市疾控中心《含派卡瑞丁的驱蚊液更适合低龄宝宝使用，是真的吗？》2023-07-18 | <https://dghb.dg.gov.cn/zsjg/dzsjbyfkzzx/jkzt/crbycmkz/cmjb/content/post_4041120.html> | 政府网站，短引 | 读过 |
+| 重庆卫健驱蚊 | 重庆市卫健委每日科普问答 2025-09-03 | <https://wsjkw.cq.gov.cn/ztzl_242/jkkp/202509/t20250903_14961981_zzb.html> | 政府网站，短引 | 读过 |
+| 上海药监儿童化妆品 | 上海市药监局《儿童化妆品使用指南》2023-05-28 | <https://yjj.sh.gov.cn/yzaq/20230528/7743425f6ed4449b9586d98953249e1f.html> | 政府网站，可以引用。6 月龄以下物理防晒、6 月–2 岁 SPF10/PA+ 以内 | 读过 |
+| 四川卫健防晒 | 四川省卫健委《防晒喷雾致白肺？儿童防晒你选对了吗？》2024-06-28 | <https://wsjkw.sc.gov.cn/scwsjkw/fybj/2024/6/28/b9398206c33148fb8e70053db0e1149e.shtml> | 政府网站，可以引用 | 读过 |
+| 药监防晒喷雾 | 国家药监局《安全使用防晒“喷雾”化妆品》2024-04-15 | <https://www.nmpa.gov.cn/xxgk/kpzhsh/kpzhshhzhp/20240415140846146.html> | 政府网站，可以引用。不建议儿童用防晒喷雾 | 浏览器读过（curl 412），只摘存正文 |
+| 药监儿童化妆品2026 | 国家药监局《儿童化妆品有关消费提示》2026-04-28 | <https://www.nmpa.gov.cn/xxgk/kpzhsh/kpzhshhzhp/20260428093808135.html> | 政府网站，可以引用。小金盾标在左上方、不是安全认证 | 浏览器读过（curl 412），只摘存正文 |
+| NHS婴幼儿安全 | NHS. Baby and toddler safety（2026-02-19 审核） | <https://www.nhs.uk/baby/first-aid-and-safety/safety/baby-and-toddler-safety/> | OGL v3，转述并附声明 | 读过 |
+| NHS烫伤 | NHS. Burns and scalds（2026-03-31 审核） | <https://www.nhs.uk/conditions/burns-and-scalds/> | 同上 | 读过 |
+| NHS中毒 | NHS. Poisoning（2025-06-12 审核） | <https://www.nhs.uk/conditions/poisoning/> | 同上 | 读过 |
+| NHS虫咬 | NHS. Insect bites and stings（2026-10-01 审核） | <https://www.nhs.uk/conditions/insect-bites-and-stings/> | 同上 | 读过 |
+| NHS防晒 | NHS. Sunscreen and sun safety（2026-03-24 审核） | <https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/> | 同上 | 读过 |
+| NHS发脾气 | NHS. Temper tantrums | <https://www.nhs.uk/baby/babys-development/behaviour/temper-tantrums/> | 同上 | 读过 |
+| GOV.UK座椅 | GOV.UK. Child car seats: the law | <https://www.gov.uk/child-car-seats-the-rules> | OGL v3，转述并附声明 | 读过 |
+| AAP座椅 | AAP. Car Seats: Information for Families（HealthyChildren.org） | <https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx> | 只转述加链接 | 读过 |
+| AAP学步车 | AAP. Baby Walkers: A Dangerous Choice（HealthyChildren.org） | <https://www.healthychildren.org/English/safety-prevention/at-home/Pages/baby-walkers-a-dangerous-choice.aspx> | 只转述加链接 | 读过 |
+| RoSPA解扣 | RoSPA Child Car Seats. Children Undoing Their Harness | <https://www.childcarseats.org.uk/choosing-using/children-undoing-their-harness/> | 慈善机构网站，只转述 | 读过 |
+| 美国中毒中心电池 | National Capital Poison Center. National Battery Ingestion Hotline Guideline | <https://www.poison.org/battery/guideline> | 只转述 | 读过 |
+| NHTSA2022 | NHTSA (2024). Occupant Protection in Passenger Vehicles: 2022 Data (DOT HS 813 573) | <https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813573> | 美国政府文件，短引。安全座椅降低 71% / 54% 致命伤风险 | 读过 PDF |
+| Griffin2020 | Griffin BR 等 (2020). Ann Emerg Med 75(1):75-85，PubMed 31474480 | <https://pubmed.ncbi.nlm.nih.gov/31474480/> | 期刊，只转述数字 | 只读过摘要 |
+| Sims2018 | Sims A 等 (2018). Pediatrics 142(4):e20174332，PubMed 30224365 | <https://pubmed.ncbi.nlm.nih.gov/30224365/> | 期刊，只转述数字 | 只读过摘要 |
+| Litovitz2010 | Litovitz T 等 (2010). Pediatrics 125(6):1168-77，PubMed 20498173 | <https://pubmed.ncbi.nlm.nih.gov/20498173/> | 期刊，只转述数字 | 只读过摘要 |
+| 原书01/13/20 | 《高性价比人生指南》第 1 节第 10–12 条、第 13 节第 13、14、20、45 条、第 20 节第 15、17 条（提交 49fceab） | <https://github.com/eternity4719/HowToLiveBetter> | CC BY 4.0，写明出处 | 读过 |
+| 事项 | 国内 | 国外 |
+| 磕到头没危险信号 | 四川省卫健委：最好送医院检查 | NHS：轻伤可在家照顾、24 小时有人陪 |
+| 烫伤冲水时间 | 四川 15～20 分钟；广东市监 ≥20 分钟 | NHS：20 分钟、3 小时内 |
+| 热水器出水温度 | 托育指南 <45 ℃；疾控专家科普 ≤50 ℃ | — |
+| 吞电池后喂蜂蜜 | 广东疾控、沈阳卫健委：别喂食 | 美国中毒中心：满 1 岁、12 小时内可喂蜂蜜 |
+| 误服清洁剂喝牛奶 | 中国疾控中毒所：先喝适量牛奶或蛋清；四川卫健委：腐蚀性的别大量喝水喝奶 | NHS、IFRC：别给吃喝 |
+| 学步车 | 有国家标准、能卖，广东市监提示选防跌落、平地看护用 | 加拿大禁售；AAP 主张禁售 |
+| 安全座椅反向到多大 | 深圳公安：承载范围内尽可能反向；旧 GB 27887-2011 0+ 组到 15 个月 | 英国：身高分组的到 15 个月以上；AAP：到座椅上限，常 2 岁以上 |
+| 避蚊胺儿童浓度 | 深圳卫健 ≤10%；广东疾控 <7%；东莞 ≤30% | — |
+| 6 月–2 岁防晒倍数 | SPF10/PA+ 以内物理防晒 | NHS、澳、加：SPF30 以上 |
+
+## 第 14 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 四川摸颈背 | 四川省卫健委《宝宝冷不冷，摸摸颈后背就知道》2019-01-29 | <https://wsjkw.sc.gov.cn/scwsjkw/fybj/2019/1/29/d72ca44f38284092bab95c87dbc72b45.shtml> | 政府网站，可以引用。穿得和成人大致相同、摸颈后背；文中「冰敷、温水擦浴」一句别引 | 读过 |
+| 上海科学育儿穿衣 | 上海科学育儿指导《降温了，冬季宝宝的穿衣要点看这篇!》，长宁区天山路街道 2023-11-17 转载 | <https://www.shcn.gov.cn/col5963/20231226/1251011.html> | 政府网站转载，可以引用。1–3 岁和大人穿一样、洋葱式、摸后颈；中医「穴位」段别引 | 读过 |
+| 张掖捂热 | 张掖市卫健委转载科普中国《被裹8件衣服2层厚被子……》2021-12-29 | <https://www.zhangye.gov.cn/wjw/ztzl/jkxj/202112/t20211230_771000.html> | 政府网站转载，可以引用。捂热综合征、摸颈后部 | 读过 |
+| 四川洗澡 | 四川省卫健委（转生命时报）《小婴儿，到底需不需要每天洗澡呢》2019-05-15 | <https://wsjkw.sc.gov.cn/scwsjkw/fybj/2019/5/15/d886c65fa9cb4f059b9b380c994047db.shtml> | 政府网站转载媒体稿，短引。每周不超过 3 次、冬天三天左右、36 ℃ | 读过 |
+| 烟台冬季洗澡 | 烟台芝罘区东山街道社区卫生服务中心《冬季洗澡，这些注意事项要牢记》，烟台市政府网 2024-12-23 | <https://www.yantai.gov.cn/art/2024/12/23/art_91447_3232732.html> | 政府网站，可以引用。儿童每周 2–3 次、38 ℃ 以下、10 分钟内；转引《中国皮肤清洁指南》（原文未读） | 读过 |
+| 天坛洗澡 | 北京市卫健委转载北京天坛医院《小宝宝到底需不需要洗澡？》2021-12-02 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202112/t20211202_2551724.html> | 政府网站，可以引用。不宜洗澡的 5 种情况、寸步不离；新生儿天天洗那句别套用到 1–3 岁 | 读过 |
+| AAP洗澡 | AAP HealthyChildren. Bathing Your Baby | <https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Bathing-Your-Newborn.aspx> | 只转述加链接。1 岁内每周 3 次、洗头 2–3 次、120 ℉ | 读过 |
+| 上海空调2026 | 上海市卫健委《有娃家庭空调怎么开？温控“红绿灯”法则了解一下》，上海市政府网 2026-08-03 | <https://www.shanghai.gov.cn/nw17239/20260803/618dfc6f1a5c4d6f89a41e266243f10f.html> | 政府网站，可以引用。25–28 ℃、不低于 24 ℃ 直吹、温差 ≤8 ℃、通风、湿度 50–60%、滤网两周 | 读过 |
+| 天津空调 | 天津市卫健委《夏季天热 家里有宝宝该怎样吹空调才不会生病》（页面无日期，URL 2020-08） | <https://wsjk.tj.gov.cn/JKJY5233/JKZS7782/202008/t20200828_3580700.html> | 政府网站，可以引用。「不宜低于28℃」和上海不一致；「药物喷熏消毒」一句别引 | 读过 |
+| 淄博加湿器 | 淄博市卫健委《避免孩子得“加湿器肺炎”，请遵守这4个原则》2020-12-25 | <http://ws.zibo.gov.cn/art/2020/12/25/art_1338_2067329.html> | 政府网站，可以引用。不加东西、不直接加自来水、每天换水两周一洗、离人 2 米 | 读过 |
+| 辽宁一氧化碳 | 辽宁省卫健委《冬季取暖警惕“沉默杀手”，科学预防与应急处理必读！》2025-12-19 | <https://wsjk.ln.gov.cn/wsjk/jkln/jkzs/2025122221205787208/index.shtml> | 政府网站，可以引用。夜间留通风口、热水器不装浴室、报警器、密闭车内 | 读过 |
+| 烟台一氧化碳 | 烟台蓬莱区大柳行卫生院《一氧化碳中毒防治科普知识》，烟台市政府网 2025-10-24 | <https://www.yantai.gov.cn/art/2025/10/24/art_80428_3294078.html> | 政府网站，可以引用。直排式热水器禁产禁售 | 读过 |
+| 上海出门六点 | 上海科学育儿指导《轻松带小宝宝出门，做好这六点！》，长宁区天山路街道 2026-05-01 | <https://www.shcn.gov.cn/col5963/20260511/1309407.html> | 政府网站转载，可以引用。出门包、安全座椅、不抱着坐、车上不进食、不单独留车里 | 读过 |
+| 陕西亲子游 | 陕西省卫健委（应急总医院儿科 刘丽利）《亲子游 这份攻略请收好》2023-08-01 | <https://sxwjw.shaanxi.gov.cn/ywgz/gbbj/202308/t20230801_2295965.html> | 政府网站，可以引用。出游药品、藿香正气水含酒精不建议儿童；地奈德那句别引 | 读过 |
+| 儿研所旅游2026 | 北京市卫健委转载首都儿科研究所《假期旅游带娃指南：医疗急救篇》2026-07-13 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202607/t20260713_4759287.html> | **别用**：中暑口服藿香正气水、抹清凉油风油精，和陕西那篇冲突 | 读过 |
+| 天津旅行药箱 | 天津市卫健委《带娃必备药都有哪些？春节旅行小药箱来啦！》（URL 2020-08） | <https://wsjk.tj.gov.cn/JKJY5233/JKZS7782/202008/t20200828_3580839.html> | **别用**：推荐伪麻黄碱、氯苯那敏，和 Q019 冲突 | 读过 |
+| 烟台坐飞机 | 烟台蓬莱区小门家镇于家庄卫生院《婴幼儿可以坐飞机吗？对听力有影响吗？》，烟台市政府网 2024-05-21 | <https://www.yantai.gov.cn/art/2024/5/21/art_80454_3192468.html> | 政府网站，可以引用。起降喂奶、不塞棉花、机上水不到 100 ℃、票价比例（未核民航原文） | 读过 |
+| 上海耳气压伤 | 上海市卫健委（摘自复旦大学附属眼耳鼻喉科医院公众号）《乘飞机时耳朵闷、耳朵痛是不是病？》2019-12-30 | <http://wsjkw.sh.gov.cn/jthl/20191230/746c5f1e75d1434c946175eab6fc9e58.html> | 政府网站，可以引用（面向成人） | 读过 |
+| 旅客服务规定 | 交通运输部《公共航空运输旅客服务管理规定》，交通运输部令2021年第3号 | <https://www.gov.cn/zhengce/zhengceku/2021-03/15/content_5593193.htm> | 部门规章，可以引用。婴儿承运标准交给承运人运输总条件，没有统一年龄 | 读过 |
+| 东航婴儿 | 中国东方航空《婴儿及儿童旅客服务须知》（条目正文不点名，只留链接） | <https://www.ceair.com/global/static/Announcement/TravelTips/SpecialPassengerServiceNotice/InfantAndChildren/> | 航司页面，只作举例。14 天–2 岁、早产 90 天、婴儿票不占座、约束装置自带 | 读过（2026-11-24） |
+| FAA带娃乘机 | US FAA. Flying with Children | <https://www.faa.gov/travelers/fly_children> | 美国联邦政府网页，转述。2 岁以下最安全是坐认证约束座椅 | 读过 |
+| 宣城婴儿护理 | 宣城市卫健委转载国家婴幼儿托育服务《婴儿护理 | 婴幼儿护理小知识大全》2024-01-24 | <https://wjw.xuancheng.gov.cn/Content/show/1562674.html> | 政府网站，可以引用。不挖耳、熟睡或吃奶时剪指甲；脐带「75%酒精」那句别用到别处 | 读过 |
+| 赣县剪指甲 | 赣县区卫健委《指甲剪短显得干净？小心甲沟炎找上门！》2023-04-28 | <http://www.ganxian.gov.cn/gxzf/c103629/202304/523513735da347b29e00592ba3462af7.shtml> | 政府网站，可以引用（面向一般人群）。留 1–2 毫米、两端与中间持平 | 读过 |
+| 山西掏耳朵 | 山西省卫健委《要不要给孩子掏耳朵？孩子耳朵进水怎么办？》2022-02-14 | <http://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/jkzx/202203/t20220310_5279206.shtml> | 政府网站，可以引用。耵聍自行排出、掏耳害处；「细棉签探入外耳道」吸水那条别引 | 读过 |
+| 陕西耳垢2017 | 陕西省卫健委《耳垢 掏不对危害大》2017-10-30 | <http://sxwjw.shaanxi.gov.cn/ywgz/gbbj/201710/t20171030_1804629.html> | **只引耵聍栓塞部分**；教家长用挖耳勺、酒精棉棒自己掏，和国家照护指南冲突 | 读过 |
+| NHS耳屎 | NHS. Earwax build-up（Page last reviewed 2024-01-05） | <https://www.nhs.uk/conditions/earwax-build-up/> | OGL v3，转述并附声明。别用手指、棉签 | 读过 |
+| 四平过度清洁 | 四平市卫健委《身体这几个部位过度清洁 反而可能害了自己》2024-02-22 | <http://wjw.siping.gov.cn/zwgk/jkkp/202402/t20240222_699124.html> | 政府网站，可以引用（面向一般人群）。硬鼻屎先盐水软化、不用松动棉签和掏耳勺镊子；掏耳「缓慢、轻柔」那句和国家指南不一致别引 | 读过 |
+| 威海鼻塞 | 威海市卫健委转载南京市儿童医院《宝宝鼻塞了，缓解鼻塞有四个妙招可用》2021-10-14 | <https://wsjkw.weihai.gov.cn/art/2021/10/14/art_29462_2794460.html> | 政府网站，可以引用 | 读过 |
+| 陕西擤鼻涕 | 陕西省卫健委（北京儿童医院 王蓬鹏 张杰）《帮孩子处理鼻涕 试试这些方法》2023-12-11 | <https://sxwjw.shaanxi.gov.cn/ywgz/gbbj/202312/t20231211_2310123.html> | 政府网站，可以引用。本关没用上，留给擤鼻涕、洗鼻相关条目 | 读过 |
+| 北京小汤山空调 | 北京市卫健委转载北京小汤山医院《警惕“空”中隐患，健康不“调”线》2026-06-18 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202606/t20260618_4705604.html> | 政府网站，可以引用。本关没用上，中医色彩重 | 读过 |
+| EPA加湿器 | US EPA. Use and Care of Home Humidifiers（2026-04-29 更新） | <https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers> | 美国联邦政府网页，转述。便携式每天换水擦干、每三天清洗 | 读过 |
