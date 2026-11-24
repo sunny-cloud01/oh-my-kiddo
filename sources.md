@@ -282,3 +282,21 @@
 | 含糖零食 | 少糖、避免经常 | WHO：不应食用；NHS：4 岁及以下避免 |
 | 噎住先拍背还是先冲击 | 2026 起统一先 5 拍背再 5 腹部冲击 | NHS：先做哪个都行 |
 | 整粒坚果年龄线 | 「婴幼儿」，没给年龄 | NHS：5 岁以下不给 |
+
+## 第 9 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 睡眠卫生指南 | 国家卫生和计划生育委员会 卫生行业标准 WS/T 579—2017《0 岁～5 岁儿童睡眠卫生指南》（2017-10-12 发布，2018-04-01 实施） | 页面 <https://www.nhc.gov.cn/wjw/c100311/201710/3f9da54855444a6b8f49051993a78933.shtml>；PDF <https://www.nhc.gov.cn/wjw/c100311/201710/3f9da54855444a6b8f49051993a78933/files/1743494785652_22524.pdf> | 政府发布的行业标准，可以直接引用。推荐睡眠时间（附录 A：1～2 岁 11～14 h，3～5 岁 10～13 h）、就寝不晚于 21:00、睡前活动、喂奶与睡眠分开、渐进等候法、睡床方式、判断标准（入睡 >20 min、夜醒要家长干预提示评估）。旧网址 /wjw/pqt/201710/e63c… 已 404 | 读过全文 |
+| 爱卫睡眠2025 | 全国爱卫办《睡眠健康核心信息及释义》（2025-03-18，国家卫健委网站规划司栏目） | <https://www.nhc.gov.cn/guihuaxxs/c100133/202503/70d5836afe804a858b899ee951a24a13.shtml> | 政府文件，可以直接引用。各年龄睡眠时长、睡眠质量标准、卧室 20–24 ℃、儿童睡前、第七条「夜间鼾声响亮伴有呼吸间歇……应及时到医疗机构」（红线原文）。原站反爬，用浏览器抓正文，已和页面哈希核对 | 读过全文 |
+| 上海营养规范2019 | 上海市卫健委《上海市0～6岁儿童营养指导技术规范》（沪卫妇幼〔2019〕5号，依据国家《儿童营养性疾病管理技术规范》制定） | <https://shanghai.gov.cn/cmsres/ea/ea4f403df606431ebf7c727dc927f199/0ab6f390a2f617b0ed38efffb43f9cc7.pdf> | 政府文件，可以引用。佝偻病筛查：多汗、夜惊是症状，判断要有骨骼体征或查 25(OH)D；含治疗剂量表，本书不写剂量 | 读过佝偻病部分 |
+| 微量元素2013 | 原国家卫生计生委办公厅《关于规范儿童微量元素临床检测的通知》（国卫办医发〔2013〕29号） | <https://www.nhc.gov.cn/wjw/c100175/201310/ecec61d012f943b4bb296a374a4c29f4.shtml> | 政府文件，可以引用。非诊断治疗需要不得给儿童测，不宜作普查。2021 年还有《关于加强儿童微量元素检测监督执法工作的通知》，没读 | 读过 |
+| 儿童OSA指南2020 | 中国儿童OSA诊断与治疗指南制订工作组、中华医学会耳鼻咽喉头颈外科学分会小儿学组等《中国儿童阻塞性睡眠呼吸暂停诊断与治疗指南（2020）》，中华耳鼻咽喉头颈外科杂志 2020;55(8):729-747 | 英文版 Pediatric Investigation 2021;5(3):167-187：<https://pmc.ncbi.nlm.nih.gov/articles/PMC8458722/> | 英文版 CC BY-NC-ND 4.0：只转述。每周打鼾 ≥3 晚需临床关注（1A）、其他症状、幼儿重点、确诊靠 PSG | 只读过英文版；中文原文没读到 |
+| NHS婴儿睡眠 | NHS. Helping your baby to sleep | <https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/> | OGL v3，转述并附声明。1 岁后约 12–15 h、2 岁 12–14 h；6–12 月有些孩子夜里可不喂 | 读过 |
+| NHS婴儿牙 | NHS. Looking after your baby's teeth | <https://www.nhs.uk/baby/babys-development/teething/looking-after-your-babys-teeth/> | 同上。睡前和夜里只给母乳、配方奶或凉白开 | 读过 |
+| NHS猝死 | NHS. Sudden infant death syndrome (SIDS)（Page last reviewed 2025-11-25） | <https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/> | 同上。室温 16–20 ℃、摸胸口后颈、同床安全要点、猝死到 12 个月 | 读过 |
+| NHS磨牙 | NHS. Teeth grinding (bruxism) | <https://www.nhs.uk/conditions/teeth-grinding/> | 同上 | 读过 |
+| AAP安全睡眠 | AAP HealthyChildren. How to Keep Your Sleeping Baby Safe: AAP Policy Explained（Last Updated 2026-09-11） | <https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx> | 保留全部权利：只转述加链接。建议针对 1 岁以内；多穿一层；过热迹象 | 读过 |
+| Plunket睡眠1-2岁 | Whānau Āwhina Plunket（新西兰）. Sleep: 1-2 years | <https://www.plunket.org.nz/child-development/sleep/sleep-1-2-years/sleep-1-2-years/> | 保留全部权利：只转述。白天一到两觉、12–18 月并成一觉 | 读过 |
+| AASM行为干预2006 | Morgenthaler TI, et al. (2006) Practice parameters…, Sleep 29(10):1277-81；Mindell JA, et al. (2006) Behavioral treatment…, Sleep 29(10):1263-76 | PubMed 17068980；17068979 | 期刊，只转述摘要 | 只读过 PubMed 摘要 |
+| 睡眠训练5年随访 | Price AM, et al. (2012). Five-year follow-up of harms and benefits of behavioral infant sleep intervention. Pediatrics 130(4):643-51 | PubMed 22966034 | 期刊，只转述摘要 | 只读过 PubMed 摘要 |
