@@ -362,3 +362,23 @@
 | 含氟牙膏用量 | 3 岁以下米粒大小，3–6 岁豌豆粒大小 | NHS：3 岁以下一点点（smear），3–6 岁豌豆大小，刷完吐不漱口 |
 | 涂氟频率 | 照护指南：按龋风险一年 2 次或 4 次；爱牙日：每 3–6 个月 | — |
 | 扁平足鞋垫 | 地方科普推荐矫形鞋垫、功能鞋 | NHS：鞋垫改变不了脚形，只缓解症状 |
+
+## 第 13 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 免疫程序2026 | 国家疾控局、国家卫生健康委《国家免疫规划疫苗儿童免疫程序及说明（2026年版）》，国疾控卫免发〔2026〕16号（2026-06-17 印发，取代 2021 年版） | 通知 <https://www.ndcpa.gov.cn/jbkzzx/c100014/common/content/content_2073005020766703616.html>；附件 PDF <https://www.ndcpa.gov.cn/jbkzzx/c100014/2073005020766703616/BXZA3kH5.pdf> | 政府文件，可以直接引用。程序表、同时接种、补种通用原则和分疫苗补种、特殊健康状态（过敏、热性惊厥、黄疸等）；含非免疫规划联合疫苗可视为完成相应剂次。PDF 是 -layout 抽取，引文去空白比对 | 读过全文 |
+| 免疫程序2026解读 | 国家疾控局卫生与免疫规划司《〈国家免疫规划疫苗儿童免疫程序及说明（2026年版）〉解读问答》2026-07-03 | <https://www.ndcpa.gov.cn/jbkzzx/c100013/common/content/content_2073002930292035584.html> | 政府网站，可以引用。2026 年版改了什么、特殊健康状态总体原则（病情稳定、无急性重症疾病可接种） | 读过 |
+| 接种规范2023 | 国家疾控局、国家卫生健康委《预防接种工作规范（2023年版）》（2023-11-30 印发） | 淮南市卫健委转载全文 PDF：<https://wjw.huainan.gov.cn/group4/M00/0E/18/rB40qWaZ2bKACuERAB0khuIb8KY803.pdf> | 政府文件，可以引用。疫苗分类、补种原则、询问健康状况、知情告知（自费疫苗告知价格）、留观 30 分钟、AEFI 处置原则、查漏、流动儿童、补发接种证。**没有**写发热温度和红肿直径的处置线 | 读过相关章节；国家疾控局网站原件没找到 |
+| 接种规范2016 | 原国家卫生计生委《预防接种工作规范（2016年版）》 | 深圳市卫健委转载 doc：<https://wjw.sz.gov.cn/attachment/1/1625/1625198/12386105.doc> | 已被 2023 年版替代，引用时要注明。第五章「常见反应的处置」有发热 37.5 ℃、红肿 15/30 mm、卡介苗不能热敷的原文 | 读过第五章 |
+| 疫苗管理法 | 《中华人民共和国疫苗管理法》（2019） | 市场监管总局转载：<https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_dde03480953841a5912c864dc29003d0.html> | 法律，可以直接引用。第六、四十五、四十七、四十八、四十九、五十二条 | 读过相关条文 |
+| 健康素养释义2024 | 国家卫生健康委《中国公民健康素养——基本知识与技能释义（2024年版）》（通知：国卫办宣传函〔2024〕191号） | <https://www.gov.cn/lianbo/bumen/202405/P020240530783730074981.pdf> | 政府文件，可以引用。第 10 条：免疫规划 / 非免疫规划的区分，「是否免费不是两类疫苗的区分标准」 | 读过第 10 条 |
+| 贵州非免规划2024 | 贵州省卫生健康委《贵州省非免疫规划疫苗接种方案（2024年版）》 | <https://wjw.guizhou.gov.cn/zwgk/gzhgfxwjsjk/gfxwjsjk/202412/P020241227536504672215.doc> | 省级政府文件，可以引用。各种自费疫苗的接种对象年龄、剂次、替代原则；优先免疫规划疫苗。只代表贵州，说明书变更以说明书为准 | 读过全文 |
+| 罗湖百白破护理2026 | 深圳市罗湖区卫生健康局《百白破疫苗接种后的家庭护理》2026-06-03 | <https://www.sz.gov.cn/ztfw/ylws/wyw_183957/ywzsk_184570/content/post_12821672.html> | 政府网站，可以引用。「出现下面这些情况，请立即就医」清单（≥38.5 ℃ 超 48 h 或 ≥39 ℃、红肿 >5 cm、过敏、抽搐等）。土豆片、芦荟外敷别引 | 读过 |
+| 健康中国接种问答 | 汕尾市卫生健康局转载「健康中国」《儿童是否有必要接种流感疫苗？呼吸道感染期间，儿童能否接种疫苗？》2024-01-24 | <https://www.shanwei.gov.cn/swwjj/zwgk/content/post_1005758.html> | 政府网站转载，可以引用。急性期不建议接种、痊愈后 1～2 周、规范补种不影响效果、疫苗发热的特点 | 读过（「健康中国」原文没找） |
+| 宁夏疾控接种科普 | 宁夏卫健委网站转载宁夏疾控中心《儿童疫苗接种，你需要了解这些》2023-04-25 | <https://wsjkw.nx.gov.cn/sy_279/jknx/jkkp/202304/t20230425_4044215.html> | 政府网站，可以引用。感冒、发烧、腹泻期间等病好再打 | 读过 |
+| 新华社疾控局发布会2026-03 | 新华社《疾控专家提示，这些疫苗请及时接种》2026-03-26（国家疾控局发布会） | <https://www.news.cn/20260326/caf14a79b4794c6ebf9507f653a967c4/c.html> | 媒体报道，短引。EV71 疫苗 6 月龄以上尽早、12 月龄前完成全程 | 读过；发布会实录没找 |
+| WHO常规免疫表1 | WHO. Table 1: Summary of WHO Position Papers – Recommendations for Routine Immunization（updated December 2025） | <https://www.who.int/publications/m/item/table-1-who-recommendations-for-routine-immunization>（PDF <https://cdn.who.int/media/docs/default-source/immunization/immunization_schedules/immunization-summary-table-1.pdf>） | 只转述。Hib、PCV、轮状为所有规划都应包括；水痘、流感为有特定条件的规划 | 读过表头分类 |
+| 英国绿皮书第6章 | UKHSA. Immunisation against infectious disease (Green Book), Chapter 6: Contraindications and special considerations（2017-08） | <https://www.gov.uk/government/publications/contraindications-and-special-considerations-the-green-book-chapter-6> | OGL v3.0，转述。无发热的小病不推迟；急性病（如 >38.5 ℃）推迟到康复 | 读过相关段落 |
+| NHS接种家长须知 | NHS. Vaccination tips for parents | <https://www.nhs.uk/vaccinations/vaccination-tips-for-parents/> | OGL v3.0，转述 | 读过 |
+| NHS接种时间表 | NHS. NHS vaccinations and when to have them | <https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/> | OGL v3.0，转述。多数疫苗错过了能补 | 读过 |
