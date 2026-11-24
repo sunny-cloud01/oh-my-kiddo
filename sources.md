@@ -484,3 +484,23 @@
 | 陕西擤鼻涕 | 陕西省卫健委（北京儿童医院 王蓬鹏 张杰）《帮孩子处理鼻涕 试试这些方法》2023-12-11 | <https://sxwjw.shaanxi.gov.cn/ywgz/gbbj/202312/t20231211_2310123.html> | 政府网站，可以引用。本关没用上，留给擤鼻涕、洗鼻相关条目 | 读过 |
 | 北京小汤山空调 | 北京市卫健委转载北京小汤山医院《警惕“空”中隐患，健康不“调”线》2026-06-18 | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202606/t20260618_4705604.html> | 政府网站，可以引用。本关没用上，中医色彩重 | 读过 |
 | EPA加湿器 | US EPA. Use and Care of Home Humidifiers（2026-04-29 更新） | <https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers> | 美国联邦政府网页，转述。便携式每天换水擦干、每三天清洗 | 读过 |
+
+## 第 15 关新增
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 卫健委早期发展 | 国家卫健委办公厅《婴幼儿早期发展服务指南（试行）》，国卫办妇幼函〔2024〕467号（2024-12-05） | 正文：<https://www.gov.cn/zhengce/zhengceku/202502/content_7002859.htm>；附件 1 养育风险评估表：<https://www.gov.cn/zhengce/zhengceku/202502/P020250208652548882576.pdf> | 政府文件，可以直接引用。回应性照护定义、养育风险（养育原则不一致、频繁换养育人、吼或打骂、视屏产品）、发育标志（6 月龄分熟人生人、8 月龄怕陌生人）、「0～3岁的婴幼儿应当不接触任何形式的视屏类产品」、养育照护小组活动 0–3 岁 12 次。第三方转录本 pharnexcloud 不再使用 | 读过 |
+| 新华网早期发展 | 新华网 (2025-02-08). 莫将视屏类产品当“玩伴” 国家卫生健康委指导加强婴幼儿早期发展服务 | <https://www.news.cn/20250208/8c24ccee789b45acb3604f12c0a9f7b7/c.html> | 媒体报道，佐证上面指南正文 | 读过 |
+| 人口报早期发展 | 中国人口新闻网 (2025-02-12). 如何科学育儿？有关服务指南发布 | <https://jkb.com.cn/rkb/toutiao/2025/0212/500828.html> | 同上，含「0至3岁的婴幼儿应当不接触任何形式的视屏类产品」 | 读过 |
+| 近视十条 | 国家卫健委办公厅《防控儿童青少年近视核心知识十条》，国卫办妇幼函〔2023〕278号 | <https://www.gov.cn/zhengce/zhengceku/202307/content_6894284.htm> | 政府文件，可以直接引用。第四条 0～3 岁不使用视屏类电子产品；第二条户外 2 小时；1～3 岁定期屈光筛查 | 读过 |
+| 家庭教育促进法 | 中华人民共和国家庭教育促进法（2021-10-23 通过，2022-01-01 施行） | <https://www.12371.cn/2021/10/23/ARTI1634992677881629.shtml>（共产党员网转载；人大网原链接抓取失败） | 法律，可以直接引用。第五、十四（其他家庭成员协助配合）、十七（亲自养育、相机而教）、二十二、二十三条（不得实施家庭暴力） | 读过 |
+| 托育大纲 | 国家卫健委《托育机构保育指导大纲（试行）》，国卫人口发〔2021〕2号 | <https://wjw.xuancheng.gov.cn/OpennessContent/download/2219410.html>（宣城市卫健委转载） | 第 10 关已用；本关用「情感与社会性」分月龄要点和指导建议、「限制屏幕时间」 | 读过 |
+| WHO 5岁以下活动 | WHO (2019). Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age（新闻稿含推荐摘要） | <https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more> | 只转述。1 岁不建议看屏幕；2 岁每天不超过 1 小时，越少越好；1–2 岁每天活动至少 180 分钟 | 读过（新闻稿，指南全文没读） |
+| AAP屏幕问答 | AAP Q&A Portal (2026-10-08). Discussing Screen Time with Parents of Infants and Toddlers: Guidance for Clinicians | <https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/> | 只转述加链接。除视频通话外限制；18 个月以上每天不超过 1 小时；少开背景电视。页面点名推荐节目，本书不跟 | 读过 |
+| AAP视频通话 | AAP Q&A Portal (2026-03-24). Tips for Video Chatting with Infants and Toddlers | <https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/tips-for-video-chatting-with-infants-and-toddlers/> | 只转述。视频通话不算屏幕时间 | 读过 |
+| 屏幕队列 | Takahashi I, et al. (2023). Screen Time at Age 1 Year and Communication and Problem-Solving Developmental Delay at 2 and 4 Years. JAMA Pediatrics, 177(10):1039-1046. PubMed 37603356 | <https://pubmed.ncbi.nlm.nih.gov/37603356/> | 日本出生队列 7097 对；1 岁 ≥4 h/d 对 <1 h/d，2 岁沟通落后 OR 4.78（3.24–7.06）。观察研究 | 读过摘要 |
+| NHS发脾气 | NHS. Temper tantrums | <https://www.nhs.uk/baby/babys-development/behaviour/temper-tantrums/> | OGL v3，转述并附声明。含打人、咬人的应对 | 读过 |
+| NHS行为问题 | NHS. Dealing with child behaviour problems | <https://www.nhs.uk/baby/babys-development/behaviour/dealing-with-child-behaviour-problems/> | 同上。全家一致、不打屁股、表扬好行为 | 读过 |
+| NHS分离焦虑 | NHS. Separation anxiety | <https://www.nhs.uk/baby/babys-development/behaviour/separation-anxiety/> | 同上。6 个月到 3 岁常见；练短时间分开、告别方式、何时求助 | 读过 |
+| 人民日报早教 | 人民日报 (2025-06-02). 早教，是“真启蒙”还是“卖焦虑”？（深阅读） | <https://paper.people.com.cn/rmrb/pc/content/202506/02/content_30076643.html> | 媒体调查，短引。早教市场乱象、退费难、专家提醒警惕焦虑营销 | 读过 |
+| 原书第30节 | 《高性价比人生指南》第 30 节 上学以后的孩子（第 4、5、16、17 条） | <https://github.com/eternity4719/HowToLiveBetter/blob/main/book/30-上学以后的孩子.md> | CC BY 4.0，写明出处 | 读过 |
