@@ -94,7 +94,7 @@ node tools/q.mjs handoff --body "…"
 - 英国 NICE、美国 AAP：只转述加链接。
 - 英国 NHS 翻成中文算改编：可以写明「英国 NHS 网站……（转述）」，来源后面附「Contains public sector information licensed under the Open Government Licence v3.0」；不能暗示 NHS 认可或审过本书。
 - 引《高性价比人生指南》的内容写明出处（CC BY 4.0）。
-- 本仓库内容打算用 CC BY 4.0（还没加 LICENSE，等用户定）。
+- 本仓库内容用 CC BY 4.0（用户 2026-11-25 定，全文在 `LICENSE`），脚本用 MIT（`tools/LICENSE`）。所以别往仓库里搬任何许可更严的原文（WHO 的 NC-SA、NICE、AAP），只转述。
 
 ## 账号
 
