@@ -1,0 +1,45 @@
+name: 纠错：出处不对、过时、说过头
+description: 引文对不上原文、文件已更新、数字有误、「可以」写成了「应该」……
+title: "[纠错] Q___ "
+labels: ["反馈:纠错", "待分拣"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: 哪一条
+      placeholder: Q003
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 哪类问题
+      options:
+        - 引文和原文对不上
+        - 文件已经更新或作废
+        - 数字有误
+        - 说过头了（可以 → 应该、科普 → 规定、年龄套错）
+        - 漏了重要的情况
+        - 国内外分歧没写清
+        - 链接打不开
+        - 错别字、读不通
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: 条目原句
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 出处实际怎么说
+      description: 请附上能打开的链接，最好贴一小段原文
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: 建议怎么改

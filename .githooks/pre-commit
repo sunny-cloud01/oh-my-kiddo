@@ -1,4 +1,5 @@
 #!/bin/sh
-# 提交前：检查问题有没有被删、状态和条目对不对，通过后刷新镜像和看板
+# 提交前：检查题库和条目，刷新看板、目录和合订本
 node tools/check.mjs --write || exit 1
-git add registry.json STATUS.md
+node tools/build-book.mjs || exit 1
+git add registry.json STATUS.md CONTENTS.md BOOK.md

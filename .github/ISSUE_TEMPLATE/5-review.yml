@@ -1,0 +1,45 @@
+name: 专业审读（医生 / 药师 / 护士）
+description: 认领一条或一关来审读，尤其欢迎审读红线层
+title: "[审读] "
+labels: ["反馈:专业审读", "待分拣"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        非常感谢。本书目前没有任何医生审核过，你的意见会直接让它更安全。
+        审过的条目可以加一行「专业审读：姓名或昵称、执业领域、日期」，**写不写名字由你定**。
+  - type: dropdown
+    id: role
+    attributes:
+      label: 执业领域
+      options:
+        - 儿科医生
+        - 其他科医生
+        - 药师
+        - 护士
+        - 其他医疗相关
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: 想审哪些
+      placeholder: 比如 Q005、第 1 关发烧、全部红线层
+    validations:
+      required: true
+  - type: dropdown
+    id: credit
+    attributes:
+      label: 署名方式
+      options:
+        - 写真名和执业领域
+        - 写昵称和执业领域
+        - 只写执业领域
+        - 不署名
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 审读意见（可以之后再补）
+      description: 按「条目原句 → 应该怎么说 → 依据」写就行

@@ -117,7 +117,8 @@ export function fetchAll() {
     return {
       number: n.number,
       title: n.title,
-      id: m ? m[1] : null,
+      // 只有带关卡标签的「Q编号 问题」才算题库里的问题；别的 issue（读者反馈、纠错、投稿）不进题库
+      id: m && stageL.length ? m[1] : null,
       q: m ? m[2] : n.title,
       open: n.state === 'OPEN',
       stateReason: n.stateReason,
@@ -133,6 +134,10 @@ export function fetchAll() {
     };
   });
   return issues;
+}
+
+export function feedback(issues) {
+  return issues.filter((i) => !i.id && !i.isHandoff);
 }
 
 export function questions(issues) {
@@ -206,6 +211,10 @@ export function lintEntry(q, { final = false } = {}) {
     need(/未经医生审核/, '红线层要标「未经医生审核」');
   }
   if (q.layers.length === 1 && q.layers[0] === '③') need(/^- 证据等级：C\b/m, '纯经验条目证据等级只能是 C');
+  const plain = (t.match(/^- 说人话：[\s\S]*?(?=^- 依据|^> 原文)/m) || [''])[0] + (t.match(/^- 家长经验.*$/m) || [''])[0];
+  const bold = (plain.match(/\*\*[^*]+\*\*/g) || []).length;
+  if (bold < 3 || bold > 8) errs.push(`${q.id}：说人话和家长经验里加粗 ${bold} 处，要 3 到 8 处`);
+  if (!/^- 来源：.*<https?:\/\//m.test(t)) errs.push(`${q.id}：来源里至少要有一个链接 <https://…>`);
   if (final && /待核/.test(t)) errs.push(`${q.id}：完成的条目里还有「待核」`);
   return errs;
 }
@@ -237,6 +246,8 @@ export function renderStatus(issues, stages) {
   lines.push('# 进度看板', '', '> 由 `node tools/check.mjs --write` 从 GitHub Issues 生成，别手改。', '');
   lines.push(`${'■'.repeat(filled)}${'□'.repeat(20 - filled)} ${pct}%（完成 ${done} / 有效 ${live.length}）`, '');
   lines.push(STATUSES.map((s) => `${s} ${count(s)}`).join(' · '), '');
+  const fb = feedback(issues).filter((i) => i.open);
+  lines.push(`读者反馈待分拣：${fb.length} 个${fb.length ? '（' + fb.map((i) => `#${i.number}`).join('、') + '）' : ''}`, '');
 
   lines.push('## 按关卡', '', '| 关 | 名称 | 总数 | 完成 | 进行中 | 待办 |', '|---|---|---|---|---|---|');
   for (const [n, name] of Object.entries(stages)) {

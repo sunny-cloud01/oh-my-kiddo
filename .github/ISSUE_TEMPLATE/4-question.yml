@@ -1,0 +1,48 @@
+name: 提一个新问题
+description: 书里还没有、你真遇到过或很担心的问题
+title: "[新问题] "
+labels: ["反馈:新问题", "待分拣"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先在 [目录](https://github.com/sunny-cloud01/HowToCareForKids/blob/main/CONTENTS.md) 里搜一下，看看是不是已经有了。
+  - type: textarea
+    id: question
+    attributes:
+      label: 问题
+      description: 用家长自己的话问，比如「孩子半夜咳到吐，要不要去急诊」
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 大概属于哪一关
+      options:
+        - 发烧
+        - 咳嗽
+        - 流鼻涕、鼻塞
+        - 吐、拉、便秘
+        - 出疹和常见传染病
+        - 用药和家庭药箱
+        - 看病
+        - 吃
+        - 睡
+        - 拉撒和身体清洁
+        - 意外和安全
+        - 长个子和发育
+        - 疫苗
+        - 日常照护
+        - 情绪和管教
+        - 爸妈自己
+        - 0–1 岁
+        - 不确定
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么想知道（可选）
+      description: 遇到的情况、查过哪些说法、哪里让你拿不准
+  - type: textarea
+    id: sources
+    attributes:
+      label: 你知道的出处（可选）

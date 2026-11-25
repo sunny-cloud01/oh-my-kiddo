@@ -42,9 +42,7 @@ const qs = questions(issues);
 const ids = new Set();
 
 // 1. 编号：格式、不重复、从 Q001 连续、上次有的这次都还在
-for (const i of issues) {
-  if (!i.id && !i.isHandoff) errs.push(`#${i.number}「${i.title}」：标题不是「Q编号 问题」格式，也不是交接记录`);
-}
+// 读者开的反馈 issue（纠错、投稿、提新问题）不进题库，这里不管；维护者分拣后用 q.mjs add 收进来
 for (const q of qs) {
   if (ids.has(q.id)) errs.push(`${q.id}：编号重复`);
   ids.add(q.id);

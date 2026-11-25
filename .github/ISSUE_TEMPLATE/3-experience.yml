@@ -1,0 +1,37 @@
+name: 家长经验投稿
+description: 分享你家实际遇到了什么、怎么做的、管不管用
+title: "[经验] Q___ "
+labels: ["反馈:家长经验", "待分拣"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        家长经验会写进条目的「家长经验（C）」一行。经验不能违反红线和指南，和指南冲突的做法不收录，会在备注里说明原因。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 保护孩子的隐私
+      options:
+        - label: 我没有写孩子的真实姓名、生日、照片、病历，也没有写医院、医生的名字和能认出我家的信息
+          required: true
+        - label: 我同意这段经验按 CC BY 4.0 许可整理进本书
+          required: true
+  - type: input
+    id: entry
+    attributes:
+      label: 和哪一条有关（可选）
+      placeholder: Q009，或者写「书里没有」
+  - type: input
+    id: age
+    attributes:
+      label: 孩子当时多大
+      placeholder: 1 岁 3 个月
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: 遇到了什么、怎么做的、管不管用
+      description: 随口写就行，我们会整理。如果后来看了医生，医生怎么说也写上
+    validations:
+      required: true

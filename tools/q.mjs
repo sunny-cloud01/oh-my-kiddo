@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GitHub Issues 唯一的写入口（相当于 provital 的 pnpm work）。用法：node tools/q.mjs help
+// GitHub Issues 唯一的写入口。用法：node tools/q.mjs help
 import fs from 'node:fs';
 import {
   gh, repo, fetchAll, questions, findQ, nextId, handoffIssue, commentTags, hasOpenQuestion, approvedAfterCheck, lastHandoff,

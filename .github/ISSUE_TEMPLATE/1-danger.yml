@@ -1,0 +1,48 @@
+name: ⚠️ 危险内容：可能伤到孩子的错误
+description: 该去医院却写成在家观察、数字错了、出现了药量或品牌……最优先处理
+title: "[危险] Q___ "
+labels: ["反馈:危险内容", "待分拣"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你。我们会在 **48 小时内**回复，确认有风险的先在条目顶部加警告再改。
+        如果孩子现在就不舒服，请先去医院或打 120。
+  - type: input
+    id: entry
+    attributes:
+      label: 哪一条
+      description: 条目编号，比如 Q005
+      placeholder: Q005
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: 有问题的原句
+      description: 直接从条目里复制
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: 为什么可能伤到孩子
+      description: 比如：会让家长在该去医院时留在家里
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: 你认为应该怎么说，依据是什么
+      description: 有出处链接最好；没有也可以先提
+  - type: dropdown
+    id: who
+    attributes:
+      label: 你的身份（可选）
+      options:
+        - 家长
+        - 医生
+        - 药师
+        - 护士
+        - 其他
+        - 不方便说

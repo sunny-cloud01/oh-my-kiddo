@@ -1,0 +1,21 @@
+name: PR 条目检查
+on:
+  pull_request:
+    paths:
+      - 'entries/**'
+      - 'tools/**'
+      - 'registry.json'
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 条目格式（离线，不需要 GitHub 权限）
+        run: node tools/lint.mjs
+      - name: 目录和合订本能正常生成
+        run: node tools/build-book.mjs
