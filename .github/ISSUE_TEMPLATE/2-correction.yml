@@ -3,6 +3,10 @@ description: 引文对不上原文、文件已更新、数字有误、「可以�
 title: "[纠错] Q___ "
 labels: ["反馈:纠错", "待分拣"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **请不要写孩子的真实姓名、生日、照片、病历，也不要写医院和医生的名字。**
   - type: input
     id: entry
     attributes:
@@ -43,3 +47,10 @@ body:
     id: fix
     attributes:
       label: 建议怎么改
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 许可
+      options:
+        - label: 我同意我写的内容按 CC BY 4.0 许可整理进本书
+          required: true

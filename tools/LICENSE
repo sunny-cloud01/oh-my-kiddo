@@ -1,5 +1,7 @@
 MIT License
 
+适用范围：本仓库 tools/、.githooks/、.github/ 下的脚本和配置。条目和文档按根目录 LICENSE（CC BY 4.0）。
+
 Copyright (c) 2026 sunny-cloud01
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

@@ -29,6 +29,7 @@ export const LAYER_LABELS = { '①': '层:① 红线', '②': '层:② 原则', 
 export const HANDOFF_LABEL = '元:交接';
 export const MINE_LABEL = '你提过';
 export const ID_RE = /^(Q\d{3}) (.+)$/;
+export const TRUSTED = ['OWNER', 'MEMBER', 'COLLABORATOR'];
 
 export function repo() {
   if (process.env.GITHUB_REPOSITORY) return process.env.GITHUB_REPOSITORY;
@@ -38,7 +39,7 @@ export function repo() {
   return m[1];
 }
 
-// 用仓库主人的账号调 gh，不改本机的默认账号（默认账号留给别的项目）
+// 用仓库主人的账号调 gh（本机可能登了多个账号，这样不用切换默认账号）
 let TOKEN = null;
 function ownerToken() {
   if (process.env.GITHUB_ACTIONS) return process.env.GH_TOKEN;
@@ -47,7 +48,7 @@ function ownerToken() {
   try {
     TOKEN = execFileSync('gh', ['auth', 'token', '--hostname', 'github.com', '--user', owner], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
   } catch {
-    throw new Error(`本机 gh 没登录 ${owner}。先跑：gh auth login --hostname github.com --git-protocol https --web（浏览器里登 ${owner}），再 gh auth switch 切回原来的默认账号`);
+    throw new Error(`本机 gh 没登录 ${owner}。先跑：gh auth login --hostname github.com --git-protocol https --web（浏览器里登 ${owner}）`);
   }
   return TOKEN;
 }
@@ -103,7 +104,7 @@ export function stagesFromLabels() {
   return stages;
 }
 
-const QUERY = `query($owner:String!,$name:String!,$endCursor:String){repository(owner:$owner,name:$name){issues(first:50,after:$endCursor,orderBy:{field:CREATED_AT,direction:ASC}){pageInfo{hasNextPage endCursor} nodes{number title state stateReason labels(first:30){nodes{name}} comments(last:100){nodes{body createdAt}}}}}}`;
+const QUERY = `query($owner:String!,$name:String!,$endCursor:String){repository(owner:$owner,name:$name){issues(first:50,after:$endCursor,orderBy:{field:CREATED_AT,direction:ASC}){pageInfo{hasNextPage endCursor} nodes{number title state stateReason labels(first:30){nodes{name}} comments(last:100){nodes{body createdAt authorAssociation author{login}}}}}}}`;
 
 // 拉下全部 issue，整理成统一结构
 export function fetchAll() {
@@ -130,7 +131,9 @@ export function fetchAll() {
       layers: Object.keys(LAYER_LABELS).filter((k) => labels.includes(LAYER_LABELS[k])),
       mine: labels.includes(MINE_LABEL),
       isHandoff: labels.includes(HANDOFF_LABEL),
-      comments: n.comments.nodes,
+      // 只认维护者和协作者写的流程评论；读者在 Q 问题下的评论照常显示，但不算 [核对] / [决定]
+      comments: n.comments.nodes.filter((c) => TRUSTED.includes(c.authorAssociation)),
+      allComments: n.comments.nodes,
     };
   });
   return issues;
@@ -215,6 +218,7 @@ export function lintEntry(q, { final = false } = {}) {
   const bold = (plain.match(/\*\*[^*]+\*\*/g) || []).length;
   if (bold < 3 || bold > 8) errs.push(`${q.id}：说人话和家长经验里加粗 ${bold} 处，要 3 到 8 处`);
   if (!/^- 来源：.*<https?:\/\//m.test(t)) errs.push(`${q.id}：来源里至少要有一个链接 <https://…>`);
+  if (!/DISCLAIMER\.md/.test(t)) errs.push(`${q.id}：条目末尾缺免责声明那一行（见 entries/TEMPLATE.md）`);
   if (final && /待核/.test(t)) errs.push(`${q.id}：完成的条目里还有「待核」`);
   return errs;
 }
@@ -266,8 +270,6 @@ export function renderStatus(issues, stages) {
   if (!open.length) lines.push('（无）');
   for (const q of open) lines.push(`- ${q.id}（#${q.number}）${q.q}：看最后一条 [问题]，没回就按默认答案做`);
 
-  lines.push('', '## 最近交接', '');
-  lines.push(lastHandoff(issues)?.replace(/^## /, '### ') || '（还没有）');
 
   lines.push('', '## 全部问题', '', '| 编号 | issue | 关 | 问题 | 层 | 状态 |', '|---|---|---|---|---|---|');
   for (const q of qs) lines.push(`| ${q.id} | #${q.number} | ${q.stage} | ${q.mine ? '✋ ' : ''}${q.q} | ${q.layers.join('')} | ${q.status} |`);

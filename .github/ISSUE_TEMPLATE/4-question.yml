@@ -6,6 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        **请不要写孩子的真实姓名、生日、照片、病历，也不要写医院和医生的名字。**
         先在 [目录](https://github.com/sunny-cloud01/HowToCareForKids/blob/main/CONTENTS.md) 里搜一下，看看是不是已经有了。
   - type: textarea
     id: question
@@ -46,3 +47,10 @@ body:
     id: sources
     attributes:
       label: 你知道的出处（可选）
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 许可
+      options:
+        - label: 我同意我写的内容按 CC BY 4.0 许可整理进本书
+          required: true
