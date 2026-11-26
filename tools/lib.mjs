@@ -253,6 +253,8 @@ export function lintEntry(q, { final = false } = {}) {
     if (!m) errs.push(`${q.id}：有效期格式应为「核对到 YYYY-MM；YYYY-MM-DD 之后需复核」`);
     else if (m[1] < today()) errs.push(`${q.id}：有效期 ${m[1]} 已过，要复核`);
   }
+  const title = (t.match(/^### (.+)$/m) || [, ''])[1];
+  if ([...title].length > 40) errs.push(`${q.id}：标题 ${[...title].length} 字，不能超过 40 字`);
   if (!/^- 依据类型：\S/m.test(t)) errs.push(`${q.id}：缺「依据类型」一行`);
   if (q.layers.includes('①') && !/^> 红线：\S/m.test(t)) errs.push(`${q.id}：红线条目缺「> 红线：」说明行（写明照抄的是什么）`);
   const types = t.match(/^- 依据类型：(.*)$/m);
@@ -269,8 +271,7 @@ export function lintPending(q) {
   if (!fs.existsSync(p)) return [];
   const t = fs.readFileSync(p, 'utf8');
   const out = [];
-  const title = (t.match(/^### (.+)$/m) || [, ''])[1];
-  if ([...title].length > 40) out.push(`${q.id}：标题 ${[...title].length} 字，超过 40 字（T14）`);
+
   const exp = t.match(/^- 有效期：核对到 \d{4}-\d{2}；(\d{4}-\d{2}-\d{2})/m);
   if (exp) {
     const soon = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
