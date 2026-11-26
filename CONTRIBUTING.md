@@ -183,7 +183,7 @@ node tools/build-book.mjs                   # 生成目录和合订本
 git config core.hooksPath .githooks         # 打开提交前自动检查
 ```
 
-读者开的反馈 Issue 带 `反馈:` 开头的标签，不进题库。分拣时：能改条目的直接改；是新问题的，用 `q.mjs add` 建编号，在反馈 Issue 里留言指向新编号后关闭。
+跨多条条目的修改建成改进任务（`node tools/q.mjs task add`，编号 T01、T02…，带「类型:改进」标签），对某一条的待处理意见用 `[审视]` 评论记在那条的 Issue 下。读者开的反馈 Issue 带 `反馈:` 开头的标签，不进题库。分拣时：能改条目的直接改；是新问题的，用 `q.mjs add` 建编号，在反馈 Issue 里留言指向新编号后关闭。
 
 ## 许可
 

@@ -5,6 +5,7 @@ import {
   gh, repo, fetchAll, questions, findQ, nextId, handoffIssue, commentTags, hasOpenQuestion, approvedAfterCheck, lastHandoff,
   lintEntry, comment, issueBody, stageLabel, layerLabels, stagesFromLabels,
   STATUSES, FLOW, BACKWARD, OPEN_STATUSES, MINE_LABEL,
+  tasks, findTask, nextTaskId, TASK_LABEL,
 } from './lib.mjs';
 
 const HELP = `用法：
@@ -18,8 +19,14 @@ const HELP = `用法：
   node tools/q.mjs shelve Q097 --reason 理由               搁置：关闭但不删除
   node tools/q.mjs handoff --body "十行以内"               收工交接
 
+改进任务（跨多条条目的修改，不进题库）：
+  node tools/q.mjs task add "标题" --file 正文.md          新建，编号 T01、T02…
+  node tools/q.mjs task list                              列出全部任务
+  node tools/q.mjs task note T01 --tag 问题 --body "…"     记一笔（或 --file）
+  node tools/q.mjs task close T01 --reason 理由            做完或不做，都要写理由
+
 状态：${STATUSES.join(' → ')}（合并、搁置是旁路）
-标签：经验 起草 核对 问题 决定 交接 备注`;
+标签：经验 起草 核对 问题 决定 交接 备注 审视（审视 = 独立审视或读者提出、待处理的问题）`;
 
 function parse(argv) {
   const out = { _: [] };
@@ -66,6 +73,11 @@ try {
       console.log('\n最近交接：\n' + (h || '（还没有）'));
       console.log('\n接下来：');
       for (const q of upcoming(qs, 5)) console.log(`  ${q.id}（#${q.number}）【${q.status}】${q.q}`);
+      const ts = tasks(issues).filter((x) => x.open);
+      if (ts.length) {
+        console.log('\n改进任务（进行中）：');
+        for (const x of ts) console.log(`  ${x.taskId}（#${x.number}）${hasOpenQuestion(x) ? '【等你回答】' : ''}${x.q.replace(/^T\d{2} /, '')}`);
+      }
       break;
     }
     case 'next': {
@@ -156,6 +168,31 @@ try {
       const h = handoffIssue(fetchAll());
       post(h.number, comment('交接', text));
       console.log(`已记到交接记录（#${h.number}）`);
+      break;
+    }
+    case 'task': {
+      const [sub, ...args] = o._;
+      const issues = fetchAll();
+      if (sub === 'add') {
+        const title = args.join(' ').trim();
+        if (!title) throw new Error('要写标题：task add "标题" --file 正文.md');
+        const id = nextTaskId(issues);
+        const url = gh(['issue', 'create', '-R', R, '--title', `${id} ${title}`, '--body', bodyOf(o), '--label', TASK_LABEL]).trim();
+        console.log(`已新建 ${id}：${url}`);
+      } else if (sub === 'list') {
+        for (const x of tasks(issues)) console.log(`${x.taskId}（#${x.number}）${x.open ? '进行中' : '已关闭'}${hasOpenQuestion(x) ? '【等你回答】' : ''} ${x.q.replace(/^T\d{2} /, '')}`);
+      } else if (sub === 'note') {
+        const x = findTask(issues, args[0]);
+        if (o.tag === '交接') throw new Error('交接用 handoff');
+        post(x.number, comment(o.tag, bodyOf(o)));
+        console.log(`已记到 ${x.taskId}（#${x.number}）[${o.tag}]`);
+      } else if (sub === 'close') {
+        const x = findTask(issues, args[0]);
+        const why = reason(o);
+        post(x.number, comment('备注', `关闭。理由：${why}`));
+        gh(['issue', 'close', String(x.number), '-R', R, '--reason', o['not-planned'] ? 'not planned' : 'completed']);
+        console.log(`${x.taskId} 已关闭`);
+      } else throw new Error('用法见 node tools/q.mjs help');
       break;
     }
     default:

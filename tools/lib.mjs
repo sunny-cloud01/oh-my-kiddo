@@ -24,7 +24,10 @@ export const FLOW = {
 };
 // 往回走必须写理由
 export const BACKWARD = new Set(['起草>问你', '核对>起草', '完成>起草', '搁置>待办']);
-export const TAGS = ['经验', '起草', '核对', '问题', '决定', '交接', '备注'];
+export const TAGS = ['经验', '起草', '核对', '问题', '决定', '交接', '备注', '审视'];
+// 改进任务：跨多条条目的修改（比如「全书术语加解释」），不进题库，标题是「T编号 任务」
+export const TASK_LABEL = '类型:改进';
+export const TASK_RE = /^(T\d{2}) (.+)$/;
 export const LAYER_LABELS = { '①': '层:① 红线', '②': '层:② 原则', '③': '层:③ 经验' };
 export const HANDOFF_LABEL = '元:交接';
 export const MINE_LABEL = '你提过';
@@ -131,6 +134,8 @@ export function fetchAll() {
       layers: Object.keys(LAYER_LABELS).filter((k) => labels.includes(LAYER_LABELS[k])),
       mine: labels.includes(MINE_LABEL),
       isHandoff: labels.includes(HANDOFF_LABEL),
+      isTask: labels.includes(TASK_LABEL),
+      taskId: labels.includes(TASK_LABEL) ? (n.title.match(TASK_RE) || [])[1] || null : null,
       // 只认维护者和协作者写的流程评论；读者在 Q 问题下的评论照常显示，但不算 [核对] / [决定]
       comments: n.comments.nodes.filter((c) => TRUSTED.includes(c.authorAssociation)),
       allComments: n.comments.nodes,
@@ -140,7 +145,22 @@ export function fetchAll() {
 }
 
 export function feedback(issues) {
-  return issues.filter((i) => !i.id && !i.isHandoff);
+  return issues.filter((i) => !i.id && !i.isHandoff && !i.isTask);
+}
+
+export function tasks(issues) {
+  return issues.filter((i) => i.isTask).sort((a, b) => (a.taskId || '').localeCompare(b.taskId || ''));
+}
+
+export function findTask(issues, id) {
+  const t = issues.find((i) => i.taskId === id);
+  if (!t) throw new Error(`没有 ${id}`);
+  return t;
+}
+
+export function nextTaskId(issues) {
+  const max = Math.max(0, ...tasks(issues).map((t) => Number((t.taskId || 'T0').slice(1))));
+  return 'T' + String(max + 1).padStart(2, '0');
 }
 
 export function questions(issues) {
@@ -259,6 +279,12 @@ export function renderStatus(issues, stages) {
   lines.push(STATUSES.map((s) => `${s} ${count(s)}`).join(' · '), '');
   const fb = feedback(issues).filter((i) => i.open);
   lines.push(`读者反馈待分拣：${fb.length} 个${fb.length ? '（' + fb.map((i) => `#${i.number}`).join('、') + '）' : ''}`, '');
+  const ts = tasks(issues);
+  if (ts.length) {
+    lines.push('## 改进任务', '', '| 编号 | issue | 任务 | 状态 | 等你回答 |', '|---|---|---|---|---|');
+    for (const x of ts) lines.push(`| ${x.taskId || '？'} | #${x.number} | ${x.q.replace(TASK_RE, '$2')} | ${x.open ? '进行中' : '已关闭'} | ${hasOpenQuestion(x) ? '是' : ''} |`);
+    lines.push('');
+  }
 
   lines.push('## 按关卡', '', '| 关 | 名称 | 总数 | 完成 | 进行中 | 待办 |', '|---|---|---|---|---|---|');
   for (const [n, name] of Object.entries(stages)) {

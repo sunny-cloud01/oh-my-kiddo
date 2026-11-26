@@ -43,6 +43,16 @@ const ids = new Set();
 
 // 1. 编号：格式、不重复、从 Q001 连续、上次有的这次都还在
 // 读者开的反馈 issue（纠错、投稿、提新问题）不进题库，这里不管；维护者分拣后用 q.mjs add 收进来
+// 改进任务：编号格式、不重复；关闭的要写理由
+{
+  const seen = new Set();
+  for (const x of issues.filter((i) => i.isTask)) {
+    if (!x.taskId) { errs.push(`#${x.number}「${x.title}」：带改进任务标签，但标题不是「T编号 任务」格式`); continue; }
+    if (seen.has(x.taskId)) errs.push(`${x.taskId}：编号重复`);
+    seen.add(x.taskId);
+    if (!x.open && !x.comments.some((c) => /关闭。理由：\S/.test(c.body))) errs.push(`${x.taskId}（#${x.number}）：关了，但没写关闭理由（用 q.mjs task close）`);
+  }
+}
 for (const q of qs) {
   if (ids.has(q.id)) errs.push(`${q.id}：编号重复`);
   ids.add(q.id);
