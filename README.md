@@ -48,6 +48,7 @@
 
 ## 怎么读
 
+- **先查去不去医院**：[TRIAGE.md](TRIAGE.md) 把全书的就医分档汇总成一张表：打 120、马上去医院、尽快去、在家观察，每行都链到出处条目。
 - **按关卡查**：[CONTENTS.md](CONTENTS.md) 列出全部 108 个问题和结论。
 - **一页读完**：[BOOK.md](BOOK.md) 是合订本，适合打印或存进手机。
 - **单独一条**：都在 [`entries/`](entries/) 里，文件名就是编号，比如 [`entries/Q003.md`](entries/Q003.md)。
@@ -157,6 +158,7 @@
 ```
 entries/          条目正文，一个问题一个文件（Q001.md …）
 entries/TEMPLATE.md   条目模板
+TRIAGE.md         去医院速查表：全书就医分档和共用数字汇总
 CONTENTS.md       目录（自动生成）
 BOOK.md           合订本（自动生成）
 sources.md        出处库：读过哪些原文、能怎么用
