@@ -24,6 +24,19 @@ for (const id of ids) {
   errs.push(...lintEntry({ id, layers }, { final: q?.status === '完成' }));
   pending.push(...lintPending({ id, layers }));
 }
+// T17：同一段「> 原文」一字不差出现在两个条目里，提醒改成只在一处照抄、别处引用（只提醒，不报错）
+{
+  const seen = new Map();
+  for (const id of ids) {
+    const p = path.join(ENTRIES, `${id}.md`);
+    if (!fs.existsSync(p)) continue;
+    for (const m of fs.readFileSync(p, 'utf8').matchAll(/^> 原文：(.{40,})$/gm)) {
+      const key = m[1].replace(/\s+/g, '');
+      if (seen.has(key) && seen.get(key) !== id) pending.push(`${id}：有一段原文和 ${seen.get(key)} 一字不差，考虑只在一处照抄（T17）`);
+      else seen.set(key, id);
+    }
+  }
+}
 for (const n of notes) console.log('ℹ ' + n);
 if (pending.length) {
   const show = process.argv.includes('--pending');
