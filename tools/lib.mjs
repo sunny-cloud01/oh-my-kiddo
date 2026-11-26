@@ -253,6 +253,8 @@ export function lintEntry(q, { final = false } = {}) {
     if (!m) errs.push(`${q.id}：有效期格式应为「核对到 YYYY-MM；YYYY-MM-DD 之后需复核」`);
     else if (m[1] < today()) errs.push(`${q.id}：有效期 ${m[1]} 已过，要复核`);
   }
+  if (!/^- 依据类型：\S/m.test(t)) errs.push(`${q.id}：缺「依据类型」一行`);
+  if (q.layers.includes('①') && !/^> 红线：\S/m.test(t)) errs.push(`${q.id}：红线条目缺「> 红线：」说明行（写明照抄的是什么）`);
   const types = t.match(/^- 依据类型：(.*)$/m);
   if (types && !types[1].split('、').every((x) => EVIDENCE_TYPES.includes(x.trim()))) errs.push(`${q.id}：依据类型只能是 ${EVIDENCE_TYPES.join('、')}，用「、」隔开`);
   if (final && /待核/.test(t)) errs.push(`${q.id}：完成的条目里还有「待核」`);
@@ -261,14 +263,12 @@ export function lintEntry(q, { final = false } = {}) {
 
 export const EVIDENCE_TYPES = ['法规标准', '指南共识', '研究', '科普', '经验'];
 
-// 2026-11 改进任务（T09、T15、T08）新加的要求：全部条目迁移完之前只提醒、不报错，迁移完并入 lintEntry
+// 还在迁移中的要求：只提醒、不报错（T14 标题字数；有效期快到期）
 export function lintPending(q) {
   const p = entryPath(q.id);
   if (!fs.existsSync(p)) return [];
   const t = fs.readFileSync(p, 'utf8');
   const out = [];
-  if (!/^- 依据类型：\S/m.test(t)) out.push(`${q.id}：缺「依据类型」一行（T09）`);
-  if (q.layers.includes('①') && !/^> 红线：\S/m.test(t)) out.push(`${q.id}：红线条目缺「> 红线：」说明行（T09）`);
   const title = (t.match(/^### (.+)$/m) || [, ''])[1];
   if ([...title].length > 40) out.push(`${q.id}：标题 ${[...title].length} 字，超过 40 字（T14）`);
   const exp = t.match(/^- 有效期：核对到 \d{4}-\d{2}；(\d{4}-\d{2}-\d{2})/m);
