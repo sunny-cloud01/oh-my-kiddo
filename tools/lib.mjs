@@ -218,6 +218,13 @@ export function lintEntry(q, { final = false } = {}) {
   const bold = (plain.match(/\*\*[^*]+\*\*/g) || []).length;
   if (bold < 3 || bold > 8) errs.push(`${q.id}：说人话和家长经验里加粗 ${bold} 处，要 3 到 8 处`);
   if (!/^- 来源：.*<https?:\/\//m.test(t)) errs.push(`${q.id}：来源里至少要有一个链接 <https://…>`);
+  // 提到别的条目要用链接 [Q005](Q005.md)，而且那一条得存在
+  for (const m of t.matchAll(/\]\((Q\d{3})\.md\)/g)) {
+    if (!fs.existsSync(entryPath(m[1]))) errs.push(`${q.id}：链接到的 ${m[1]} 不存在`);
+  }
+  const bare = t.split('\n').filter((l) => !l.startsWith('### ') && !l.startsWith('<!--'))
+    .join('\n').replace(/\[[^\]]*\]\([^)]*\)|<https?:[^>]*>/g, '').match(/(?<![A-Za-z0-9])Q\d{3}(?!\d)/g);
+  if (bare) errs.push(`${q.id}：提到 ${[...new Set(bare)].join('、')} 没加链接，跑一下 node tools/link-refs.mjs`);
   if (!/DISCLAIMER\.md/.test(t)) errs.push(`${q.id}：条目末尾缺免责声明那一行（见 entries/TEMPLATE.md）`);
   if (final && /待核/.test(t)) errs.push(`${q.id}：完成的条目里还有「待核」`);
   return errs;

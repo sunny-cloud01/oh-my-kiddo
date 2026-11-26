@@ -59,6 +59,7 @@
 3. 本地自查（需要 Node.js 18 或以上，没有第三方依赖）：
 
    ```bash
+   node tools/link-refs.mjs      # 把正文里提到的「Q005」变成能点的链接
    node tools/lint.mjs Q003
    ```
 
@@ -177,6 +178,7 @@ node tools/q.mjs move Q009 完成
 node tools/q.mjs merge Q015 --into Q014 --reason "…"
 node tools/q.mjs shelve Q097 --reason "…"
 node tools/check.mjs                        # 检查题库和条目
+node tools/link-refs.mjs                    # 给条目里提到的编号加链接
 node tools/build-book.mjs                   # 生成目录和合订本
 git config core.hooksPath .githooks         # 打开提交前自动检查
 ```

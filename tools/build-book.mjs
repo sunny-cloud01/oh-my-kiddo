@@ -56,7 +56,7 @@ for (const [n, name] of Object.entries(reg.stages)) {
   for (const q of qs) {
     const e = entry(q.id);
     if (!e) continue;
-    const body = e.text.replace(/^<!--[\s\S]*?-->\n?/gm, '').replace(/^> 本条不是医疗建议.*$/m, '').trim();
+    const body = e.text.replace(/^<!--[\s\S]*?-->\n?/gm, '').replace(/^> 本条不是医疗建议.*$/m, '').replace(/\]\((Q\d{3})\.md\)/g, (_, id) => `](#${id.toLowerCase()})`).trim();
     b.push(`<a id="${q.id.toLowerCase()}"></a>`, '', `**${q.id}｜${q.q}**`, '', body, '', '---', '');
   }
 }
