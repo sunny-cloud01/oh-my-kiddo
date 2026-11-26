@@ -5,7 +5,7 @@
 // 层（①②③）从 registry.json 里读；新条目还没进题库的，按「②」检查，并提醒维护者先建问题。
 import fs from 'node:fs';
 import path from 'node:path';
-import { lintEntry, REG, ENTRIES } from './lib.mjs';
+import { lintEntry, lintPending, REG, ENTRIES } from './lib.mjs';
 
 const reg = JSON.parse(fs.readFileSync(REG, 'utf8'));
 const byId = Object.fromEntries(reg.questions.map((q) => [q.id, q]));
@@ -16,13 +16,20 @@ const ids = args.length
 
 const errs = [];
 const notes = [];
+const pending = [];
 for (const id of ids) {
   const q = byId[id];
   if (!q) notes.push(`${id}：题库里还没有这个问题，按「②」层检查；合并前请维护者用 q.mjs add 建问题`);
   const layers = (q?.layers || '②').split('');
   errs.push(...lintEntry({ id, layers }, { final: q?.status === '完成' }));
+  pending.push(...lintPending({ id, layers }));
 }
 for (const n of notes) console.log('ℹ ' + n);
+if (pending.length) {
+  const show = process.argv.includes('--pending');
+  console.log(`ℹ 新规则还没迁移完的提醒 ${pending.length} 处${show ? '：' : '（加 --pending 看明细）'}`);
+  if (show) for (const n of pending) console.log('  - ' + n);
+}
 if (errs.length) {
   console.error(`✗ 条目格式没过，${errs.length} 处：`);
   for (const e of errs) console.error('  - ' + e);

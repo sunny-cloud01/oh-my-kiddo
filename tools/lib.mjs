@@ -246,8 +246,35 @@ export function lintEntry(q, { final = false } = {}) {
     .join('\n').replace(/\[[^\]]*\]\([^)]*\)|<https?:[^>]*>/g, '').match(/(?<![A-Za-z0-9])Q\d{3}(?!\d)/g);
   if (bare) errs.push(`${q.id}：提到 ${[...new Set(bare)].join('、')} 没加链接，跑一下 node tools/link-refs.mjs`);
   if (!/DISCLAIMER\.md/.test(t)) errs.push(`${q.id}：条目末尾缺免责声明那一行（见 entries/TEMPLATE.md）`);
+  // 有效期：写了就要格式对；过期报错
+  const exp = t.match(/^- 有效期：(.*)$/m);
+  if (exp) {
+    const m = exp[1].match(/^核对到 \d{4}-\d{2}；(\d{4}-\d{2}-\d{2}) 之后需复核/);
+    if (!m) errs.push(`${q.id}：有效期格式应为「核对到 YYYY-MM；YYYY-MM-DD 之后需复核」`);
+    else if (m[1] < today()) errs.push(`${q.id}：有效期 ${m[1]} 已过，要复核`);
+  }
+  const types = t.match(/^- 依据类型：(.*)$/m);
+  if (types && !types[1].split('、').every((x) => EVIDENCE_TYPES.includes(x.trim()))) errs.push(`${q.id}：依据类型只能是 ${EVIDENCE_TYPES.join('、')}，用「、」隔开`);
   if (final && /待核/.test(t)) errs.push(`${q.id}：完成的条目里还有「待核」`);
   return errs;
+}
+
+export const EVIDENCE_TYPES = ['法规标准', '指南共识', '研究', '科普', '经验'];
+
+// 2026-11 改进任务（T09、T15、T08）新加的要求：全部条目迁移完之前只提醒、不报错，迁移完并入 lintEntry
+export function lintPending(q) {
+  const p = entryPath(q.id);
+  if (!fs.existsSync(p)) return [];
+  const t = fs.readFileSync(p, 'utf8');
+  const out = [];
+  if (!/^- 依据类型：\S/m.test(t)) out.push(`${q.id}：缺「依据类型」一行（T09）`);
+  if (q.layers.includes('①') && !/^> 红线：\S/m.test(t)) out.push(`${q.id}：红线条目缺「> 红线：」说明行（T09）`);
+  const exp = t.match(/^- 有效期：核对到 \d{4}-\d{2}；(\d{4}-\d{2}-\d{2})/m);
+  if (exp) {
+    const soon = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    if (exp[1] >= today() && exp[1] <= soon) out.push(`${q.id}：有效期 ${exp[1]} 快到了，30 天内要复核`);
+  }
+  return out;
 }
 
 export function gitShow(rel) {
