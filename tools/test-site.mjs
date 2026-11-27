@@ -174,7 +174,7 @@ const idsOf = (rel) => (ids[rel] ??= new Set([...pageOf(rel).matchAll(/\sid="([^
 for (const rel of htmlFiles) {
   const s = read(path.join(SITE, rel));
   if (/\.(js|css|svg)$/.test(rel)) {
-    ok(!/https?:\/\/(?!creativecommons\.org)/.test(s.replace(/\/\/.*$/gm, '')) || rel === 'search-index.js', `${rel}：引用了外部地址`);
+    ok(!/https?:\/\/(?!creativecommons\.org|www\.w3\.org\/2000\/svg)/.test(s.replace(/\/\/.*$/gm, '')) || rel === 'search-index.js', `${rel}：引用了外部地址`);
     ok(!/document\.cookie|localStorage|sessionStorage|navigator\.sendBeacon|fetch\(|XMLHttpRequest/.test(s), `${rel}：用了 cookie、存储或联网`);
     ok(!/@import|url\(\s*['"]?https?:/.test(s), `${rel}：CSS 引了外部资源`);
     continue;

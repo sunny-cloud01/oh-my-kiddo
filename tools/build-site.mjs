@@ -319,34 +319,37 @@ export function call120Html(tip) {
 }
 
 function gradeBadge(g) {
-  return `<span class="grade grade-${g}" title="证据等级 ${g}，只表示证据有多硬">证据 ${g}</span>`;
+  return `<span class="grade grade-${g}" title="证据等级 ${g}：只表示证据有多硬，不表示危险程度">证据 ${g}</span>`;
 }
 
+// 一条的版式：编号和问题是小标签，结论是大标题；一行元信息；红线的 120 提示紧跟标题；
+// 说人话是正文（加粗处在样式里做成荧光笔底色）；成本、家长经验是次要块；红线说明和原文单独成引文；依据、来源、备注折起来。
 function entryHtml(e, R, ctx, tip) {
   const id = e.id;
-  const layers = e.layers.map((l) => `<span class="layer${l === '①' ? ' layer-red' : ''}">${LAYER[l]}</span>`).join('');
-  const sec = (label, field, inner, cls = '') => `<section class="f${cls ? ' ' + cls : ''}"><h3>${label}</h3>${mark(id, field, inner)}</section>`;
+  const layers = e.layers.map((l) => LAYER[l]).join('、');
   const parts = [];
   parts.push(`<article class="entry${e.isRed ? ' is-red' : ''}" id="${id}" aria-labelledby="${id}-t">`);
-  parts.push(`<header class="entry-head"><p class="entry-q">${mark(id, '问题', esc(e.q))}</p><h2 class="entry-title" id="${id}-t">${mark(id, '标题', R.inl(e.titleC, ctx))}</h2>`);
-  parts.push(`<p class="entry-meta"><a class="qid" href="#${id}" aria-label="${id} 本条链接">${id}</a>${layers}${gradeBadge(e.grade)}</p></header>`);
-  if (e.isRed) {
-    parts.push(call120Html(tip));
-    parts.push(`<p class="redline-note">${mark(id, '红线', `红线：${R.md(e.redNote, ctx)}`)}</p>`);
+  parts.push(`<header class="entry-head"><p class="entry-label"><a class="qid" href="#${id}" title="本条链接">${id}</a><span class="entry-q">${mark(id, '问题', esc(e.q))}</span></p>`);
+  parts.push(`<h2 class="entry-title" id="${id}-t">${mark(id, '标题', R.inl(e.titleC, ctx))}</h2>`);
+  parts.push(`<p class="entry-meta"><span class="layer${e.isRed ? ' layer-red' : ''}">${layers}</span>${gradeBadge(e.grade)}<span class="reviewed">复核 ${mark(id, '复核', esc(e.reviewed))}</span></p></header>`);
+  if (e.isRed) parts.push(call120Html(tip));
+  parts.push(`<section class="plain" aria-label="说人话"><h3 class="vh">说人话</h3>${mark(id, '说人话', R.tree(e.plain, ctx))}</section>`);
+  parts.push(`<dl class="aside"><div><dt>成本</dt><dd>${mark(id, '成本', `<p>${R.inl(e.cost, ctx)}</p>`)}</dd></div>${e.experience ? `<div><dt>家长经验（C）</dt><dd>${mark(id, '家长经验（C）', R.tree(e.experience, ctx))}</dd></div>` : ''}</dl>`);
+  if (e.isRed || e.quotes.length) {
+    parts.push(`<section class="quoted" aria-label="原文"><h3>原文</h3>`);
+    if (e.isRed) parts.push(`<p class="redline-note">${mark(id, '红线', `红线：${R.md(e.redNote, ctx)}`)}</p>`);
+    parts.push(e.quotes.map((q, i) => `<blockquote class="quote">${mark(id, `原文${i + 1}`, renderQuote(q, R, ctx))}</blockquote>`).join(''));
+    if (e.isRed) parts.push(`<p class="not-reviewed">${mark(id, '未经医生审核', NOT_REVIEWED)}</p>`);
+    parts.push(`</section>`);
   }
-  parts.push(sec('说人话', '说人话', R.tree(e.plain, ctx), 'f-plain'));
-  if (e.quotes.length) {
-    parts.push(`<section class="f f-quotes"><h3>原文</h3>${e.quotes.map((q, i) => `<blockquote class="quote">${mark(id, `原文${i + 1}`, renderQuote(q, R, ctx))}</blockquote>`).join('')}${e.isRed ? `<p class="not-reviewed">${mark(id, '未经医生审核', NOT_REVIEWED)}</p>` : ''}</section>`);
-  }
-  parts.push(sec('成本', '成本', `<p>${R.inl(e.cost, ctx)}</p>`));
-  if (e.experience) parts.push(sec('家长经验（C）', '家长经验（C）', R.tree(e.experience, ctx), 'f-exp'));
-  parts.push(sec('备注', '备注', R.tree(e.notes, ctx)));
-  parts.push(`<details class="more"><summary>依据和来源</summary>`);
+  const sec = (label, field, inner) => `<section class="f"><h4>${label}</h4>${mark(id, field, inner)}</section>`;
+  parts.push(`<details class="more"><summary>依据和来源</summary><div class="more-body">`);
   parts.push(sec('依据', '依据', R.tree(e.basis, ctx)));
-  parts.push(`<section class="f"><h3>证据等级</h3><p>${mark(id, '证据等级', `<strong>${e.grade}</strong>${esc(e.gradeNote)}`)}</p><p>依据类型：${mark(id, '依据类型', esc(e.types))}</p></section>`);
+  parts.push(`<section class="f"><h4>证据等级</h4><p>${mark(id, '证据等级', `<strong>${e.grade}</strong>${esc(e.gradeNote)}`)}</p><p>依据类型：${mark(id, '依据类型', esc(e.types))}</p></section>`);
   parts.push(sec('来源', '来源', `<ol class="sources">${e.sources.map((s, i) => `<li>${R.md(s, ctx)}${i < e.sources.length - 1 ? '；' : ''}</li>`).join('')}</ol>`));
-  parts.push(`</details>`);
-  parts.push(`<p class="entry-dates">复核：${mark(id, '复核', esc(e.reviewed))}${e.validity ? `<br>有效期：${mark(id, '有效期', esc(e.validity))}` : ''}</p>`);
+  parts.push(sec('备注', '备注', R.tree(e.notes, ctx)));
+  parts.push(`</div></details>`);
+  if (e.validity) parts.push(`<p class="validity">有效期：${mark(id, '有效期', esc(e.validity))}</p>`);
   parts.push(`<p class="entry-foot">${mark(id, '页脚', R.md(e.footer, ctx))}</p>`);
   parts.push(`</article>`);
   return parts.join('\n');
@@ -357,14 +360,15 @@ function tocHtml(reg, entriesByStage, ctx, current) {
   const P = ctx.prefix || '';
   return GROUPS.map((g) => `<div class="toc-group"><p class="toc-group-name">${esc(g.name)}</p><ul>${g.stages.map((n) => {
     const here = n === current;
-    const list = here ? `<ul class="toc-entries">${entriesByStage[n].map((e) => `<li><a href="#${e.id}" data-spy="${e.id}"><span class="toc-qid">${e.id}</span>${esc(e.q)}</a></li>`).join('')}</ul>` : '';
-    return `<li${here ? ' class="is-current"' : ''}><a href="${P}${stageFile(n)}"${here ? ' aria-current="page"' : ''}><span class="toc-n">${n}</span>${esc(reg.stages[n])}</a>${list}</li>`;
+    const list = here ? `<ol class="toc-entries">${entriesByStage[n].map((e) => `<li><a href="#${e.id}" data-spy="${e.id}"><span class="toc-qid">${e.id}</span><span>${esc(e.q)}</span></a></li>`).join('')}</ol>` : '';
+    return `<li${here ? ' class="is-current"' : ''}><a class="toc-stage" href="${P}${stageFile(n)}"${here ? ' aria-current="page"' : ''}><span class="toc-n">${n}</span><span>${esc(reg.stages[n])}</span></a>${list}</li>`;
   }).join('')}</ul></div>`).join('');
 }
 
-function page({ title, desc, body, ctx, toc = null, wide = false, canonical = '', head = '', scripts = [] }) {
+// 外壳：左边一栏是书的目录（窄屏变成抽屉），右边是正文。每页顶上都有免责一行。
+function page({ title, desc, body, ctx, toc, here = '', head = '', scripts = [] }) {
   const P = ctx.prefix || '';
-  const nav = [['index.html#toc', '目录'], ['triage.html', '去医院速查'], ['search.html', '搜索'], ['about.html', '怎么读']];
+  const links = [['index.html', '封面和目录', 'home'], ['triage.html', '去医院速查', 'triage'], ['about.html', '怎么读和免责声明', 'about']];
   return `<!doctype html>
 <html lang="zh-Hans">
 <head>
@@ -373,36 +377,48 @@ function page({ title, desc, body, ctx, toc = null, wide = false, canonical = ''
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f6f1">
+<meta name="theme-color" content="#f7f3ea">
 <meta name="referrer" content="no-referrer">
-${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<link rel="icon" href="${P}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${P}assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${P}assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 ${head}</head>
-<body${toc ? ' class="has-toc"' : ''}>
+<body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="site-head">
-<div class="site-head-in">
-<a class="brand" href="${P}index.html">养娃不慌</a>
-<nav class="head-nav" aria-label="主要">
-${nav.map(([h, t]) => `<a href="${P}${h}">${t}</a>`).join('\n')}
-</nav>
-</div>
-<p class="notice"><span data-notice>${esc(NOTICE)}</span><a href="${P}about.html#disclaimer">免责声明</a></p>
+<header class="mbar">
+<a class="mbar-brand" href="${P}index.html">养娃不慌</a>
+<a class="mbar-menu" href="#sidebar" aria-controls="sidebar" aria-expanded="false">目录</a>
 </header>
-<div class="layout${wide ? ' is-wide' : ''}">
-${toc ? `<nav class="toc" aria-label="全书目录">${toc}</nav>\n` : ''}<main id="main" tabindex="-1">
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="目录和导航">
+<div class="sb-top">
+<a class="sb-brand" href="${P}index.html">养娃不慌</a>
+<p class="sb-tag">1–3 岁有据可查的养娃手册</p>
+<a class="sb-close" href="#">关闭目录</a>
+</div>
+<form class="sb-search" action="${P}search.html" method="get" role="search">
+<label class="vh" for="sb-q">搜索全书</label>
+<input id="sb-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="搜索全书">
+</form>
+<nav class="sb-links" aria-label="常用">
+${links.map(([h, t, k]) => `<a href="${P}${h}"${k === here ? ' aria-current="page"' : ''}>${t}</a>`).join('\n')}
+</nav>
+<nav class="toc" aria-label="全书目录">${toc}</nav>
+</aside>
+<div class="content">
+<p class="notice"><span data-notice>${esc(NOTICE)}</span><a href="${P}about.html#disclaimer">免责声明</a></p>
+<main id="main" tabindex="-1">
 ${body}
 </main>
-</div>
 <footer class="site-foot">
-<div class="site-foot-in">
 <p>养娃不慌：1–3 岁有据可查的养娃手册。内容按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a> 许可发布，网页由仓库里的 Markdown 自动生成，只换排版，不改字。</p>
-<p>原文、出处和修改记录：<a href="${REPO_URL}">GitHub 仓库</a>。发现错误请<a href="${REPO_URL}/issues">提 Issue</a>。</p>
-<p>本站不用 cookie，不统计访问，不加载外部字体或脚本。</p>
-</div>
+<p>原文、出处和修改记录在 <a href="${REPO_URL}">GitHub 仓库</a>；发现错误请<a href="${REPO_URL}/issues">提 Issue</a>。本站不用 cookie，不统计访问，不加载外部字体或脚本。</p>
 </footer>
+</div>
+</div>
+<a class="scrim" href="#" tabindex="-1" aria-hidden="true"></a>
 <script src="${P}assets/site.js" defer></script>
-${scripts.map((s) => `<script src="${P}${s}" defer></script>`).join('\n')}
+${scripts.map((x) => `<script src="${P}${x}" defer></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -441,33 +457,25 @@ export function build({ write = true } = {}) {
   // 首页
   const tagline = (readme.match(/<p align="center"><b>(.+?)<\/b><br>(.+?)<\/p>/) || []);
   if (!tagline[1]) die('README.md：找不到标语那一段');
-  const firstReads = blocks(mdSection(readme, '## 先看这几条'));
-  const frIntro = firstReads.find((b) => b.k === 'p');
-  const frTable = firstReads.find((b) => b.k === 'table');
-  if (!frIntro || !frTable) die('README.md「先看这几条」格式变了');
+  const allToc = tocHtml(reg, byStage, top, null);
   const homeBody = `
-<section class="hero">
+<header class="cover">
 <h1>养娃不慌</h1>
-<p class="lede"><strong>${esc(tagline[1])}</strong></p>
-<p class="lede-2">${esc(tagline[2])}</p>
+<p class="cover-sub">${esc(tagline[1])}</p>
+<p class="cover-intro">${esc(tagline[2])}</p>
+</header>
 ${call120Html(tip)}
 <form class="search-form" action="search.html" method="get" role="search">
-<label for="home-q">搜问题、结论或症状</label>
+<label for="home-q">在全书里搜问题、结论或症状</label>
 <div class="search-row"><input id="home-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="比如：发烧 夜里"><button type="submit">搜索</button></div>
 </form>
-<p class="hero-links"><a class="btn" href="triage.html">去医院速查：打 120、马上去、尽快去、在家观察</a></p>
-</section>
-<section class="first-reads" aria-labelledby="fr-h">
-<h2 id="fr-h">先看这几条</h2>
-<p>${R.md(frIntro.raw, top)}</p>
-<dl class="fr-list">${frTable.rows.map((r) => `<div><dt>${R.md(r[0], top)}</dt><dd>${R.md(r[1], top)}</dd></div>`).join('')}</dl>
-</section>
+<p class="cover-links">先查去不去医院，看<a href="triage.html">去医院速查</a>；第一次来，先读<a href="about.html">怎么读和免责声明</a>。</p>
 <section class="contents" id="toc" aria-labelledby="toc-h">
 <h2 id="toc-h">目录</h2>
-<p class="contents-sub">${stageNums.length} 关，${entries.length} 个问题。每关一页，点问题直接到那一条。</p>
-${GROUPS.map((g) => `<div class="c-group"><h3>${esc(g.name)}</h3>${g.stages.map((n) => `<div class="c-stage"><h4><a href="${stageFile(n)}">第 ${n} 关 ${esc(reg.stages[n])}</a><span class="c-count">${byStage[n].length} 条</span></h4><ol class="c-entries">${byStage[n].map((e) => `<li><a href="${stageFile(n)}#${e.id}"><span class="c-qid">${e.id}</span><span class="c-q">${esc(e.q)}</span></a>${e.isRed ? '<span class="c-red">红线</span>' : ''}</li>`).join('')}</ol></div>`).join('')}</div>`).join('\n')}
+<p class="contents-sub">${stageNums.length} 关，${entries.length} 个问题。每关一页，点问题直接到那一条；标「红线」的条目照抄官方原文。</p>
+${GROUPS.map((g) => `<section class="c-group" aria-label="${esc(g.name)}"><h3>${esc(g.name)}</h3>${g.stages.map((n) => `<div class="c-stage"><h4><a href="${stageFile(n)}">第 ${n} 关　${esc(reg.stages[n])}</a></h4><ol class="c-entries">${byStage[n].map((e) => `<li><a href="${stageFile(n)}#${e.id}"><span class="c-qid">${e.id}</span><span class="c-q">${esc(e.q)}</span>${e.isRed ? '<span class="c-red">红线</span>' : ''}</a></li>`).join('')}</ol></div>`).join('')}</section>`).join('\n')}
 </section>`;
-  put('index.html', page({ title: '养娃不慌：1–3 岁有据可查的养娃手册', desc: tagline[2], body: homeBody, ctx: top, wide: true }));
+  put('index.html', page({ title: '养娃不慌：1–3 岁有据可查的养娃手册', desc: tagline[2], body: homeBody, ctx: top, toc: allToc, here: 'home' }));
 
   // 关卡页
   order.forEach((n, i) => {
@@ -477,14 +485,14 @@ ${GROUPS.map((g) => `<div class="c-group"><h3>${esc(g.name)}</h3>${g.stages.map(
     const list = byStage[n];
     const body = `
 <header class="stage-head">
-<h1>第 ${n} 关 ${esc(reg.stages[n])}</h1>
+<h1>第 ${n} 关　${esc(reg.stages[n])}</h1>
 <p class="stage-sub">属于「${esc(g.name)}」，${list.length} 个问题。</p>
-<nav class="stage-toc" aria-label="本关问题"><ol>${list.map((e) => `<li><a href="#${e.id}"><span class="toc-qid">${e.id}</span>${esc(e.q)}</a></li>`).join('')}</ol></nav>
+<nav class="stage-toc" aria-label="本关问题"><ol>${list.map((e) => `<li><a href="#${e.id}"><span class="toc-qid">${e.id}</span><span>${esc(e.q)}</span></a></li>`).join('')}</ol></nav>
 </header>
 ${list.map((e) => entryHtml(e, R, ctx, tip)).join('\n')}
 <nav class="pager" aria-label="上一关和下一关">
-${prev ? `<a class="pager-prev" href="${stageFile(prev)}"><span>上一关</span>第 ${prev} 关 ${esc(reg.stages[prev])}</a>` : '<span></span>'}
-${next ? `<a class="pager-next" href="${stageFile(next)}"><span>下一关</span>第 ${next} 关 ${esc(reg.stages[next])}</a>` : '<span></span>'}
+${prev ? `<a class="pager-prev" href="${stageFile(prev)}"><span class="pager-k">上一关</span><span>第 ${prev} 关　${esc(reg.stages[prev])}</span></a>` : '<span></span>'}
+${next ? `<a class="pager-next" href="${stageFile(next)}"><span class="pager-k">下一关</span><span>第 ${next} 关　${esc(reg.stages[next])}</span></a>` : '<span></span>'}
 </nav>`;
     put(stageFile(n), page({ title: `第 ${n} 关 ${reg.stages[n]}｜养娃不慌`, desc: `养娃不慌第 ${n} 关「${reg.stages[n]}」：${list.map((e) => e.q).join('；').slice(0, 120)}`, body, ctx, toc: tocHtml(reg, byStage, ctx, n) }));
   });
@@ -526,7 +534,7 @@ ${lv.groups.map((gr) => `<tbody>${gr.name ? `<tr class="t-group"><th scope="rowg
 <h1>${esc(triage.title)}</h1>
 <p>${R.md(triage.intro, tctx)}</p>
 <p>${R.md(triage.unsure, tctx)}</p>
-<nav class="t-jump" aria-label="四档"><ol>${triage.levels.map((lv, i) => `<li><a href="#level-${i + 1}">${esc(lv.name)}</a></li>`).join('')}</ol></nav>
+<nav class="t-jump" aria-label="四档"><span class="t-jump-k">跳到</span><ol>${triage.levels.map((lv, i) => `<li><a href="#level-${i + 1}">${esc(lv.name)}</a></li>`).join('')}</ol></nav>
 </header>
 ${triage.levels.map(levelHtml).join('\n')}
 <p class="t-foot">${R.md(triage.footnote, tctx)}</p>
@@ -542,7 +550,7 @@ ${triage.numbers.map((c) => `<tr>${c.map((x, j) => `<td data-label="${['数字',
 <ul>${triage.exceptions.map((x) => `<li>${R.md(x, tctx)}</li>`).join('')}</ul>
 <p>${R.md(triage.closing, tctx)}</p>
 </section>`;
-  put('triage.html', page({ title: '去医院速查｜养娃不慌', desc: '全书就医分档汇总：打 120、马上去医院、尽快去、在家观察。', body: triageBody, ctx: tctx, wide: true }));
+  put('triage.html', page({ title: '去医院速查｜养娃不慌', desc: '全书就医分档汇总：打 120、马上去医院、尽快去、在家观察。', body: triageBody, ctx: tctx, toc: allToc, here: 'triage' }));
 
   // 关于页：怎么读、证据等级和层、靠不住的地方、免责声明、许可
   const actx = { prefix: '', stage: null };
@@ -553,7 +561,7 @@ ${triage.numbers.map((c) => `<tr>${c.map((x, j) => `<td data-label="${['数字',
 <header class="page-head">
 <h1>怎么读这本书</h1>
 <p>下面几段照搬仓库首页的说明和免责声明。</p>
-<nav class="t-jump" aria-label="本页"><ol><li><a href="#about">这是什么</a></li><li><a href="#howto">这本书怎么用</a></li><li><a href="#evidence">证据等级和层</a></li><li><a href="#reliability">靠谱和靠不住的地方</a></li><li><a href="#disclaimer">免责声明</a></li><li><a href="#license">许可</a></li></ol></nav>
+<nav class="t-jump" aria-label="本页"><span class="t-jump-k">本页</span><ol><li><a href="#about">这是什么</a></li><li><a href="#howto">这本书怎么用</a></li><li><a href="#evidence">证据等级和层</a></li><li><a href="#reliability">靠谱和靠不住的地方</a></li><li><a href="#disclaimer">免责声明</a></li><li><a href="#license">许可</a></li></ol></nav>
 </header>
 ${aboutPart('about', '这是什么', mdSection(readme, '## 这是什么'))}
 ${aboutPart('howto', '这本书怎么用', mdSection(readme, '## 这本书怎么用'))}
@@ -562,7 +570,7 @@ ${aboutPart('reliability', '怎么保证靠谱，以及靠不住的地方', mdSe
 <section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-h"><h2 id="disclaimer-h">${R.md(discTitle.raw, actx)}</h2>
 ${mark('DISCLAIMER', 'all', R.blocksHtml(disc.filter((b) => b !== discTitle), actx, 1))}</section>
 ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
-  put('about.html', page({ title: '怎么读和免责声明｜养娃不慌', desc: '怎么读这本书、证据等级 A/B/C、红线/原则/经验三层，以及免责声明。', body: aboutBody, ctx: actx, wide: false }));
+  put('about.html', page({ title: '怎么读和免责声明｜养娃不慌', desc: '怎么读这本书、证据等级 A/B/C、红线/原则/经验三层，以及免责声明。', body: aboutBody, ctx: actx, toc: allToc, here: 'about' }));
 
   // 搜索
   const index = entries.map((e) => ({
@@ -582,10 +590,10 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
 </header>
 <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
 <ol class="results" id="results"></ol>`;
-  put('search.html', page({ title: '搜索｜养娃不慌', desc: '在全书 108 个问题里搜索，离线，在你的设备上完成。', body: searchBody, ctx: top, scripts: ['search-index.js', 'assets/search.js'] }));
+  put('search.html', page({ title: '搜索｜养娃不慌', desc: '在全书 108 个问题里搜索，离线，在你的设备上完成。', body: searchBody, ctx: top, toc: allToc, scripts: ['search-index.js', 'assets/search.js'] }));
 
   // 404：Pages 对任何不存在的路径都返回它，链接写相对首页的（网站在项目子路径下，不能用 / 开头）
-  put('404.html', page({ title: '找不到这一页｜养娃不慌', desc: '找不到这一页', ctx: top, body: `<header class="page-head"><h1>找不到这一页</h1><p>可能是链接写错了。请从<a href="index.html#toc">目录</a>找，或者<a href="search.html">搜索</a>。</p></header>` }));
+  put('404.html', page({ title: '找不到这一页｜养娃不慌', desc: '找不到这一页', ctx: top, toc: allToc, body: `<header class="page-head"><h1>找不到这一页</h1><p>可能是链接写错了。请从<a href="index.html#toc">目录</a>找，或者<a href="search.html">搜索</a>。</p></header>` }));
 
   // 静态资源
   const assets = path.join(ROOT, 'tools', 'site');
