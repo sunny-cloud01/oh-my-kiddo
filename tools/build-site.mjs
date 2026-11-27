@@ -377,7 +377,7 @@ function page({ title, desc, body, ctx, toc, here = '', head = '', scripts = [] 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#f2f5ef">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="${P}assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${P}assets/site.css">

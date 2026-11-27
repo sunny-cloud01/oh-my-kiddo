@@ -1,5 +1,5 @@
 /* Hallmark · shape: long document (reference book: contents rail left, one stage per page right) · genre: editorial · theme: custom · idea: "a printed handbook on the night table: find the question, read the bold, trust the quoted source" · vibe: "warm paper, book serif heads, one green, red only for 120"
- * paper: #f7f3ea with a faint grain · accent: #2f5d4f · display: system serif (Songti SC / Noto Serif SC) · body: system sans (PingFang SC / Noto Sans SC), both pinned to system faces by the maintainer
+ * paper: #f2f5ef (pale green tint, same family as the mini program's #f4f6f1) with a faint neutral grain · accent: #2f5d4f · display: system serif (Songti SC / Noto Serif SC) · body: system sans (PingFang SC / Noto Sans SC), both pinned to system faces by the maintainer
  * nav: sticky contents rail, a drawer under 900px · signature: each entry's conclusion set as a book heading, the bold phrases of 说人话 marked like a highlighter · states: hover, focus, current, open, empty, no-script
  * axes: light/roman-serif/chromatic-green · posture: restrained · contrast: pass · copy: verbatim · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V3 · weakest: V, the paper, serif and single green are pinned by the maintainer; spent the page on hierarchy inside each entry instead */
@@ -7,19 +7,19 @@
 /* Hallmark · dismissed 41 · accent-ink and accent never sit on each other; each is checked against paper and surface instead */
 
 :root {
-  --color-paper: #f7f3ea;
-  --color-paper-2: #f1ecdf;
-  --color-paper-3: #ebe4d3;
+  --color-paper: #f2f5ef;
+  --color-paper-2: #e9efe6;
+  --color-paper-3: #e0e8dc;
   --color-ink: #1b2420;
   --color-ink-2: #39443e;
   --color-muted: #5b6259;
-  --color-line: #dcd3c1;
-  --color-line-2: #c9bfa9;
+  --color-line: #d3ddcf;
+  --color-line-2: #bccab7;
   --color-accent: #2f5d4f;
   --color-accent-ink: #234539;
-  --color-accent-soft: #dfe8e0;
-  --color-accent-tint: #e6eee4;
-  --color-highlight: #d3e4d6;
+  --color-accent-soft: #d6e4d8;
+  --color-accent-tint: #d9e6da;
+  --color-highlight: #c5dccb;
   --color-on-accent: #fbfaf5;
   --color-red-ink: #a61d14;
   --color-red-bg: #fdeeeb;
@@ -27,7 +27,7 @@
   --color-focus: #2f5d4f;
   --color-scrim: rgb(27 36 32 / 0.32);
   --color-shadow: rgb(27 36 32 / 0.12);
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .29 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .29 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif", "Songti TC", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
@@ -170,7 +170,7 @@ main li > ul, main li > ol { margin-top: var(--space-2); }
 
 .grade { display: inline-flex; align-items: center; font-size: var(--text-xs); font-weight: 650; line-height: 1; padding: var(--space-1) var(--space-2); border-radius: 2px; border: 1px solid var(--color-accent); white-space: nowrap; }
 .grade-A { background: var(--color-accent); color: var(--color-on-accent); }
-.grade-B { background: var(--color-accent-soft); border-color: var(--color-accent-soft); color: var(--color-accent-ink); }
+.grade-B { background: var(--color-accent-soft); border-color: #b9cfbf; color: var(--color-accent-ink); }
 .grade-C { background: transparent; color: var(--color-accent-ink); }
 
 .call120 { margin-top: var(--space-5); max-width: var(--measure); padding: var(--space-3) var(--space-4); background: var(--color-red-bg); border: 1px solid var(--color-red-line); border-radius: var(--radius); color: var(--color-red-ink); line-height: 1.7; font-size: var(--text-md); }
