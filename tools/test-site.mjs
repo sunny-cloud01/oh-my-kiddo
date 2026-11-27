@@ -89,10 +89,37 @@ for (const q of done) {
   };
   same(one('问题'), q.q, `${q.id}：问题和 registry.json 不一样`);
   same(one('标题'), strip(md.match(/^### (.+)$/m)[1]), `${q.id}：标题不逐字`);
-  for (const name of ['说人话', '成本', '备注', '依据', '依据类型', '来源', '家长经验（C）', '有效期']) {
+  for (const name of ['说人话', '成本', '备注', '依据', '依据类型', '家长经验（C）', '有效期']) {
     const want = field(L, name);
     if (want === null) { ok(marks(art, `${q.id}:${name}`).length === 0, `${q.id}：Markdown 没有「${name}」，网页却有`); continue; }
     same(one(name), want, `${q.id}：「${name}」不逐字`);
+  }
+  // 来源：网址显示成短的，链接是全的。把每个短网址换回它的 href 再逐字比；短网址要来自同一个网址
+  {
+    const m = marks(art, `${q.id}:来源`);
+    ok(m.length === 1, `${q.id}：「来源」在网页上出现 ${m.length} 次，应为 1 次`);
+    const html = (m[0] || '').replace(/<a class="url" href="([^"]+)" title="([^"]+)" data-full>([^<]*)<\/a>/g, (_, href, title, text) => {
+      const u = decode(href), t = decode(text);
+      ok(decode(title) === u, `${q.id}：来源网址的 title 和 href 不一样`);
+      const bare = u.replace(/^https?:\/\//, '').replace(/^www\./, '');
+      ok(bare.startsWith(t.replace(/….*$/s, '')) && t.length <= bare.length, `${q.id}：短网址「${t}」不是从 ${u} 截出来的`);
+      return u;
+    });
+    same(visible(html), field(L, '来源'), `${q.id}：「来源」不逐字（短网址换回全网址后）`);
+    const n = field(L, '来源').split('；').length;
+    ok(new RegExp(`（${n} 条来源）`).test(art) && art.includes(`data-count="${n}"`), `${q.id}：「依据和来源」写的条数不是 ${n}`);
+  }
+  // 标题下的标签：从 <!-- 成本标签 --> 换算（这里另写一遍对照表，不用构建脚本的）
+  {
+    const MAP = { 钱: { 0: '不花钱', 少: '花钱少', 多: '花钱多' }, 时间: { 少: '省时间', 中: '要花点时间', 多: '费时间' }, 毅力: { 否: '不用毅力', 些: '要一点毅力', 是: '要毅力' }, 收益: { 大: '收益大', 中: '收益中', 小: '收益小' }, 口径: { 死亡率: '按死亡率算', 金钱: '按金钱算', 时间: '按时间算', 自由: '按自由算', 待定: '' } };
+    const kv = Object.fromEntries((md.match(/<!-- 成本标签: (.*?) -->/) || [, ''])[1].split(/\s+/).filter(Boolean).map((x) => x.split('=')));
+    const want = ['钱', '时间', '毅力', '收益', '口径'].map((k) => MAP[k][kv[k]]).filter((x) => x !== '');
+    ok(!want.includes(undefined), `${q.id}：成本标签有不认识的值`);
+    const got = [...art.matchAll(/<li class="badge tag" data-tag="[^"]+"[^>]*>([^<]*)<\/li>/g)].map((x) => x[1]);
+    same(got.join('、'), want.join('、'), `${q.id}：标题下的成本标签和 <!-- 成本标签 --> 对不上`);
+    const layersGot = [...art.matchAll(/<li class="badge layer[^"]*">([^<]*)<\/li>/g)].map((x) => x[1]).join('、');
+    same(layersGot, q.layers.split('').map((l) => ({ '①': '红线', '②': '原则', '③': '经验' })[l]).join('、'), `${q.id}：层的标签不对`);
+    ok(new RegExp(`<span class="badge grade grade-${field(L, '证据等级').trim()[0]}"`).test(art), `${q.id}：证据等级标签不对`);
   }
   same(one('证据等级'), field(L, '证据等级').trim(), `${q.id}：证据等级（含括号说明）不逐字`);
   same(one('复核'), field(L, '复核').trim(), `${q.id}：复核日期不对`);

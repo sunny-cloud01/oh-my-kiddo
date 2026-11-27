@@ -145,7 +145,7 @@ export function parseEntry(q, text) {
   return {
     id: q.id, q: q.q, stage: q.stage, layers, isRed, title, titleC: inline(title), redNote, quotes,
     plain: tree('说人话'), basis: tree('依据'), notes: tree('备注'),
-    cost: inline(fields['成本'].join('')),
+    cost: inline(fields['成本'].join('')), costRaw: fields['成本'].join(''), tags: costBadges(text, q.id),
     grade, gradeRaw: evRaw, gradeNote: evRaw.slice(1), types: fields['依据类型'][0],
     sources: fields['来源'][0].split('；'),
     reviewed: fields['复核'][0].trim(),
@@ -271,7 +271,7 @@ export function makeRenderer(stageOf) {
     if (n.t === 'text') return esc(n.v).replace(/\n/g, '<br>');
     if (n.t === 'bold') return `<strong>${esc(n.v).replace(/\n/g, '<br>')}</strong>`;
     if (n.t === 'ref') s = `<a href="${esc(refHref(n.id, ctx))}">${n.id}</a>`;
-    else if (n.t === 'url') s = `<a class="url" href="${esc(n.v)}">${esc(n.v)}</a>`;
+    else if (n.t === 'url') s = ctx.shortUrls ? `<a class="url" href="${esc(n.v)}" title="${esc(n.v)}" data-full>${esc(shortUrl(n.v))}</a>` : `<a class="url" href="${esc(n.v)}">${esc(n.v)}</a>`;
     else s = `<a href="${esc(href(n.href, ctx))}">${esc(n.v)}</a>`;
     return n.b ? `<strong>${s}</strong>` : s;
   }).join('');
@@ -319,37 +319,84 @@ export function call120Html(tip) {
 }
 
 function gradeBadge(g) {
-  return `<span class="grade grade-${g}" title="证据等级 ${g}：只表示证据有多硬，不表示危险程度">证据 ${g}</span>`;
+  return `<span class="badge grade grade-${g}" title="证据等级 ${g}：只表示证据有多硬，不表示危险程度">证据 ${g}</span>`;
 }
 
-// 一条的版式：编号和问题是小标签，结论是大标题；一行元信息；红线的 120 提示紧跟标题；
-// 说人话是正文（加粗处在样式里做成荧光笔底色）；成本、家长经验是次要块；红线说明和原文单独成引文；依据、来源、备注折起来。
+// 成本标签 → 标题下的小标签。是界面上的词，不是医疗内容；对照表也写在关于页「条目顶上的标签」。
+export const TAG_BADGES = {
+  钱: { 0: '不花钱', 少: '花钱少', 多: '花钱多' },
+  时间: { 少: '省时间', 中: '要花点时间', 多: '费时间' },
+  毅力: { 否: '不用毅力', 些: '要一点毅力', 是: '要毅力' },
+  收益: { 大: '收益大', 中: '收益中', 小: '收益小' },
+  口径: { 死亡率: '按死亡率算', 金钱: '按金钱算', 时间: '按时间算', 自由: '按自由算', 待定: null },
+};
+export const TAG_MEANING = { 钱: '要花多少钱', 时间: '要花多少时间', 毅力: '要不要坚持、跟自己或家人较劲', 收益: '做了能避免多大的麻烦或风险', 口径: '收益按什么算（比如急救类按「死亡率」）' };
+export function costBadges(text, id = '') {
+  const m = text.match(/<!-- 成本标签: (.*?) -->/);
+  if (!m) die(`${id}：没有成本标签`);
+  const kv = Object.fromEntries(m[1].split(/\s+/).filter(Boolean).map((x) => x.split('=')));
+  const out = [];
+  for (const k of ['钱', '时间', '毅力', '收益', '口径']) {
+    if (!(k in kv)) die(`${id}：成本标签缺「${k}」`);
+    if (!(kv[k] in TAG_BADGES[k])) die(`${id}：成本标签「${k}=${kv[k]}」不认识，先在 TAG_BADGES 里加上`);
+    if (TAG_BADGES[k][kv[k]]) out.push({ k, v: kv[k], label: TAG_BADGES[k][kv[k]] });
+  }
+  return out;
+}
+
+// 来源里的网址：显示短的，链接是全的
+export function shortUrl(u) {
+  const x = u.replace(/^https?:\/\//, '').replace(/^www\./, '');
+  if (x.length <= 36) return x;
+  const [host, ...rest] = x.split('/');
+  const first = rest.find(Boolean) || '';
+  return `${host}/${first.length > 14 ? first.slice(0, 12) + '…' : first}${rest.length > 1 ? '/…' : ''}`;
+}
+
+// 成本：「难在……」那半句单独一行（字不变，只分两段排）
+function costHtml(e, R, ctx) {
+  const raw = e.costRaw;
+  const i = raw.search(/(?<=[。，；])难在/);
+  const left = i < 0 ? raw : raw.slice(0, i);
+  if (i >= 0 && ((left.match(/\*\*/g) || []).length % 2 || /\[[^\]]*$/.test(left))) die(`${e.id}：成本在「难在」处拆开会拆坏 Markdown`);
+  return i < 0 ? `<p class="cost-main">${R.md(raw, ctx)}</p>` : `<p class="cost-main">${R.md(left, ctx)}</p><p class="cost-hard">${R.md(raw.slice(i), ctx)}</p>`;
+}
+
+// 一条的版式：头（编号、结论、#）→ 问题 → 一排标签 → 红线的 120 提示 → 说人话（主块）
+// → 左标签右内容的表（成本、家长经验、原文、有效期、备注）→ 折起来的依据和来源 → 页脚
 function entryHtml(e, R, ctx, tip) {
   const id = e.id;
-  const layers = e.layers.map((l) => LAYER[l]).join('、');
   const parts = [];
   parts.push(`<article class="entry${e.isRed ? ' is-red' : ''}" id="${id}" aria-labelledby="${id}-t">`);
-  parts.push(`<header class="entry-head"><p class="entry-label"><a class="qid" href="#${id}" title="本条链接">${id}</a><span class="entry-q">${mark(id, '问题', esc(e.q))}</span></p>`);
-  parts.push(`<h2 class="entry-title" id="${id}-t">${mark(id, '标题', R.inl(e.titleC, ctx))}</h2>`);
-  parts.push(`<p class="entry-meta"><span class="layer${e.isRed ? ' layer-red' : ''}">${layers}</span>${gradeBadge(e.grade)}<span class="reviewed">复核 ${mark(id, '复核', esc(e.reviewed))}</span></p></header>`);
+  parts.push(`<header class="entry-head"><div class="entry-hrow"><span class="qid">${id}</span><h2 class="entry-title" id="${id}-t">${mark(id, '标题', R.inl(e.titleC, ctx))}</h2><a class="permalink" href="#${id}" title="本条链接" aria-label="${id} 本条链接">#</a></div>`);
+  parts.push(`<p class="entry-q">${mark(id, '问题', esc(e.q))}</p>`);
+  const layerBadges = e.layers.map((l) => `<li class="badge layer layer-${l === '①' ? 'red' : l === '②' ? 'principle' : 'exp'}">${LAYER[l]}</li>`).join('');
+  const tagBadges = e.tags.map((t) => `<li class="badge tag" data-tag="${t.k}" title="${esc(TAG_MEANING[t.k])}">${t.label}</li>`).join('');
+  parts.push(`<ul class="badges" aria-label="标签">${layerBadges}<li>${gradeBadge(e.grade)}</li>${tagBadges}<li class="badge reviewed">复核 ${mark(id, '复核', esc(e.reviewed))}</li></ul></header>`);
   if (e.isRed) parts.push(call120Html(tip));
-  parts.push(`<section class="plain" aria-label="说人话"><h3 class="vh">说人话</h3>${mark(id, '说人话', R.tree(e.plain, ctx))}</section>`);
-  parts.push(`<dl class="aside"><div><dt>成本</dt><dd>${mark(id, '成本', `<p>${R.inl(e.cost, ctx)}</p>`)}</dd></div>${e.experience ? `<div><dt>家长经验（C）</dt><dd>${mark(id, '家长经验（C）', R.tree(e.experience, ctx))}</dd></div>` : ''}</dl>`);
+  parts.push(`<section class="plain" aria-labelledby="${id}-p"><h3 class="plain-label" id="${id}-p">说人话</h3>${mark(id, '说人话', R.tree(e.plain, ctx))}</section>`);
+  const row = (cls, label, inner, sub = '') => `<div class="kv-row kv-${cls}"><dt>${label}${sub ? `<span class="kv-sub">${sub}</span>` : ''}</dt><dd>${inner}</dd></div>`;
+  const rows = [];
+  rows.push(row('cost', '成本', mark(id, '成本', costHtml(e, R, ctx))));
+  if (e.experience) rows.push(row('exp', '家长经验（C）', mark(id, '家长经验（C）', R.tree(e.experience, ctx)), '一家人的经历'));
   if (e.isRed || e.quotes.length) {
-    parts.push(`<section class="quoted" aria-label="原文"><h3>原文</h3>`);
-    if (e.isRed) parts.push(`<p class="redline-note">${mark(id, '红线', `红线：${R.md(e.redNote, ctx)}`)}</p>`);
-    parts.push(e.quotes.map((q, i) => `<blockquote class="quote">${mark(id, `原文${i + 1}`, renderQuote(q, R, ctx))}</blockquote>`).join(''));
-    if (e.isRed) parts.push(`<p class="not-reviewed">${mark(id, '未经医生审核', NOT_REVIEWED)}</p>`);
-    parts.push(`</section>`);
+    rows.push(row('quoted', '原文', [
+      e.isRed ? `<p class="redline-note">${mark(id, '红线', `红线：${R.md(e.redNote, ctx)}`)}</p>` : '',
+      e.quotes.map((q, i) => `<blockquote class="quote">${mark(id, `原文${i + 1}`, renderQuote(q, R, ctx))}</blockquote>`).join(''),
+      e.isRed ? `<p class="not-reviewed">${mark(id, '未经医生审核', NOT_REVIEWED)}</p>` : '',
+    ].join(''), e.isRed ? '照抄官方原文' : ''));
   }
-  const sec = (label, field, inner) => `<section class="f"><h4>${label}</h4>${mark(id, field, inner)}</section>`;
-  parts.push(`<details class="more"><summary>依据和来源</summary><div class="more-body">`);
-  parts.push(sec('依据', '依据', R.tree(e.basis, ctx)));
-  parts.push(`<section class="f"><h4>证据等级</h4><p>${mark(id, '证据等级', `<strong>${e.grade}</strong>${esc(e.gradeNote)}`)}</p><p>依据类型：${mark(id, '依据类型', esc(e.types))}</p></section>`);
-  parts.push(sec('来源', '来源', `<ol class="sources">${e.sources.map((s, i) => `<li>${R.md(s, ctx)}${i < e.sources.length - 1 ? '；' : ''}</li>`).join('')}</ol>`));
-  parts.push(sec('备注', '备注', R.tree(e.notes, ctx)));
+  if (e.validity) rows.push(row('validity', '有效期', `<p>${mark(id, '有效期', esc(e.validity))}</p>`));
+  rows.push(row('notes', '备注', mark(id, '备注', R.tree(e.notes, ctx))));
+  parts.push(`<dl class="kv">${rows.join('')}</dl>`);
+  const n = e.sources.length;
+  const sec = (label, inner) => `<section class="f"><h4>${label}</h4>${inner}</section>`;
+  parts.push(`<details class="more"><summary><span class="more-k">依据和来源</span><span class="more-count">（${n} 条来源）</span></summary><div class="more-body">`);
+  parts.push(sec('依据', mark(id, '依据', R.tree(e.basis, ctx))));
+  parts.push(sec('证据等级', `<p>${mark(id, '证据等级', `<strong>${e.grade}</strong>${esc(e.gradeNote)}`)}</p><p class="types">依据类型：${mark(id, '依据类型', esc(e.types))}</p>`));
+  const srcCtx = { ...ctx, shortUrls: true };
+  parts.push(sec(`来源（${n} 条）`, mark(id, '来源', `<ol class="sources" data-count="${n}">${e.sources.map((x, i) => `<li>${R.md(x, srcCtx)}${i < n - 1 ? '；' : ''}</li>`).join('')}</ol>`)));
   parts.push(`</div></details>`);
-  if (e.validity) parts.push(`<p class="validity">有效期：${mark(id, '有效期', esc(e.validity))}</p>`);
   parts.push(`<p class="entry-foot">${mark(id, '页脚', R.md(e.footer, ctx))}</p>`);
   parts.push(`</article>`);
   return parts.join('\n');
@@ -561,11 +608,17 @@ ${triage.numbers.map((c) => `<tr>${c.map((x, j) => `<td data-label="${['数字',
 <header class="page-head">
 <h1>怎么读这本书</h1>
 <p>下面几段照搬仓库首页的说明和免责声明。</p>
-<nav class="t-jump" aria-label="本页"><span class="t-jump-k">本页</span><ol><li><a href="#about">这是什么</a></li><li><a href="#howto">这本书怎么用</a></li><li><a href="#evidence">证据等级和层</a></li><li><a href="#reliability">靠谱和靠不住的地方</a></li><li><a href="#disclaimer">免责声明</a></li><li><a href="#license">许可</a></li></ol></nav>
+<nav class="t-jump" aria-label="本页"><span class="t-jump-k">本页</span><ol><li><a href="#about">这是什么</a></li><li><a href="#howto">这本书怎么用</a></li><li><a href="#evidence">证据等级和层</a></li><li><a href="#badges">条目顶上的标签</a></li><li><a href="#reliability">靠谱和靠不住的地方</a></li><li><a href="#disclaimer">免责声明</a></li><li><a href="#license">许可</a></li></ol></nav>
 </header>
 ${aboutPart('about', '这是什么', mdSection(readme, '## 这是什么'))}
 ${aboutPart('howto', '这本书怎么用', mdSection(readme, '## 这本书怎么用'))}
 ${aboutPart('evidence', '证据等级怎么看', mdSection(readme, '## 证据等级怎么看'))}
+<section id="badges" aria-labelledby="badges-h"><h2 id="badges-h">条目顶上的标签</h2>
+<p>每条标题下面有一排小标签：这一条属于哪一层（红线、原则、经验），证据等级，最近一次复核的日期，再加上从条目的成本标签换算来的几个词，方便一眼看出要花多少钱和时间、要不要坚持、能避免多大的麻烦。成本标签是条目作者的粗略估计，不是医疗内容；「口径」待定的条目不显示这一项。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">标签</th><th scope="col">说的是</th><th scope="col">可能的词</th></tr></thead><tbody>
+${Object.entries(TAG_BADGES).map(([k, m]) => `<tr><td>${k}</td><td>${esc(TAG_MEANING[k])}</td><td>${Object.values(m).filter(Boolean).join('、')}</td></tr>`).join('')}
+</tbody></table></div>
+</section>
 ${aboutPart('reliability', '怎么保证靠谱，以及靠不住的地方', mdSection(readme, '## 怎么保证靠谱，以及靠不住的地方'))}
 <section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-h"><h2 id="disclaimer-h">${R.md(discTitle.raw, actx)}</h2>
 ${mark('DISCLAIMER', 'all', R.blocksHtml(disc.filter((b) => b !== discTitle), actx, 1))}</section>
