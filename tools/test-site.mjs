@@ -55,9 +55,10 @@ function field(L, name) {
 function quotes(L) {
   const out = [];
   for (let i = 0; i < L.length; i++) {
-    if (!L[i].startsWith('> 原文：')) continue;
-    const lines = [L[i].slice('> 原文：'.length)];
-    while (i + 1 < L.length && /^>( |$)/.test(L[i + 1]) && !/^> (原文：|本条不是|红线：)/.test(L[i + 1])) lines.push(L[++i].replace(/^> ?/, ''));
+    const m = L[i].match(/^> 原文((?:（.*?）)?)：/);
+    if (!m) continue;
+    const lines = [(m[1] ? m[1] + '：' : '') + L[i].slice(m[0].length)];
+    while (i + 1 < L.length && /^>( |$)/.test(L[i + 1]) && !/^> (原文(（.*?）)?：|本条不是|红线：)/.test(L[i + 1])) lines.push(L[++i].replace(/^> ?/, ''));
     out.push(lines.map((l) => strip(l.replace(/^- /, ''))).join(''));
   }
   return out;

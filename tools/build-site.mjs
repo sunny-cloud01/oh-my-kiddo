@@ -81,14 +81,16 @@ function listTree(lines) {
 // ---------- 条目 ----------
 const FIELD_RE = /^- (成本|说人话|依据|证据等级|依据类型|来源|复核|有效期|备注|家长经验（C）)：(.*)$/;
 
-// 原文块：「> 原文：」开头，后面以「> 」或单独的「>」接续（Q083 的表格那段中间有空的「>」行，出处在最后一行）
+// 原文块：「> 原文：」或「> 原文（标注）：」开头，后面以「> 」或单独的「>」接续（Q083 的表格那段中间有空的「>」行，出处在最后一行）
 export function quoteBlocks(text) {
   const L = text.split('\n');
   const out = [];
   for (let i = 0; i < L.length; i++) {
-    if (!L[i].startsWith('> 原文：')) continue;
-    let raw = L[i].slice('> 原文：'.length);
-    while (i + 1 < L.length && /^>( |$)/.test(L[i + 1]) && !/^> (原文：|本条不是|红线：)/.test(L[i + 1])) raw += '\n' + L[++i].replace(/^> ?/, '');
+    // 也可能带标注：「> 原文（幼儿期，……）：」（Q087），标注留在块里一起显示
+    const m = L[i].match(/^> 原文((?:（.*?）)?)：/);
+    if (!m) continue;
+    let raw = (m[1] ? m[1] + '：' : '') + L[i].slice(m[0].length);
+    while (i + 1 < L.length && /^>( |$)/.test(L[i + 1]) && !/^> (原文(（.*?）)?：|本条不是|红线：)/.test(L[i + 1])) raw += '\n' + L[++i].replace(/^> ?/, '');
     out.push(raw);
   }
   return out;
@@ -135,6 +137,10 @@ export function parseEntry(q, text) {
   // 正文里出现、上面没处理到的行，宁可报错也不悄悄丢字
   const known = /^(### |<!--|- (成本|说人话|依据|证据等级|依据类型|来源|复核|有效期|备注|家长经验（C）)：|> (原文：|红线：|本条不是)|>( |$)|\s+\S|$)/;
   for (const line of text.split('\n')) if (!known.test(line) && line !== NOT_REVIEWED) die(`${q.id}：不认识的行「${line.slice(0, 30)}…」`);
+  // 引用行（「>」开头）都要有去处：红线说明、页脚，或者某个原文块；漏一行就停
+  const qLines = text.split('\n').filter((l) => /^>( |$)/.test(l));
+  const placed = qLines.filter((l) => /^> (红线：|本条不是)/.test(l)).length + quotes.reduce((a, x) => a + x.split('\n').length, 0);
+  if (placed !== qLines.length) die(`${q.id}：有 ${qLines.length - placed} 行引用没进任何原文块`);
   const tree = (k) => ({ lead: inline(fields[k][0]), ...listTree(fields[k].slice(1)) });
   return {
     id: q.id, q: q.q, stage: q.stage, layers, isRed, title, titleC: inline(title), redNote, quotes,
