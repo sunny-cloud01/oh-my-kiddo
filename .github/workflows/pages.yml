@@ -1,0 +1,56 @@
+# 网站：用 node tools/build-site.mjs 把条目生成静态网站（site/），逐字核对通过后发布到 GitHub Pages。
+#
+# 注意：仓库现在是私有的，免费账号的私有仓库用不了 GitHub Pages，这个工作流在仓库公开之前会在部署那一步失败。
+# 公开以后：仓库 Settings → Pages → Build and deployment → Source 选「GitHub Actions」，再手动跑一次（Actions → 网站 → Run workflow）。
+# 仓库改名为 HowToCareForKids 后，网址是 https://sunny-cloud01.github.io/HowToCareForKids/ 。
+#
+# 第三方 action 都钉在具体提交上（后面注释是对应的版本号），升级时一起改。
+name: 网站
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'entries/**'
+      - 'registry.json'
+      - 'TRIAGE.md'
+      - 'DISCLAIMER.md'
+      - 'README.md'
+      - 'tools/build-site.mjs'
+      - 'tools/test-site.mjs'
+      - 'tools/lib.mjs'
+      - 'tools/site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+      - name: 生成网站（离线，不需要 GitHub 权限）
+        run: node tools/build-site.mjs
+      - name: 逐字核对网站和条目（不过就不发布）
+        run: node tools/test-site.mjs
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

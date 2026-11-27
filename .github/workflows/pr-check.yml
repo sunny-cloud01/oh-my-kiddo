@@ -19,3 +19,5 @@ jobs:
         run: node tools/lint.mjs
       - name: 目录和合订本能正常生成
         run: node tools/build-book.mjs
+      - name: 网站能生成，且和条目逐字一致
+        run: node tools/build-site.mjs && node tools/test-site.mjs
