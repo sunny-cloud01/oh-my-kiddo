@@ -17,14 +17,32 @@ export const OUT = path.join(ROOT, 'site');
 export const NOTICE = '不是医疗建议，未经医生审核；紧急情况打 120。';
 export const HK = '香港 999、台湾 119、海外打当地急救电话';
 export const NOT_REVIEWED = '本条未经医生审核。';
-// 4 类，和小程序一致
+// 分组：书的关卡怎么在目录里归类。0 到 1 岁新增的第 17–19 关放在最前面（T19）；
+// 0 到 1 岁其他条目在原来的关卡里，靠条目上的年龄标签区分。
 export const GROUPS = [
+  { name: '刚出生', stages: [17, 18, 19] },
   { name: '生病了', stages: [1, 2, 3, 4, 5, 6, 7] },
   { name: '吃睡拉撒', stages: [8, 9, 10, 14] },
   { name: '安全和长大', stages: [11, 12, 13] },
   { name: '情绪和爸妈', stages: [15, 16] },
 ];
 const LAYER = { '①': '红线', '②': '原则', '③': '经验' };
+// 应用标签 → 年龄、紧急程度、同题（问题为核心改版，T18、T19）
+export const URG_BADGES = { 马上: '马上处理', 今天: '今天要管', 平时: null };
+export function ageName(lo, hi) {
+  if (hi <= 12) return lo === 0 ? '不满 1 岁' : `${lo} 到 ${hi} 个月`;
+  if (lo >= 12) return lo === 12 && hi === 36 ? '1 到 3 岁' : `${lo} 到 ${hi} 个月`;
+  return lo === 0 && hi === 36 ? '0 到 3 岁' : `${lo} 到 ${hi} 个月`;
+}
+export function appTags(text, id = '') {
+  const line = (text.match(/^<!-- 应用: (.*) -->$/m) || [])[1];
+  if (!line) die(`${id}：没有应用标签`);
+  const kv = Object.fromEntries(line.split(/\s+/).filter(Boolean).map((x) => x.split('=')));
+  const m = /^(\d+)-(\d+)$/.exec(kv['月龄'] || '');
+  if (!m) die(`${id}：月龄标签读不出来`);
+  if (!(kv['紧急'] in URG_BADGES)) die(`${id}：紧急程度「${kv['紧急']}」不认识`);
+  return { age: ageName(Number(m[1]), Number(m[2])), urg: kv['紧急'], group: kv['同题'] || null };
+}
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const die = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };
@@ -145,7 +163,7 @@ export function parseEntry(q, text) {
   return {
     id: q.id, q: q.q, stage: q.stage, layers, isRed, title, titleC: inline(title), redNote, quotes,
     plain: tree('说人话'), basis: tree('依据'), notes: tree('备注'),
-    cost: inline(fields['成本'].join('')), costRaw: fields['成本'].join(''), tags: costBadges(text, q.id),
+    cost: inline(fields['成本'].join('')), costRaw: fields['成本'].join(''), tags: costBadges(text, q.id), ...appTags(text, q.id),
     grade, gradeRaw: evRaw, gradeNote: evRaw.slice(1), types: fields['依据类型'][0],
     sources: fields['来源'][0].split('；'),
     reviewed: fields['复核'][0].trim(),
@@ -372,7 +390,13 @@ function entryHtml(e, R, ctx, tip) {
   parts.push(`<p class="entry-q">${mark(id, '问题', esc(e.q))}</p>`);
   const layerBadges = e.layers.map((l) => `<li class="badge layer layer-${l === '①' ? 'red' : l === '②' ? 'principle' : 'exp'}">${LAYER[l]}</li>`).join('');
   const tagBadges = e.tags.map((t) => `<li class="badge tag" data-tag="${t.k}" title="${esc(TAG_MEANING[t.k])}">${t.label}</li>`).join('');
-  parts.push(`<ul class="badges" aria-label="标签">${layerBadges}<li>${gradeBadge(e.grade)}</li>${tagBadges}<li class="badge reviewed">复核 ${mark(id, '复核', esc(e.reviewed))}</li></ul></header>`);
+  const ageBadge = `<li class="badge age" title="这一条按哪个年龄段写">${esc(e.age)}</li>`;
+  const urgBadge = URG_BADGES[e.urg] ? `<li class="badge urg urg-${e.urg === '马上' ? 'now' : 'today'}" title="家长来问时手上的事有多急">${URG_BADGES[e.urg]}</li>` : '';
+  parts.push(`<ul class="badges" aria-label="标签">${ageBadge}${urgBadge}${layerBadges}<li>${gradeBadge(e.grade)}</li>${tagBadges}<li class="badge reviewed">复核 ${mark(id, '复核', esc(e.reviewed))}</li></ul>`);
+  // 同题：同一个问题的其他年龄版本，互相链接
+  const kin = (e.siblings || []).map((x) => `<a href="${esc(R.refHref(x.id, ctx))}">${esc(x.age)}看 ${x.id}</a>`);
+  if (kin.length) parts.push(`<p class="entry-kin">同一个问题，另一个年龄的答案：${kin.join('；')}</p>`);
+  parts.push(`</header>`);
   if (e.isRed) parts.push(call120Html(tip));
   parts.push(`<section class="plain" aria-labelledby="${id}-p"><h3 class="plain-label" id="${id}-p">说人话</h3>${mark(id, '说人话', R.tree(e.plain, ctx))}</section>`);
   const row = (cls, label, inner, sub = '') => `<div class="kv-row kv-${cls}"><dt>${label}${sub ? `<span class="kv-sub">${sub}</span>` : ''}</dt><dd>${inner}</dd></div>`;
@@ -476,7 +500,11 @@ export function build({ write = true } = {}) {
   const reg = JSON.parse(read(REG));
   const done = reg.questions.filter((q) => q.status === '完成');
   const stageNums = Object.keys(reg.stages).map(Number).sort((a, b) => a - b);
-  if (GROUPS.flatMap((g) => g.stages).sort((a, b) => a - b).join() !== stageNums.join()) die('4 类没盖住全部关卡');
+  const grouped = new Set(GROUPS.flatMap((g) => g.stages));
+  const missing = stageNums.filter((n) => !grouped.has(n));
+  if (missing.length) die(`第 ${missing.join('、')} 关没放进任何分组（GROUPS）`);
+  // 题库里还没有的关卡（比如合并 0 到 1 岁之前）不显示
+  for (const g of GROUPS) g.stages = g.stages.filter((n) => n in reg.stages);
   const order = GROUPS.flatMap((g) => g.stages);
 
   const lintErrs = done.flatMap((q) => lintEntry({ ...q, layers: q.layers.split('') }, { final: true }));
@@ -484,6 +512,15 @@ export function build({ write = true } = {}) {
 
   const entries = done.map((q) => parseEntry(q, read(path.join(ENTRIES, `${q.id}.md`))));
   const byId = Object.fromEntries(entries.map((e) => [e.id, e]));
+  // 同题：把同一组的各年龄版本挂到彼此身上
+  const groups = new Map();
+  for (const e of entries) {
+    const head = e.group || e.id;
+    if (e.group && !byId[e.group]) die(`${e.id}：同题=${e.group} 不在已完成的条目里`);
+    if (!groups.has(head)) groups.set(head, []);
+    groups.get(head).push(e);
+  }
+  for (const list of groups.values()) for (const e of list) e.siblings = list.filter((x) => x !== e);
   const byStage = Object.fromEntries(stageNums.map((n) => [n, entries.filter((e) => e.stage === n)]));
   const R = makeRenderer((id) => byId[id]?.stage ?? null);
   for (const e of entries) for (const r of e.refs) if (!byId[r]) die(`${e.id}：引用的 ${r} 不在网站里`);
@@ -614,7 +651,7 @@ ${aboutPart('about', '这是什么', mdSection(readme, '## 这是什么'))}
 ${aboutPart('howto', '这本书怎么用', mdSection(readme, '## 这本书怎么用'))}
 ${aboutPart('evidence', '证据等级怎么看', mdSection(readme, '## 证据等级怎么看'))}
 <section id="badges" aria-labelledby="badges-h"><h2 id="badges-h">条目顶上的标签</h2>
-<p>每条标题下面有一排小标签：这一条属于哪一层（红线、原则、经验），证据等级，最近一次复核的日期，再加上从条目的成本标签换算来的几个词，方便一眼看出要花多少钱和时间、要不要坚持、能避免多大的麻烦。成本标签是条目作者的粗略估计，不是医疗内容；「口径」待定的条目不显示这一项。</p>
+<p>每条标题下面有一排小标签：这一条按哪个年龄段写（不满 1 岁、1 到 3 岁，或者都适用的「0 到 3 岁」）；家长来问时手上的事有多急（「马上处理」是事情正在发生，「今天要管」是孩子正病着、几个小时内要拿主意，不赶时间的不标）；这一条属于哪一层（红线、原则、经验），证据等级，最近一次复核的日期，再加上从条目的成本标签换算来的几个词，方便一眼看出要花多少钱和时间、要不要坚持、能避免多大的麻烦。成本标签是条目作者的粗略估计，不是医疗内容；「口径」待定的条目不显示这一项。</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">标签</th><th scope="col">说的是</th><th scope="col">可能的词</th></tr></thead><tbody>
 ${Object.entries(TAG_BADGES).map(([k, m]) => `<tr><td>${k}</td><td>${esc(TAG_MEANING[k])}</td><td>${Object.values(m).filter(Boolean).join('、')}</td></tr>`).join('')}
 </tbody></table></div>

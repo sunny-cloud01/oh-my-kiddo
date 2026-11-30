@@ -183,6 +183,12 @@ main li > ul, main li > ol { margin-top: var(--space-2); }
 .grade-A { background: var(--color-accent); color: var(--color-on-accent); }
 .grade-B { background: var(--color-accent-soft); border-color: var(--color-accent-line); color: var(--color-accent-ink); }
 .grade-C { background: transparent; color: var(--color-accent-ink); }
+/* 年龄和紧急程度（问题为核心改版）：墨色，不用红（红只给打 120），不用绿（绿是证据等级） */
+.badges .age { border-color: var(--color-ink-2); color: var(--color-ink); font-weight: 650; }
+.urg-now { background: var(--color-ink); color: var(--color-paper, #fff); font-weight: 650; }
+.urg-today { border: 1.5px solid var(--color-ink-2); color: var(--color-ink); font-weight: 650; }
+.entry-kin { grid-column: 2 / 4; margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-ink-2); }
+.entry-kin a { color: var(--color-accent-ink); }
 
 .call120 { margin-top: var(--space-5); max-width: var(--measure); padding: var(--space-3) var(--space-4); background: var(--color-red-bg); border: 1px solid var(--color-red-line); border-radius: var(--radius); color: var(--color-red-ink); line-height: 1.7; font-size: var(--text-md); }
 
