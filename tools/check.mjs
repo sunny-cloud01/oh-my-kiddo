@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  fetchAll, questions, stagesFromLabels, lintEntry, commentTags, approvedAfterCheck, gitShow, snapshot, renderStatus,
+  fetchAll, questions, stagesFromLabels, lintEntry, lintGroups, commentTags, approvedAfterCheck, gitShow, snapshot, renderStatus,
   ENTRIES, REG, STATUS_FILE, OPEN_STATUSES, HANDOFF_LABEL, STATUSES,
 } from './lib.mjs';
 
@@ -102,6 +102,9 @@ for (const q of qs) {
     if (!approvedAfterCheck(q)) errs.push(`${t}：完成了，但最后一次 [核对] 之后没有 [决定]`);
   }
 }
+
+// 3b. 月龄和同题（跨条目，T19）：只看已进核对或完成的条目
+errs.push(...lintGroups(qs.filter((q) => q.status === '核对' || q.status === '完成').map((q) => q.id)));
 
 // 4. 条目文件都要对得上一个问题
 if (fs.existsSync(ENTRIES)) {
