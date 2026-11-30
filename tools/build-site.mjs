@@ -32,7 +32,7 @@ const pad = (n) => String(n).padStart(2, '0');
 export const stageFile = (n) => `stage-${pad(n)}.html`;
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// ---------- 行内（取自 miniapp-v1 的 build-miniapp.mjs：粗体里的链接已处理） ----------
+// ---------- 行内（粗体里的链接已处理） ----------
 const INLINE_RE = /\*\*([^*]+)\*\*|\[(Q\d{3})\]\((?:\.\.\/|\.\/)?(?:entries\/)?Q\d{3}\.md\)|<(https?:[^>]+)>|\[([^\]]+)\]\(([^)]+)\)/g;
 export function inline(s) {
   const out = [];
@@ -157,7 +157,7 @@ export function parseEntry(q, text) {
   };
 }
 
-// ---------- 速查表（取自 miniapp-v1，改成保留原行） ----------
+// ---------- 速查表（保留原行） ----------
 export function parseTriage(md) {
   const L = md.split('\n');
   const levels = [], numbers = [], exceptions = [];
