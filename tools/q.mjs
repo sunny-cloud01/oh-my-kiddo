@@ -18,6 +18,8 @@ const HELP = `用法：
   node tools/q.mjs merge Q015 --into Q014 --reason 理由    合并：关闭但不删除
   node tools/q.mjs shelve Q097 --reason 理由               搁置：关闭但不删除
   node tools/q.mjs handoff --body "十行以内"               收工交接
+  node tools/q.mjs batch --file ops.json [--out ids.json]  批量：只拉一次 Issues，按顺序做 add / move / note / shelve，
+                                                          每一步的检查和单条命令一样；add 按问题文本去重，可以重跑
 
 改进任务（跨多条条目的修改，不进题库）：
   node tools/q.mjs task add "标题" --file 正文.md          新建，编号 T01、T02…
@@ -168,6 +170,81 @@ try {
       const h = handoffIssue(fetchAll());
       post(h.number, comment('交接', text));
       console.log(`已记到交接记录（#${h.number}）`);
+      break;
+    }
+    case 'batch': {
+      if (typeof o.file !== 'string') throw new Error('要 --file ops.json');
+      const ops = JSON.parse(fs.readFileSync(o.file, 'utf8'));
+      if (!Array.isArray(ops)) throw new Error('ops.json 要是数组');
+      const issues = fetchAll();
+      const stages = ops.some((x) => x.op === 'add') ? stagesFromLabels() : {};
+      const ids = {};
+      const owner = R.split('/')[0];
+      const remember = (q, body) => q.comments.push({ body, createdAt: new Date().toISOString(), authorAssociation: 'OWNER', author: { login: owner } });
+      let done = 0;
+      for (const x of ops) {
+        if (x.op === 'add') {
+          const text = String(x.q || '').trim();
+          if (!text || !x.stage || typeof x.layer !== 'string') throw new Error('add 要 stage、layer、q');
+          const same = questions(issues).find((q) => q.q === text);
+          if (same) { ids[x.key ?? text] = same.id; console.log(`已有 ${same.id}：${text}`); continue; }
+          const name = stages[Number(x.stage)];
+          if (!name) throw new Error(`没有第 ${x.stage} 关`);
+          const layers = layerLabels(x.layer);
+          if (!layers.length) throw new Error('层要包含 ① ② ③ 中的至少一个');
+          const id = nextId(issues);
+          const labels = ['状态:待办', stageLabel(Number(x.stage), name), ...layers, ...(x.mine ? [MINE_LABEL] : [])];
+          const body = issueBody({ stage: x.stage, stageName: name, layer: x.layer, hints: x.hints || '待查', refs: x.refs || '—' });
+          const url = gh(['issue', 'create', '-R', R, '--title', `${id} ${text}`, '--body', body, '--label', labels.join(',')]).trim();
+          const number = Number(url.split('/').pop());
+          issues.push({ number, id, q: text, status: '待办', open: true, comments: [], labels, statusLabels: ['状态:待办'], layers: x.layer.split(''), stage: Number(x.stage) });
+          ids[x.key ?? text] = id;
+          console.log(`已新增 ${id}：${url}`);
+        } else if (x.op === 'move') {
+          const q = findQ(issues, x.id);
+          const to = x.to;
+          if (!STATUSES.includes(to) || to === '合并' || to === '搁置') throw new Error(`${x.id}：move 只能去 ${STATUSES.join(' / ')}（合并、搁置除外）`);
+          if (!FLOW[q.status]?.includes(to)) throw new Error(`${x.id} 现在是「${q.status}」，不能直接改成「${to}」`);
+          const back = BACKWARD.has(`${q.status}>${to}`);
+          if (back && !(x.reason || '').trim()) throw new Error(`${x.id}：往回走要写理由`);
+          if (to === '核对' || to === '完成') {
+            const errs = lintEntry(q, { final: to === '完成' });
+            if (errs.length) throw new Error('条目没过检查：\n  ' + errs.join('\n  '));
+          }
+          if (to === '完成') {
+            if (!commentTags(q).includes('核对')) throw new Error(`${x.id}：还没有 [核对]`);
+            if (!approvedAfterCheck(q)) throw new Error(`${x.id}：最后一次 [核对] 之后还没有 [决定]`);
+          }
+          const text = comment('备注', `状态：${q.status} → ${to}${x.reason ? `。理由：${x.reason}` : ''}`);
+          post(q.number, text); remember(q, text);
+          relabel(q.number, q.status, to);
+          if (to === '完成') gh(['issue', 'close', String(q.number), '-R', R, '--reason', 'completed']);
+          if (!q.open && OPEN_STATUSES.includes(to)) gh(['issue', 'reopen', String(q.number), '-R', R]);
+          q.open = to !== '完成';
+          console.log(`${x.id}：${q.status} → ${to}`);
+          q.status = to;
+        } else if (x.op === 'note') {
+          const q = findQ(issues, x.id);
+          if (x.tag === '交接') throw new Error('交接用 handoff');
+          const text = comment(x.tag, x.body);
+          post(q.number, text); remember(q, text);
+          console.log(`已记到 ${q.id} [${x.tag}]`);
+        } else if (x.op === 'shelve') {
+          const q = findQ(issues, x.id);
+          if (!(x.reason || '').trim()) throw new Error(`${x.id}：搁置要写理由`);
+          if (!OPEN_STATUSES.includes(q.status)) throw new Error(`${q.id} 现在是「${q.status}」，不能搁置`);
+          const text = comment('备注', `状态：${q.status} → 搁置。理由：${x.reason}`);
+          post(q.number, text); remember(q, text);
+          relabel(q.number, q.status, '搁置');
+          gh(['issue', 'close', String(q.number), '-R', R, '--reason', 'not planned']);
+          q.status = '搁置'; q.open = false;
+          console.log(`${q.id} 已搁置`);
+        } else throw new Error(`不认识的 op：${x.op}`);
+        done++;
+        if (typeof o.out === 'string') fs.writeFileSync(o.out, JSON.stringify(ids, null, 1));
+      }
+      if (typeof o.out === 'string') fs.writeFileSync(o.out, JSON.stringify(ids, null, 1));
+      console.log(`批量完成：${done} 步`);
       break;
     }
     case 'task': {

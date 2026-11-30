@@ -267,6 +267,44 @@ export function lintEntry(q, { final = false } = {}) {
 export const EVIDENCE_TYPES = ['法规标准', '指南共识', '研究', '科普', '经验'];
 
 // 还在迁移中的要求：只提醒、不报错（T14 标题字数；有效期快到期）
+// 跨条目检查：月龄范围和「同题」（问题为核心改版，T19）。
+// 同一个问题在不同年龄答案不同时，各年龄版本是独立条目，年龄版本在标签行写 同题=最早那条的编号。
+// 规则：月龄写成 起-止（0 到 36 之间，起 < 止）；同题 指向的条目必须存在、自己不能再写同题；
+// 同一组里各条的月龄不能重叠。返回问题清单，空数组表示通过。
+export function lintGroups(ids) {
+  const errs = [];
+  const info = new Map();
+  for (const id of ids) {
+    const p = entryPath(id);
+    if (!fs.existsSync(p)) continue;
+    const line = (fs.readFileSync(p, 'utf8').match(/^<!-- 应用: (.*) -->$/m) || [])[1] || '';
+    const age = /(?:^|\s)月龄=(\d+)-(\d+)(?:\s|$)/.exec(line);
+    const group = (/(?:^|\s)同题=(\S+)(?:\s|$)/.exec(line) || [])[1] || null;
+    if (!age) { errs.push(`${id}：月龄要写成「起-止」，比如 0-12、12-36`); continue; }
+    const lo = Number(age[1]), hi = Number(age[2]);
+    if (!(lo >= 0 && hi <= 36 && lo < hi)) errs.push(`${id}：月龄 ${lo}-${hi} 不对，要在 0 到 36 之间、起比止小`);
+    if (group && !/^Q\d{3}$/.test(group)) errs.push(`${id}：同题=${group} 要写成 Q 编号`);
+    info.set(id, { lo, hi, group });
+  }
+  const heads = new Map();
+  for (const [id, x] of info) {
+    if (!x.group) continue;
+    const head = info.get(x.group);
+    if (x.group === id) { errs.push(`${id}：同题不能指向自己`); continue; }
+    if (!head) { errs.push(`${id}：同题=${x.group} 这条不存在`); continue; }
+    if (head.group) errs.push(`${id}：同题=${x.group}，但 ${x.group} 自己也写了同题；一组只认最早那条`);
+    if (!heads.has(x.group)) heads.set(x.group, [[x.group, head]]);
+    heads.get(x.group).push([id, x]);
+  }
+  for (const members of heads.values()) {
+    for (let i = 0; i < members.length; i++) for (let j = i + 1; j < members.length; j++) {
+      const [a, x] = members[i], [b, y] = members[j];
+      if (x.lo < y.hi && y.lo < x.hi) errs.push(`${b}：和同一组的 ${a} 月龄重叠（${y.lo}-${y.hi} 和 ${x.lo}-${x.hi}）`);
+    }
+  }
+  return errs;
+}
+
 export function lintPending(q) {
   const p = entryPath(q.id);
   if (!fs.existsSync(p)) return [];

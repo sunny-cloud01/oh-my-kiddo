@@ -5,7 +5,7 @@
 // 层（①②③）从 registry.json 里读；新条目还没进题库的，按「②」检查，并提醒维护者先建问题。
 import fs from 'node:fs';
 import path from 'node:path';
-import { lintEntry, lintPending, REG, ENTRIES } from './lib.mjs';
+import { lintEntry, lintPending, lintGroups, REG, ENTRIES } from './lib.mjs';
 
 const reg = JSON.parse(fs.readFileSync(REG, 'utf8'));
 const byId = Object.fromEntries(reg.questions.map((q) => [q.id, q]));
@@ -23,6 +23,11 @@ for (const id of ids) {
   const layers = (q?.layers || '②').split('');
   errs.push(...lintEntry({ id, layers }, { final: q?.status === '完成' }));
   pending.push(...lintPending({ id, layers }));
+}
+// T19：月龄和同题（跨条目），总是对全部条目查，免得只查一条时漏掉组里的另一条
+{
+  const all = fs.readdirSync(ENTRIES).filter((f) => /^Q\d{3}\.md$/.test(f)).map((f) => path.basename(f, '.md'));
+  errs.push(...lintGroups(all));
 }
 // T17：同一段「> 原文」一字不差出现在两个条目里，提醒改成只在一处照抄、别处引用（只提醒，不报错）
 {

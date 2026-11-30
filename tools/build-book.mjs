@@ -18,7 +18,19 @@ function entry(id) {
   const title = (text.match(/^### (.+)$/m) || [])[1] || '';
   const grade = (text.match(/^- 证据等级：([ABC])/m) || [])[1] || '';
   const reviewed = (text.match(/^- 复核：(\S+)/m) || [])[1] || '';
-  return { text, title, grade, reviewed };
+  const app = (text.match(/^<!-- 应用: (.*) -->$/m) || [])[1] || '';
+  const [lo, hi] = ((app.match(/(?:^|\s)月龄=(\d+-\d+)/) || [])[1] || '').split('-').map(Number);
+  const age = Number.isFinite(lo) ? ageName(lo, hi) : '';
+  const urg = (app.match(/(?:^|\s)紧急=(\S+)/) || [])[1] || '';
+  const group = (app.match(/(?:^|\s)同题=(Q\d{3})/) || [])[1] || '';
+  return { text, title, grade, reviewed, age, urg, group };
+}
+
+// 月龄范围 → 给人看的年龄段（问题为核心改版：不满 1 岁 / 1 到 3 岁；跨两段的写「0 到 3 岁」）
+function ageName(lo, hi) {
+  if (hi <= 12) return lo === 0 ? '不满 1 岁' : `${lo} 到 ${hi} 个月`;
+  if (lo >= 12) return lo === 12 && hi === 36 ? '1 到 3 岁' : `${lo} 到 ${hi} 个月`;
+  return lo === 0 && hi === 36 ? '0 到 3 岁' : `${lo} 到 ${hi} 个月`;
 }
 
 const byStage = {};
@@ -28,14 +40,15 @@ const done = reg.questions.filter((q) => q.status === '完成');
 // 目录
 const c = [];
 c.push('# 目录', '', '> 由 `node tools/build-book.mjs` 从条目生成，别手改。想一页读完，看 [BOOK.md](BOOK.md)。', '', DISCLAIMER, '');
-c.push(`共 ${reg.questions.length} 个问题，已完成 ${done.length} 条。层：红线 = 照抄官方原文的就医红线；原则 = 有指南或研究支持的做法；经验 = 家长经验或公认做法。证据等级见 [README](README.md#证据等级怎么看)。`, '');
+c.push(`共 ${reg.questions.length} 个问题，已完成 ${done.length} 条。层：红线 = 照抄官方原文的就医红线；原则 = 有指南或研究支持的做法；经验 = 家长经验或公认做法。证据等级见 [README](README.md#证据等级怎么看)。年龄：这条按哪个年龄段写；同一个问题不同年龄答案不同的，各写一条，用「同题」连起来。紧急：家长来问时手上的事有多急（马上 / 今天 / 平时）。`, '');
 for (const [n, name] of Object.entries(reg.stages)) {
-  c.push(`## 第 ${n} 关 ${name}`, '', '| 编号 | 问题 | 结论 | 层 | 证据 |', '|---|---|---|---|---|');
+  c.push(`## 第 ${n} 关 ${name}`, '', '| 编号 | 问题 | 结论 | 年龄 | 紧急 | 层 | 证据 |', '|---|---|---|---|---|---|---|');
   for (const q of byStage[n] || []) {
     const e = entry(q.id);
     const layers = q.layers.split('').map((l) => LAYER[l]).join(' + ');
     const concl = q.status === '完成' && e ? `[${e.title}](entries/${q.id}.md)` : `（${q.status}）`;
-    c.push(`| ${q.id} | ${q.q} | ${concl} | ${layers} | ${q.status === '完成' ? e?.grade ?? '' : ''} |`);
+    const ageCell = e?.age ? (e.group ? `${e.age}（同题 ${e.group}）` : e.age) : '';
+    c.push(`| ${q.id} | ${q.q} | ${concl} | ${ageCell} | ${e?.urg || ''} | ${layers} | ${q.status === '完成' ? e?.grade ?? '' : ''} |`);
   }
   c.push('');
 }
@@ -57,7 +70,8 @@ for (const [n, name] of Object.entries(reg.stages)) {
     const e = entry(q.id);
     if (!e) continue;
     const body = e.text.replace(/^<!--[\s\S]*?-->\n?/gm, '').replace(/^> 本条不是医疗建议.*$/m, '').replace(/\]\((Q\d{3})\.md\)/g, (_, id) => `](#${id.toLowerCase()})`).trim();
-    b.push(`<a id="${q.id.toLowerCase()}"></a>`, '', `**${q.id}｜${q.q}**`, '', body, '', '---', '');
+    const tagline = [e.age, e.urg && `紧急：${e.urg}`, e.group && `同一问题的另一年龄版本见 [${e.group}](#${e.group.toLowerCase()})`].filter(Boolean).join(' · ');
+    b.push(`<a id="${q.id.toLowerCase()}"></a>`, '', `**${q.id}｜${q.q}**`, '', tagline ? `*${tagline}*` : '', '', body, '', '---', '');
   }
 }
 fs.writeFileSync(path.join(ROOT, 'BOOK.md'), b.join('\n'));
