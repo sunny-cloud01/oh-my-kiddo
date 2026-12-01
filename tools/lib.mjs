@@ -56,13 +56,32 @@ function ownerToken() {
   return TOKEN;
 }
 
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+// GitHub 对连续发评论有「次级限流」（submitted too quickly / secondary rate limit）：
+// 被拒的请求不会生效，等一会儿原样重发即可；写操作之间留 1 秒，少撞限流。
 export function gh(args) {
-  return execFileSync('gh', args, {
-    cwd: ROOT,
-    stdio: ['ignore', 'pipe', 'pipe'],
-    maxBuffer: 64 << 20,
-    env: { ...process.env, GH_TOKEN: ownerToken() },
-  }).toString();
+  const write = !(args[0] === 'api' && args[1] === 'graphql' && args.includes('--paginate')) && !['view', 'list', 'status'].includes(args[1]);
+  for (let attempt = 0; ; attempt++) {
+    if (write) pause(1000);
+    try {
+      return execFileSync('gh', args, {
+        cwd: ROOT,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        maxBuffer: 64 << 20,
+        env: { ...process.env, GH_TOKEN: ownerToken() },
+      }).toString();
+    } catch (e) {
+      const msg = String(e.stderr || e.message);
+      if (attempt < 24 && /submitted too quickly|secondary rate limit/i.test(msg)) {
+        const wait = Math.min(60000 * (attempt + 1), 300000);
+        process.stderr.write(`GitHub 限流，${wait / 1000} 秒后重试……\n`);
+        pause(wait);
+        continue;
+      }
+      throw e;
+    }
+  }
 }
 
 export function today() {

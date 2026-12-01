@@ -1,13 +1,13 @@
 <!-- banner：图做好后放到 docs/brand/banner.png，把下面这行的注释去掉。提示词见 docs/brand/banner-prompts.md -->
-<!-- <p align="center"><img src="docs/brand/banner.png" alt="养娃不慌：1–3 岁有据可查的养娃手册" width="100%"></p> -->
+<!-- <p align="center"><img src="docs/brand/banner.png" alt="养娃不慌：0–3 岁有据可查的养娃手册" width="100%"></p> -->
 
 <h1 align="center">养娃不慌</h1>
 
-<p align="center"><b>1–3 岁有据可查的养娃手册</b><br>孩子半夜发烧、咳到吐、磕了头，每个问题一条结论：怎么做、花多少、证据多硬、原文在哪。</p>
+<p align="center"><b>0–3 岁有据可查的养娃手册</b><br>孩子半夜发烧、咳到吐、磕了头，每个问题一条结论：怎么做、花多少、证据多硬、原文在哪。</p>
 
 <p align="center">
   <a href="LICENSE"><img alt="内容许可 CC BY 4.0" src="https://img.shields.io/badge/内容许可-CC%20BY%204.0-2f80ed"></a>
-  <a href="CONTENTS.md"><img alt="条目" src="https://img.shields.io/badge/已完成条目-108-27ae60"></a>
+  <a href="CONTENTS.md"><img alt="条目" src="https://img.shields.io/badge/已完成条目-194-27ae60"></a>
   <a href="https://github.com/sunny-cloud01/HowToCareForKids/actions/workflows/check.yml"><img alt="每日检查" src="https://github.com/sunny-cloud01/HowToCareForKids/actions/workflows/check.yml/badge.svg"></a>
   <a href="CONTRIBUTING.md"><img alt="欢迎共建" src="https://img.shields.io/badge/欢迎-纠错和共建-f2994a"></a>
 </p>
@@ -18,7 +18,9 @@
 
 ## 这是什么
 
-一本给 1 到 3 岁孩子家长的开源手册，按「闯关」的顺序排：发烧、咳嗽、流鼻涕、吐拉、出疹、用药、看病、吃、睡、拉撒、意外、发育、疫苗、日常、情绪、爸妈自己，**一共 16 关、108 个问题**。
+一本给 0 到 3 岁孩子家长的开源手册，按「闯关」的顺序排：发烧、咳嗽、流鼻涕、吐拉、出疹、用药、看病、吃、睡、拉撒、意外、发育、疫苗、日常、情绪、爸妈自己，再加上不满 1 岁特有的新生儿头一个月、喂奶、哭闹和安抚，**一共 19 关、194 个问题**：1 到 3 岁 108 个，不满 1 岁 86 个。
+
+同一个问题，不满 1 岁和 1 到 3 岁的答案不一样时（比如发烧多少度要去医院、噎住了怎么拍），两个年龄各写一条，互相链接；每条标题下都标了适用的年龄段。
 
 每条都写成同一个样子：
 
@@ -28,7 +30,7 @@
 - **证据等级**和**原始出处**：每句话都能查到出自哪份文件、哪项研究；
 - **复核日期**：最近一次逐条对原文的时间。
 
-格式参考了[《高性价比人生指南》](https://github.com/eternity4719/HowToLiveBetter)（HowToLiveBetter）。那本书写了 0 到 1 岁和上学以后的内容，1 到 3 岁基本空着，我们补的就是这一段。**本项目和《高性价比人生指南》没有关系，也没有得到它的认可。**
+格式参考了[《高性价比人生指南》](https://github.com/eternity4719/HowToLiveBetter)（HowToLiveBetter）。那本书写了 0 到 1 岁和上学以后的内容，1 到 3 岁基本空着，我们先补的就是这一段；它的 0 到 1 岁只收保命和省钱的条目（第 20 节写明「怎么哄、怎么带」不写），我们又补了不满 1 岁日常怎么带、什么时候去医院。**本项目和《高性价比人生指南》没有关系，也没有得到它的认可。**
 
 ## 先看这几条
 
@@ -49,7 +51,7 @@
 ## 怎么读
 
 - **先查去不去医院**：[TRIAGE.md](TRIAGE.md) 把全书的就医分档汇总成一张表：打 120、马上去医院、尽快去、在家观察，每行都链到出处条目。
-- **按关卡查**：[CONTENTS.md](CONTENTS.md) 列出全部 108 个问题和结论。
+- **按关卡查**：[CONTENTS.md](CONTENTS.md) 列出全部 194 个问题和结论，每条标了适用年龄和紧急程度。
 - **一页读完**：[BOOK.md](BOOK.md) 是合订本，适合打印或存进手机。
 - **单独一条**：都在 [`entries/`](entries/) 里，文件名就是编号，比如 [`entries/Q003.md`](entries/Q003.md)。
 
@@ -149,7 +151,7 @@
 - [x] 1–3 岁第一版：16 关、108 条，全部过完独立核对（2026-11）
 - [ ] 第二轮：补家长经验，睡眠、疫苗、辅食、两人交接等条目
 - [ ] 请医生、药师审读红线层（25 条）
-- [ ] 0–1 岁：和《高性价比人生指南》第 20 节衔接，补它没写到的
+- [x] 0–1 岁：86 条，新增新生儿头一个月、喂奶、哭闹和安抚三关，全部过完独立核对（2026-11-30）；和《高性价比人生指南》第 20 节衔接，补它没写到的日常带法
 - [ ] 给条目加结构化数据，做成离线小工具：比如「孩子发烧了」，先过一遍就医清单，再给出这几天的护理和饮食要点
 - [ ] 每年全书复核一次
 
