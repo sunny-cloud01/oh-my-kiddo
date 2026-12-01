@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **请不要写孩子的真实姓名、生日、照片、病历，也不要写医院和医生的名字。**
-        先在 [目录](https://github.com/sunny-cloud01/HowToCareForKids/blob/main/CONTENTS.md) 里搜一下，看看是不是已经有了。
+        先在 [目录](https://github.com/sunny-cloud01/oh-my-kiddo/blob/main/CONTENTS.md) 里搜一下，看看是不是已经有了。
   - type: textarea
     id: question
     attributes:

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: 孩子现在不舒服？
-    url: https://github.com/sunny-cloud01/HowToCareForKids/blob/main/DISCLAIMER.md#3-紧急情况先打-120
+    url: https://github.com/sunny-cloud01/oh-my-kiddo/blob/main/DISCLAIMER.md#3-紧急情况先打-120
     about: 本书不能代替医生。叫不醒、抽搐、喘不上气、嘴唇发紫，马上打 120 或去急诊。
   - name: 私下报告隐私问题
-    url: https://github.com/sunny-cloud01/HowToCareForKids/security/advisories/new
+    url: https://github.com/sunny-cloud01/oh-my-kiddo/security/advisories/new
     about: 有人贴了孩子的真实信息、照片或病历，请用这里私下报告。

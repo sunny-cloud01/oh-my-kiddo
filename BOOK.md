@@ -1,4 +1,4 @@
-# 养娃不慌 · 合订本
+# Oh My Kiddo · 合订本
 
 > 由 `node tools/build-book.mjs` 从 `entries/` 生成，别手改；要改内容请改 `entries/` 里的条目。
 

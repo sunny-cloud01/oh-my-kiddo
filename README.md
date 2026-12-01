@@ -1,14 +1,13 @@
-<!-- banner：图做好后放到 docs/brand/banner.png，把下面这行的注释去掉。提示词见 docs/brand/banner-prompts.md -->
-<!-- <p align="center"><img src="docs/brand/banner.png" alt="养娃不慌：0–3 岁有据可查的养娃手册" width="100%"></p> -->
+<p align="center"><img src="docs/brand/banner.png" alt="Oh My Kiddo：0–3 岁有据可查的养娃手册" width="100%"></p>
 
-<h1 align="center">养娃不慌</h1>
+<h1 align="center">Oh My Kiddo</h1>
 
 <p align="center"><b>0–3 岁有据可查的养娃手册</b><br>孩子半夜发烧、咳到吐、磕了头，每个问题一条结论：怎么做、花多少、证据多硬、原文在哪。</p>
 
 <p align="center">
   <a href="LICENSE"><img alt="内容许可 CC BY 4.0" src="https://img.shields.io/badge/内容许可-CC%20BY%204.0-2f80ed"></a>
   <a href="CONTENTS.md"><img alt="条目" src="https://img.shields.io/badge/已完成条目-194-27ae60"></a>
-  <a href="https://github.com/sunny-cloud01/HowToCareForKids/actions/workflows/check.yml"><img alt="每日检查" src="https://github.com/sunny-cloud01/HowToCareForKids/actions/workflows/check.yml/badge.svg"></a>
+  <a href="https://github.com/sunny-cloud01/oh-my-kiddo/actions/workflows/check.yml"><img alt="每日检查" src="https://github.com/sunny-cloud01/oh-my-kiddo/actions/workflows/check.yml/badge.svg"></a>
   <a href="CONTRIBUTING.md"><img alt="欢迎共建" src="https://img.shields.io/badge/欢迎-纠错和共建-f2994a"></a>
 </p>
 
@@ -174,7 +173,7 @@ docs/             早期调研、关卡表、品牌素材
 
 ## 许可
 
-- **条目和文档**：[CC BY 4.0](LICENSE)。转载、改编、商用都可以，写明出自「养娃不慌」并附上本仓库链接即可。
+- **条目和文档**：[CC BY 4.0](LICENSE)。转载、改编、商用都可以，写明出自「Oh My Kiddo」并附上本仓库链接即可。
 - **脚本和配置**（`tools/`、`.githooks/`、`.github/`）：[MIT](tools/LICENSE)，适用范围写在该文件开头。
 - **引用的第三方材料不在上面的许可里**，按各自的条款：政府文件原文按原出处；英国 NHS 网站内容按 Open Government Licence v3.0（引用到的条目在来源后附了声明）；《高性价比人生指南》的内容按 CC BY 4.0 注明了出处；WHO、NICE、美国儿科学会（AAP）的内容只做转述，没有搬原文。
 
