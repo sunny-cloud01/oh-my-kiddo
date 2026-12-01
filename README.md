@@ -4,6 +4,8 @@
 
 <p align="center"><b>0–3 岁有据可查的养娃手册</b><br>孩子半夜发烧、咳到吐、磕了头，每个问题一条结论：怎么做、花多少、证据多硬、原文在哪。</p>
 
+<p align="center"><b><a href="https://sunny-cloud01.github.io/oh-my-kiddo/">在线阅读</a></b> · <a href="https://sunny-cloud01.github.io/oh-my-kiddo/triage.html">去医院速查</a> · <a href="https://sunny-cloud01.github.io/oh-my-kiddo/search.html">搜索</a> · <a href="BOOK.md">合订本</a> · <a href="CONTENTS.md">目录</a></p>
+
 <p align="center">
   <a href="LICENSE"><img alt="内容许可 CC BY 4.0" src="https://img.shields.io/badge/内容许可-CC%20BY%204.0-2f80ed"></a>
   <a href="CONTENTS.md"><img alt="条目" src="https://img.shields.io/badge/已完成条目-194-27ae60"></a>
