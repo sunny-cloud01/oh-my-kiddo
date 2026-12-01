@@ -19,7 +19,7 @@
 ## 事情记在哪
 
 - **GitHub Issues 是唯一的进度记录**。一个问题一个 issue，标题是「Q编号 问题」。Q001–Q108 正好对应 issue #1–#108；#109 是交接记录；以后新增的问题编号和 issue 号不一定对得上，以 STATUS.md 为准。读者开的反馈 issue 带「反馈:」标签，不进题库，分拣后再用 q.mjs add 收进来。
-- **仓库管内容**：`entries/Q编号.md` 是条目正文，`sources.md` 是出处库，`docs/` 是早期调研和关卡表 v1（只读，进度以 Issues 为准）。
+- **仓库管内容**：`entries/Q编号.md` 是条目正文，`sources.md` 是出处库。
 - `registry.json` 和 `STATUS.md` 是检查脚本从 Issues 生成的镜像和看板，别手改。
 
 ## 只许通过 `node tools/q.mjs` 改 Issues

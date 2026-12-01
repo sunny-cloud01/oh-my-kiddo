@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/brand/banner.png" alt="Oh My Kiddo：0–3 岁有据可查的养娃手册" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="Oh My Kiddo：0–3 岁有据可查的养娃手册" width="100%"></p>
 
 <h1 align="center">Oh My Kiddo</h1>
 
@@ -166,7 +166,7 @@ sources.md        出处库：读过哪些原文、能怎么用
 STATUS.md         进度看板（自动生成，来自 Issues）
 registry.json     题库镜像（自动生成，防止问题被误删）
 tools/            检查和维护脚本（Node.js，无第三方依赖）
-docs/             早期调研、关卡表、品牌素材
+assets/           README 顶部的 banner 图
 ```
 
 进度以 [Issues](../../issues) 为准，每条的起草、核对、修改、拍板都记在对应的 Issue 里。编号和 Issue 号的对应关系见 [STATUS.md](STATUS.md)（Q001–Q108 正好是 #1–#108，以后新增的问题不一定对得上）。
