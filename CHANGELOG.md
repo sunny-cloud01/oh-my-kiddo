@@ -14,6 +14,7 @@
 ### 修改
 
 - 项目改名为 Oh My Kiddo（仓库 oh-my-kiddo），不再用「养娃不慌」和 HowToCareForKids。
+- 删掉 `docs/`：建仓库过程中的调研、关卡表初稿、审视报告和 banner 提示词不再放在仓库里；README 的 banner 图挪到 `assets/banner.png`。
 - 全书 194 条按独立审查意见修改了 145 条，TRIAGE 统一就医分档。
 
 ## [0.1.0] - 2026-11-25
