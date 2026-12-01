@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {
   gh, repo, fetchAll, questions, findQ, nextId, handoffIssue, commentTags, hasOpenQuestion, approvedAfterCheck, lastHandoff,
   lintEntry, comment, issueBody, stageLabel, layerLabels, stagesFromLabels,
-  STATUSES, FLOW, BACKWARD, OPEN_STATUSES, MINE_LABEL,
+  STATUSES, FLOW, BACKWARD, OPEN_STATUSES, MINE_LABEL, LAYER_LABELS,
   tasks, findTask, nextTaskId, TASK_LABEL,
 } from './lib.mjs';
 
@@ -17,6 +17,7 @@ const HELP = `用法：
   node tools/q.mjs note Q009 --tag 经验 --body "内容"       记一笔（或 --file 路径）
   node tools/q.mjs merge Q015 --into Q014 --reason 理由    合并：关闭但不删除
   node tools/q.mjs shelve Q097 --reason 理由               搁置：关闭但不删除
+  node tools/q.mjs layer Q146 ①②③ --reason 理由            改层标签（改前按新层检查条目）
   node tools/q.mjs handoff --body "十行以内"               收工交接
   node tools/q.mjs batch --file ops.json [--out ids.json]  批量：只拉一次 Issues，按顺序做 add / move / note / shelve，
                                                           每一步的检查和单条命令一样；add 按问题文本去重，可以重跑
@@ -130,6 +131,23 @@ try {
       if (to === '完成') gh(['issue', 'close', String(q.number), '-R', R, '--reason', 'completed']);
       if (!q.open && OPEN_STATUSES.includes(to)) gh(['issue', 'reopen', String(q.number), '-R', R]);
       console.log(`${id}：${q.status} → ${to}`);
+      break;
+    }
+    case 'layer': {
+      const [id, layer] = o._;
+      const q = findQ(fetchAll(), id);
+      const why = reason(o);
+      const want = layerLabels(layer || '');
+      if (!want.length) throw new Error('层要包含 ① ② ③ 中的至少一个，比如 ①②③');
+      const next = Object.keys(LAYER_LABELS).filter((k) => layer.includes(k));
+      if (next.join('') === q.layers.join('')) throw new Error(`${id} 已经是 ${q.layers.join('')}`);
+      const errs = lintEntry({ ...q, layers: next }, { final: q.status === '完成' });
+      if (errs.length) throw new Error('按新层，条目没过检查：\n  ' + errs.join('\n  '));
+      const drop = q.layers.filter((k) => !next.includes(k)).map((k) => LAYER_LABELS[k]);
+      const add = next.filter((k) => !q.layers.includes(k)).map((k) => LAYER_LABELS[k]);
+      post(q.number, comment('备注', `层：${q.layers.join('')} → ${next.join('')}。理由：${why}`));
+      gh(['issue', 'edit', String(q.number), '-R', R, ...add.flatMap((l) => ['--add-label', l]), ...drop.flatMap((l) => ['--remove-label', l])]);
+      console.log(`${id}：层 ${q.layers.join('')} → ${next.join('')}`);
       break;
     }
     case 'note': {

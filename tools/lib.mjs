@@ -277,6 +277,7 @@ export function lintEntry(q, { final = false } = {}) {
   if ([...title].length > 40) errs.push(`${q.id}：标题 ${[...title].length} 字，不能超过 40 字`);
   if (!/^- 依据类型：\S/m.test(t)) errs.push(`${q.id}：缺「依据类型」一行`);
   if (q.layers.includes('①') && !/^> 红线：\S/m.test(t)) errs.push(`${q.id}：红线条目缺「> 红线：」说明行（写明照抄的是什么）`);
+  if (!q.layers.includes('①') && /^> 红线：/m.test(t)) errs.push(`${q.id}：有「> 红线：」说明行，Issue 却没有层① 标签（网站和小程序会把它当普通条目，不显示 120 提示）；用 node tools/q.mjs layer 补上，或删掉这一行`);
   const types = t.match(/^- 依据类型：(.*)$/m);
   if (types && !types[1].split('、').every((x) => EVIDENCE_TYPES.includes(x.trim()))) errs.push(`${q.id}：依据类型只能是 ${EVIDENCE_TYPES.join('、')}，用「、」隔开`);
   if (final && /待核/.test(t)) errs.push(`${q.id}：完成的条目里还有「待核」`);
