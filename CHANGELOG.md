@@ -2,6 +2,20 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号规则见 [GOVERNANCE.md](GOVERNANCE.md#版本)。
 
+## [未发布]
+
+### 新增
+
+- 不满 1 岁 86 个问题（新生儿头一个月、喂奶、哭闹和安抚等 3 关），全书共 19 关、194 个问题；同一个问题两个年龄答案不同的，各写一条、互相链接。
+- 每条标签行加紧急程度（`紧急=马上|今天|平时`），网站上显示为「马上关注」「及时处理」，「日常了解」不标。
+- 网站：`node tools/build-site.mjs` 从条目生成静态网站，`tools/test-site.mjs` 逐字核对，GitHub Pages 工作流在推到 main 后自动发布。
+- `node tools/q.mjs layer`：改条目的层标签；红线说明行和 ① 层不一致时格式检查报错。
+
+### 修改
+
+- 项目改名为 Oh My Kiddo（仓库 oh-my-kiddo），不再用「养娃不慌」和 HowToCareForKids。
+- 全书 194 条按独立审查意见修改了 145 条，TRIAGE 统一就医分档。
+
 ## [0.1.0] - 2026-11-25
 
 第一版公开。

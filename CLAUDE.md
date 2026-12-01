@@ -1,4 +1,4 @@
-# 养娃不慌：给 AI 助手的工作规则
+# Oh My Kiddo：给 AI 助手的工作规则
 
 > 这份文件是给 Claude Code 等 AI 助手读的。人类贡献者请看 [CONTRIBUTING.md](CONTRIBUTING.md)，规则是一致的。
 

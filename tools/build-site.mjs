@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, REG, ENTRIES, lintEntry, EVIDENCE_TYPES } from './lib.mjs';
 
-export const REPO_URL = 'https://github.com/sunny-cloud01/HowToCareForKids';
+export const REPO_URL = 'https://github.com/sunny-cloud01/oh-my-kiddo';
 export const OUT = path.join(ROOT, 'site');
 export const NOTICE = '不是医疗建议，未经医生审核；紧急情况打 120。';
 export const HK = '香港 999、台湾 119、海外打当地急救电话';
@@ -28,7 +28,7 @@ export const GROUPS = [
 ];
 const LAYER = { '①': '红线', '②': '原则', '③': '经验' };
 // 应用标签 → 年龄、紧急程度、同题（问题为核心改版，T18、T19）
-export const URG_BADGES = { 马上: '马上处理', 今天: '今天要管', 平时: null };
+export const URG_BADGES = { 马上: '马上关注', 今天: '及时处理', 平时: null };
 export function ageName(lo, hi) {
   if (hi <= 12) return lo === 0 ? '不满 1 岁' : `${lo} 到 ${hi} 个月`;
   if (lo >= 12) return lo === 12 && hi === 36 ? '1 到 3 岁' : `${lo} 到 ${hi} 个月`;
@@ -457,13 +457,13 @@ ${head}</head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="mbar">
-<a class="mbar-brand" href="${P}index.html">养娃不慌</a>
+<a class="mbar-brand" href="${P}index.html">Oh My Kiddo</a>
 <a class="mbar-menu" href="#sidebar" aria-controls="sidebar" aria-expanded="false">目录</a>
 </header>
 <div class="shell">
 <aside class="sidebar" id="sidebar" aria-label="目录和导航">
 <div class="sb-top">
-<a class="sb-brand" href="${P}index.html">养娃不慌</a>
+<a class="sb-brand" href="${P}index.html">Oh My Kiddo</a>
 <p class="sb-tag">0–3 岁有据可查的养娃手册</p>
 <a class="sb-close" href="#">关闭目录</a>
 </div>
@@ -482,7 +482,7 @@ ${links.map(([h, t, k]) => `<a href="${P}${h}"${k === here ? ' aria-current="pag
 ${body}
 </main>
 <footer class="site-foot">
-<p>养娃不慌：0–3 岁有据可查的养娃手册。内容按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a> 许可发布，网页由仓库里的 Markdown 自动生成，只换排版，不改字。</p>
+<p>Oh My Kiddo：0–3 岁有据可查的养娃手册。内容按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a> 许可发布，网页由仓库里的 Markdown 自动生成，只换排版，不改字。</p>
 <p>原文、出处和修改记录在 <a href="${REPO_URL}">GitHub 仓库</a>；发现错误请<a href="${REPO_URL}/issues">提 Issue</a>。本站不用 cookie，不统计访问，不加载外部字体或脚本。</p>
 </footer>
 </div>
@@ -544,7 +544,7 @@ export function build({ write = true } = {}) {
   const allToc = tocHtml(reg, byStage, top, null);
   const homeBody = `
 <header class="cover">
-<h1>养娃不慌</h1>
+<h1>Oh My Kiddo</h1>
 <p class="cover-sub">${esc(tagline[1])}</p>
 <p class="cover-intro">${esc(tagline[2])}</p>
 </header>
@@ -559,7 +559,7 @@ ${call120Html(tip)}
 <p class="contents-sub">${stageNums.length} 关，${entries.length} 个问题。每关一页，点问题直接到那一条；标「红线」的条目照抄官方原文。</p>
 ${GROUPS.map((g) => `<section class="c-group" aria-label="${esc(g.name)}"><h3>${esc(g.name)}</h3>${g.stages.map((n) => `<div class="c-stage"><h4><a href="${stageFile(n)}">第 ${n} 关　${esc(reg.stages[n])}</a></h4><ol class="c-entries">${byStage[n].map((e) => `<li><a href="${stageFile(n)}#${e.id}"><span class="c-qid">${e.id}</span><span class="c-q">${esc(e.q)}</span>${e.isRed ? '<span class="c-red">红线</span>' : ''}</a></li>`).join('')}</ol></div>`).join('')}</section>`).join('\n')}
 </section>`;
-  put('index.html', page({ title: '养娃不慌：0–3 岁有据可查的养娃手册', desc: tagline[2], body: homeBody, ctx: top, toc: allToc, here: 'home' }));
+  put('index.html', page({ title: `Oh My Kiddo：${tagline[1]}`, desc: tagline[2], body: homeBody, ctx: top, toc: allToc, here: 'home' }));
 
   // 关卡页
   order.forEach((n, i) => {
@@ -578,7 +578,7 @@ ${list.map((e) => entryHtml(e, R, ctx, tip)).join('\n')}
 ${prev ? `<a class="pager-prev" href="${stageFile(prev)}"><span class="pager-k">上一关</span><span>第 ${prev} 关　${esc(reg.stages[prev])}</span></a>` : '<span></span>'}
 ${next ? `<a class="pager-next" href="${stageFile(next)}"><span class="pager-k">下一关</span><span>第 ${next} 关　${esc(reg.stages[next])}</span></a>` : '<span></span>'}
 </nav>`;
-    put(stageFile(n), page({ title: `第 ${n} 关 ${reg.stages[n]}｜养娃不慌`, desc: `养娃不慌第 ${n} 关「${reg.stages[n]}」：${list.map((e) => e.q).join('；').slice(0, 120)}`, body, ctx, toc: tocHtml(reg, byStage, ctx, n) }));
+    put(stageFile(n), page({ title: `第 ${n} 关 ${reg.stages[n]}｜Oh My Kiddo`, desc: `Oh My Kiddo 第 ${n} 关「${reg.stages[n]}」：${list.map((e) => e.q).join('；').slice(0, 120)}`, body, ctx, toc: tocHtml(reg, byStage, ctx, n) }));
   });
 
   // 永久短链 q/Q005.html → 条目所在关卡页
@@ -589,7 +589,7 @@ ${next ? `<a class="pager-next" href="${stageFile(next)}"><span class="pager-k">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e.id} ${esc(e.title)}｜养娃不慌</title>
+<title>${e.id} ${esc(e.title)}｜Oh My Kiddo</title>
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <link rel="canonical" href="${esc(target)}">
 <link rel="stylesheet" href="../assets/site.css">
@@ -634,7 +634,7 @@ ${triage.numbers.map((c) => `<tr>${c.map((x, j) => `<td data-label="${['数字',
 <ul>${triage.exceptions.map((x) => `<li>${R.md(x, tctx)}</li>`).join('')}</ul>
 <p>${R.md(triage.closing, tctx)}</p>
 </section>`;
-  put('triage.html', page({ title: '去医院速查｜养娃不慌', desc: '全书就医分档汇总：打 120、马上去医院、尽快去、在家观察。', body: triageBody, ctx: tctx, toc: allToc, here: 'triage' }));
+  put('triage.html', page({ title: '去医院速查｜Oh My Kiddo', desc: '全书就医分档汇总：打 120、马上去医院、尽快去、在家观察。', body: triageBody, ctx: tctx, toc: allToc, here: 'triage' }));
 
   // 关于页：怎么读、证据等级和层、靠不住的地方、免责声明、许可
   const actx = { prefix: '', stage: null };
@@ -651,7 +651,7 @@ ${aboutPart('about', '这是什么', mdSection(readme, '## 这是什么'))}
 ${aboutPart('howto', '这本书怎么用', mdSection(readme, '## 这本书怎么用'))}
 ${aboutPart('evidence', '证据等级怎么看', mdSection(readme, '## 证据等级怎么看'))}
 <section id="badges" aria-labelledby="badges-h"><h2 id="badges-h">条目顶上的标签</h2>
-<p>每条标题下面有一排小标签：这一条按哪个年龄段写（不满 1 岁、1 到 3 岁，或者都适用的「0 到 3 岁」）；家长来问时手上的事有多急（「马上处理」是事情正在发生，「今天要管」是孩子正病着、几个小时内要拿主意，不赶时间的不标）；这一条属于哪一层（红线、原则、经验），证据等级，最近一次复核的日期，再加上从条目的成本标签换算来的几个词，方便一眼看出要花多少钱和时间、要不要坚持、能避免多大的麻烦。成本标签是条目作者的粗略估计，不是医疗内容；「口径」待定的条目不显示这一项。</p>
+<p>每条标题下面有一排小标签：这一条按哪个年龄段写（不满 1 岁、1 到 3 岁，或者都适用的「0 到 3 岁」）；家长来问时手上的事有多急（「马上关注」是事情正在发生，「及时处理」是孩子正病着、几个小时内要拿主意，不赶时间的「日常了解」不标）；这一条属于哪一层（红线、原则、经验），证据等级，最近一次复核的日期，再加上从条目的成本标签换算来的几个词，方便一眼看出要花多少钱和时间、要不要坚持、能避免多大的麻烦。成本标签是条目作者的粗略估计，不是医疗内容；「口径」待定的条目不显示这一项。</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">标签</th><th scope="col">说的是</th><th scope="col">可能的词</th></tr></thead><tbody>
 ${Object.entries(TAG_BADGES).map(([k, m]) => `<tr><td>${k}</td><td>${esc(TAG_MEANING[k])}</td><td>${Object.values(m).filter(Boolean).join('、')}</td></tr>`).join('')}
 </tbody></table></div>
@@ -660,7 +660,7 @@ ${aboutPart('reliability', '怎么保证靠谱，以及靠不住的地方', mdSe
 <section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-h"><h2 id="disclaimer-h">${R.md(discTitle.raw, actx)}</h2>
 ${mark('DISCLAIMER', 'all', R.blocksHtml(disc.filter((b) => b !== discTitle), actx, 1))}</section>
 ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
-  put('about.html', page({ title: '怎么读和免责声明｜养娃不慌', desc: '怎么读这本书、证据等级 A/B/C、红线/原则/经验三层，以及免责声明。', body: aboutBody, ctx: actx, toc: allToc, here: 'about' }));
+  put('about.html', page({ title: '怎么读和免责声明｜Oh My Kiddo', desc: '怎么读这本书、证据等级 A/B/C、红线/原则/经验三层，以及免责声明。', body: aboutBody, ctx: actx, toc: allToc, here: 'about' }));
 
   // 搜索
   const index = entries.map((e) => ({
@@ -680,10 +680,10 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
 </header>
 <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
 <ol class="results" id="results"></ol>`;
-  put('search.html', page({ title: '搜索｜养娃不慌', desc: '在全书 108 个问题里搜索，离线，在你的设备上完成。', body: searchBody, ctx: top, toc: allToc, scripts: ['search-index.js', 'assets/search.js'] }));
+  put('search.html', page({ title: '搜索｜Oh My Kiddo', desc: `在全书 ${entries.length} 个问题里搜索，离线，在你的设备上完成。`, body: searchBody, ctx: top, toc: allToc, scripts: ['search-index.js', 'assets/search.js'] }));
 
   // 404：Pages 对任何不存在的路径都返回它，链接写相对首页的（网站在项目子路径下，不能用 / 开头）
-  put('404.html', page({ title: '找不到这一页｜养娃不慌', desc: '找不到这一页', ctx: top, toc: allToc, body: `<header class="page-head"><h1>找不到这一页</h1><p>可能是链接写错了。请从<a href="index.html#toc">目录</a>找，或者<a href="search.html">搜索</a>。</p></header>` }));
+  put('404.html', page({ title: '找不到这一页｜Oh My Kiddo', desc: '找不到这一页', ctx: top, toc: allToc, body: `<header class="page-head"><h1>找不到这一页</h1><p>可能是链接写错了。请从<a href="index.html#toc">目录</a>找，或者<a href="search.html">搜索</a>。</p></header>` }));
 
   // 静态资源
   const assets = path.join(ROOT, 'tools', 'site');

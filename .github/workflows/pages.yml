@@ -2,7 +2,7 @@
 #
 # 注意：仓库现在是私有的，免费账号的私有仓库用不了 GitHub Pages，这个工作流在仓库公开之前会在部署那一步失败。
 # 公开以后：仓库 Settings → Pages → Build and deployment → Source 选「GitHub Actions」，再手动跑一次（Actions → 网站 → Run workflow）。
-# 仓库改名为 HowToCareForKids 后，网址是 https://sunny-cloud01.github.io/HowToCareForKids/ 。
+# 仓库改名为 oh-my-kiddo 后，网址是 https://sunny-cloud01.github.io/oh-my-kiddo/ 。
 #
 # 第三方 action 都钉在具体提交上（后面注释是对应的版本号），升级时一起改。
 name: 网站

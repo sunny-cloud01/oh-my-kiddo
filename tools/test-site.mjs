@@ -9,7 +9,7 @@
 //   3. 去医院速查表每一行、共用数字每一格、免责声明全文逐字；
 //   4. 每一页都有「不是医疗建议，未经医生审核；紧急情况打 120。」和免责声明链接；
 //   5. 网页上没有漏出 Markdown（**、](Q、.md)）；站内链接和锚点都存在；
-//   6. 不引外部脚本、样式、字体，不用 tel: 链接，不用 cookie；没有本机路径、邮箱；仓库链接只指向 HowToCareForKids。
+//   6. 不引外部脚本、样式、字体，不用 tel: 链接，不用 cookie；没有本机路径、邮箱；仓库链接只指向 oh-my-kiddo。
 // 这里刻意不复用构建脚本的解析，从 Markdown 另取一遍。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -73,7 +73,7 @@ const first120 = (() => {
 const readme = read(path.join(ROOT, 'README.md'));
 ok(readme.includes(HK), `README.md 里没有「${HK}」`);
 const slogan = (readme.match(/<b>(.+?)<\/b>/) || [])[1];
-ok(slogan && pageOf('index.html').includes(`<title>养娃不慌：${slogan}</title>`), `首页标题和 README 的「${slogan}」对不上`);
+ok(slogan && pageOf('index.html').includes(`<title>Oh My Kiddo：${slogan}</title>`), `首页标题和 README 的「${slogan}」对不上`);
 
 let red = 0;
 for (const q of done) {
@@ -219,7 +219,7 @@ for (const rel of htmlFiles) {
   ok(!/href="tel:/i.test(s), `${rel}：有 tel: 链接`);
   ok(!/<iframe|<img[^>]+src="https?:/i.test(s), `${rel}：嵌了外部内容`);
   for (const m of s.matchAll(/github\.com\/([\w-]+)\/([\w-]+)/g)) {
-    if (m[1] === 'sunny-cloud01') ok(m[2] === 'HowToCareForKids', `${rel}：仓库链接应指向 HowToCareForKids，现在是 ${m[2]}`);
+    if (m[1] === 'sunny-cloud01') ok(m[2] === 'oh-my-kiddo', `${rel}：仓库链接应指向 oh-my-kiddo，现在是 ${m[2]}`);
   }
   ok(!/\/Users\/|57block|[\w.+-]+@[\w-]+\.[\w.]+/.test(s.replace(/noreply@[\w.]+/g, '')), `${rel}：出现了本机路径或邮箱`);
   // 站内链接和锚点
