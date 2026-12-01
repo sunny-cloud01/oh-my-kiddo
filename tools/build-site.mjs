@@ -13,6 +13,8 @@ import path from 'node:path';
 import { ROOT, REG, ENTRIES, lintEntry, EVIDENCE_TYPES } from './lib.mjs';
 
 export const REPO_URL = 'https://github.com/sunny-cloud01/oh-my-kiddo';
+// 网站发布地址，分享卡片（og:url、og:image）要用绝对地址。
+export const SITE_URL = 'https://sunny-cloud01.github.io/oh-my-kiddo/';
 export const OUT = path.join(ROOT, 'site');
 export const NOTICE = '不是医疗建议，未经医生审核；紧急情况打 120。';
 export const HK = '香港 999、台湾 119、海外打当地急救电话';
@@ -437,8 +439,19 @@ function tocHtml(reg, entriesByStage, ctx, current) {
 }
 
 // 外壳：左边一栏是书的目录（窄屏变成抽屉），右边是正文。每页顶上都有免责一行。
-function page({ title, desc, body, ctx, toc, here = '', head = '', scripts = [] }) {
+function page({ title, desc, body, ctx, toc, here = '', head = '', scripts = [], url = '' }) {
   const P = ctx.prefix || '';
+  // 分享卡片：微信、X、Slack 等抓 og:* 和 twitter:*，图片和网址都得是绝对地址。
+  const share = `<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oh My Kiddo">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+${url ? `<meta property="og:url" content="${SITE_URL}${url === 'index.html' ? '' : url}">\n<link rel="canonical" href="${SITE_URL}${url === 'index.html' ? '' : url}">\n` : ''}<meta property="og:image" content="${SITE_URL}assets/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Oh My Kiddo：0 到 3 岁，有据可查的养娃手册">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">`;
   const links = [['index.html', '封面和目录', 'home'], ['triage.html', '去医院速查', 'triage'], ['about.html', '怎么读和免责声明', 'about']];
   return `<!doctype html>
 <html lang="zh-Hans">
@@ -450,6 +463,7 @@ function page({ title, desc, body, ctx, toc, here = '', head = '', scripts = [] 
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f2f5ef">
 <meta name="referrer" content="no-referrer">
+${share}
 <link rel="icon" href="${P}assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${P}assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -559,7 +573,7 @@ ${call120Html(tip)}
 <p class="contents-sub">${stageNums.length} 关，${entries.length} 个问题。每关一页，点问题直接到那一条；标「红线」的条目照抄官方原文。</p>
 ${GROUPS.map((g) => `<section class="c-group" aria-label="${esc(g.name)}"><h3>${esc(g.name)}</h3>${g.stages.map((n) => `<div class="c-stage"><h4><a href="${stageFile(n)}">第 ${n} 关　${esc(reg.stages[n])}</a></h4><ol class="c-entries">${byStage[n].map((e) => `<li><a href="${stageFile(n)}#${e.id}"><span class="c-qid">${e.id}</span><span class="c-q">${esc(e.q)}</span>${e.isRed ? '<span class="c-red">红线</span>' : ''}</a></li>`).join('')}</ol></div>`).join('')}</section>`).join('\n')}
 </section>`;
-  put('index.html', page({ title: `Oh My Kiddo：${tagline[1]}`, desc: tagline[2], body: homeBody, ctx: top, toc: allToc, here: 'home' }));
+  put('index.html', page({ title: `Oh My Kiddo：${tagline[1]}`, desc: tagline[2], body: homeBody, ctx: top, toc: allToc, here: 'home', url: 'index.html' }));
 
   // 关卡页
   order.forEach((n, i) => {
@@ -578,7 +592,7 @@ ${list.map((e) => entryHtml(e, R, ctx, tip)).join('\n')}
 ${prev ? `<a class="pager-prev" href="${stageFile(prev)}"><span class="pager-k">上一关</span><span>第 ${prev} 关　${esc(reg.stages[prev])}</span></a>` : '<span></span>'}
 ${next ? `<a class="pager-next" href="${stageFile(next)}"><span class="pager-k">下一关</span><span>第 ${next} 关　${esc(reg.stages[next])}</span></a>` : '<span></span>'}
 </nav>`;
-    put(stageFile(n), page({ title: `第 ${n} 关 ${reg.stages[n]}｜Oh My Kiddo`, desc: `Oh My Kiddo 第 ${n} 关「${reg.stages[n]}」：${list.map((e) => e.q).join('；').slice(0, 120)}`, body, ctx, toc: tocHtml(reg, byStage, ctx, n) }));
+    put(stageFile(n), page({ title: `第 ${n} 关 ${reg.stages[n]}｜Oh My Kiddo`, desc: `Oh My Kiddo 第 ${n} 关「${reg.stages[n]}」：${list.map((e) => e.q).join('；').slice(0, 120)}`, body, ctx, toc: tocHtml(reg, byStage, ctx, n), url: stageFile(n) }));
   });
 
   // 永久短链 q/Q005.html → 条目所在关卡页
@@ -634,7 +648,7 @@ ${triage.numbers.map((c) => `<tr>${c.map((x, j) => `<td data-label="${['数字',
 <ul>${triage.exceptions.map((x) => `<li>${R.md(x, tctx)}</li>`).join('')}</ul>
 <p>${R.md(triage.closing, tctx)}</p>
 </section>`;
-  put('triage.html', page({ title: '去医院速查｜Oh My Kiddo', desc: '全书就医分档汇总：打 120、马上去医院、尽快去、在家观察。', body: triageBody, ctx: tctx, toc: allToc, here: 'triage' }));
+  put('triage.html', page({ title: '去医院速查｜Oh My Kiddo', desc: '全书就医分档汇总：打 120、马上去医院、尽快去、在家观察。', body: triageBody, ctx: tctx, toc: allToc, here: 'triage', url: 'triage.html' }));
 
   // 关于页：怎么读、证据等级和层、靠不住的地方、免责声明、许可
   const actx = { prefix: '', stage: null };
@@ -660,7 +674,7 @@ ${aboutPart('reliability', '怎么保证靠谱，以及靠不住的地方', mdSe
 <section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-h"><h2 id="disclaimer-h">${R.md(discTitle.raw, actx)}</h2>
 ${mark('DISCLAIMER', 'all', R.blocksHtml(disc.filter((b) => b !== discTitle), actx, 1))}</section>
 ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
-  put('about.html', page({ title: '怎么读和免责声明｜Oh My Kiddo', desc: '怎么读这本书、证据等级 A/B/C、红线/原则/经验三层，以及免责声明。', body: aboutBody, ctx: actx, toc: allToc, here: 'about' }));
+  put('about.html', page({ title: '怎么读和免责声明｜Oh My Kiddo', desc: '怎么读这本书、证据等级 A/B/C、红线/原则/经验三层，以及免责声明。', body: aboutBody, ctx: actx, toc: allToc, here: 'about', url: 'about.html' }));
 
   // 搜索
   const index = entries.map((e) => ({
@@ -680,7 +694,7 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
 </header>
 <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
 <ol class="results" id="results"></ol>`;
-  put('search.html', page({ title: '搜索｜Oh My Kiddo', desc: `在全书 ${entries.length} 个问题里搜索，离线，在你的设备上完成。`, body: searchBody, ctx: top, toc: allToc, scripts: ['search-index.js', 'assets/search.js'] }));
+  put('search.html', page({ title: '搜索｜Oh My Kiddo', desc: `在全书 ${entries.length} 个问题里搜索，离线，在你的设备上完成。`, body: searchBody, ctx: top, toc: allToc, scripts: ['search-index.js', 'assets/search.js'], url: 'search.html' }));
 
   // 404：Pages 对任何不存在的路径都返回它，链接写相对首页的（网站在项目子路径下，不能用 / 开头）
   put('404.html', page({ title: '找不到这一页｜Oh My Kiddo', desc: '找不到这一页', ctx: top, toc: allToc, body: `<header class="page-head"><h1>找不到这一页</h1><p>可能是链接写错了。请从<a href="index.html#toc">目录</a>找，或者<a href="search.html">搜索</a>。</p></header>` }));
@@ -688,6 +702,8 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
   // 静态资源
   const assets = path.join(ROOT, 'tools', 'site');
   for (const f of fs.readdirSync(assets)) put(`assets/${f}`, read(path.join(assets, f)));
+  // 分享卡片图：和仓库的 GitHub 社交预览图是同一张（1280×640），二进制原样拷。
+  put('assets/og.png', fs.readFileSync(path.join(ROOT, 'assets', 'social-preview.png')));
   put('.nojekyll', '');
 
   if (write) {

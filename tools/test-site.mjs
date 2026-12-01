@@ -75,6 +75,18 @@ ok(readme.includes(HK), `README.md 里没有「${HK}」`);
 const slogan = (readme.match(/<b>(.+?)<\/b>/) || [])[1];
 ok(slogan && pageOf('index.html').includes(`<title>Oh My Kiddo：${slogan}</title>`), `首页标题和 README 的「${slogan}」对不上`);
 
+// 分享卡片：每个正式页面都有 og 标签，图片是绝对地址，图本身存在且是 1280×640。
+for (const rel of ['index.html', 'triage.html', 'about.html', 'search.html', 'stage-01.html']) {
+  const h = pageOf(rel);
+  ok(h.includes('<meta property="og:image" content="https://sunny-cloud01.github.io/oh-my-kiddo/assets/og.png">'), `${rel}：没有 og:image`);
+  ok(/<meta property="og:title" content="[^"]+">/.test(h) && /<meta property="og:description" content="[^"]+">/.test(h), `${rel}：og:title / og:description 缺了`);
+  ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), `${rel}：没有 twitter:card`);
+}
+{
+  const png = fs.readFileSync(path.join(SITE, 'assets', 'og.png'));
+  ok(png.readUInt32BE(16) === 1280 && png.readUInt32BE(20) === 640, 'assets/og.png 不是 1280×640');
+}
+
 let red = 0;
 for (const q of done) {
   const md = read(path.join(ENTRIES, `${q.id}.md`));
