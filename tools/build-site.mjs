@@ -410,7 +410,7 @@ function entryHtml(e, R, ctx, tip) {
       e.isRed ? `<p class="not-reviewed">${mark(id, '未经医生审核', NOT_REVIEWED)}</p>` : '',
     ].join(''), e.isRed ? '照抄官方原文' : ''));
   }
-  if (e.validity) rows.push(row('validity', '有效期', `<p>${mark(id, '有效期', esc(e.validity))}</p>`));
+  if (e.validity) rows.push(row('validity', '有效期', `<p>${mark(id, '有效期', R.md(e.validity, ctx))}</p>`));
   rows.push(row('notes', '备注', mark(id, '备注', R.tree(e.notes, ctx))));
   parts.push(`<dl class="kv">${rows.join('')}</dl>`);
   const n = e.sources.length;
@@ -464,7 +464,7 @@ ${head}</head>
 <aside class="sidebar" id="sidebar" aria-label="目录和导航">
 <div class="sb-top">
 <a class="sb-brand" href="${P}index.html">养娃不慌</a>
-<p class="sb-tag">1–3 岁有据可查的养娃手册</p>
+<p class="sb-tag">0–3 岁有据可查的养娃手册</p>
 <a class="sb-close" href="#">关闭目录</a>
 </div>
 <form class="sb-search" action="${P}search.html" method="get" role="search">
@@ -482,7 +482,7 @@ ${links.map(([h, t, k]) => `<a href="${P}${h}"${k === here ? ' aria-current="pag
 ${body}
 </main>
 <footer class="site-foot">
-<p>养娃不慌：1–3 岁有据可查的养娃手册。内容按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a> 许可发布，网页由仓库里的 Markdown 自动生成，只换排版，不改字。</p>
+<p>养娃不慌：0–3 岁有据可查的养娃手册。内容按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a> 许可发布，网页由仓库里的 Markdown 自动生成，只换排版，不改字。</p>
 <p>原文、出处和修改记录在 <a href="${REPO_URL}">GitHub 仓库</a>；发现错误请<a href="${REPO_URL}/issues">提 Issue</a>。本站不用 cookie，不统计访问，不加载外部字体或脚本。</p>
 </footer>
 </div>
@@ -559,7 +559,7 @@ ${call120Html(tip)}
 <p class="contents-sub">${stageNums.length} 关，${entries.length} 个问题。每关一页，点问题直接到那一条；标「红线」的条目照抄官方原文。</p>
 ${GROUPS.map((g) => `<section class="c-group" aria-label="${esc(g.name)}"><h3>${esc(g.name)}</h3>${g.stages.map((n) => `<div class="c-stage"><h4><a href="${stageFile(n)}">第 ${n} 关　${esc(reg.stages[n])}</a></h4><ol class="c-entries">${byStage[n].map((e) => `<li><a href="${stageFile(n)}#${e.id}"><span class="c-qid">${e.id}</span><span class="c-q">${esc(e.q)}</span>${e.isRed ? '<span class="c-red">红线</span>' : ''}</a></li>`).join('')}</ol></div>`).join('')}</section>`).join('\n')}
 </section>`;
-  put('index.html', page({ title: '养娃不慌：1–3 岁有据可查的养娃手册', desc: tagline[2], body: homeBody, ctx: top, toc: allToc, here: 'home' }));
+  put('index.html', page({ title: '养娃不慌：0–3 岁有据可查的养娃手册', desc: tagline[2], body: homeBody, ctx: top, toc: allToc, here: 'home' }));
 
   // 关卡页
   order.forEach((n, i) => {

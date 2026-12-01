@@ -5,7 +5,7 @@
 // 查什么：
 //   1. 每条已完成条目的每一段（问题、标题、红线说明、说人话、每段原文、成本、家长经验、备注、依据、证据等级、依据类型、来源、复核、有效期、页脚）
 //      网页上看得到的字 == Markdown 只去掉 **、链接写法和列表记号后的字，一个字都不差（不压空格）；
-//   2. 25 条红线条目：每段原文都在、逐字；有「本条未经医生审核。」；顶部有 120 提示（TRIAGE.md「一、打 120」第一行 + README 的「香港 999……」原句）；
+//   2. 每条红线条目（条数和 Markdown 里「> 红线：」行的条数一致）：每段原文都在、逐字；有「本条未经医生审核。」；顶部有 120 提示（TRIAGE.md「一、打 120」第一行 + README 的「香港 999……」原句）；
 //   3. 去医院速查表每一行、共用数字每一格、免责声明全文逐字；
 //   4. 每一页都有「不是医疗建议，未经医生审核；紧急情况打 120。」和免责声明链接；
 //   5. 网页上没有漏出 Markdown（**、](Q、.md)）；站内链接和锚点都存在；
@@ -72,6 +72,8 @@ const first120 = (() => {
 })();
 const readme = read(path.join(ROOT, 'README.md'));
 ok(readme.includes(HK), `README.md 里没有「${HK}」`);
+const slogan = (readme.match(/<b>(.+?)<\/b>/) || [])[1];
+ok(slogan && pageOf('index.html').includes(`<title>养娃不慌：${slogan}</title>`), `首页标题和 README 的「${slogan}」对不上`);
 
 let red = 0;
 for (const q of done) {
@@ -145,7 +147,8 @@ for (const q of done) {
     ok(!/class="call120"/.test(art), `${q.id}：不是红线条目，却有 120 提示`);
   }
 }
-ok(red === 25, `红线条目 ${red} 条，应为 25`);
+const redWant = done.filter((q) => /^> 红线：/m.test(read(path.join(ENTRIES, `${q.id}.md`)))).length;
+ok(red === redWant, `红线条目 ${red} 条，Markdown 里有「> 红线：」的是 ${redWant} 条`);
 const allEntries = Object.values(GROUPS).flatMap((g) => g.stages).map((n) => (pageOf(stageFile(n)).match(/<article class="entry/g) || []).length).reduce((a, b) => a + b, 0);
 ok(allEntries === done.length, `关卡页一共 ${allEntries} 条，应为 ${done.length}`);
 ok(GROUPS.flatMap((g) => g.stages).sort((a, b) => a - b).join() === Object.keys(reg.stages).map(Number).sort((a, b) => a - b).join(), '4 类没正好盖住 16 关');
