@@ -9,7 +9,9 @@
 //   3. 去医院速查表每一行、共用数字每一格、免责声明全文逐字；
 //   4. 每一页都有「不是医疗建议，未经医生审核；紧急情况打 120。」和免责声明链接；
 //   5. 网页上没有漏出 Markdown（**、](Q、.md)）；站内链接和锚点都存在；
-//   6. 不引外部脚本、样式、字体，不用 tel: 链接，不用 cookie；没有本机路径、邮箱；仓库链接只指向 oh-my-kiddo。
+//   6. 不引外部脚本、样式、字体，不用 tel: 链接，不用 cookie；没有本机路径、邮箱；仓库链接只指向 oh-my-kiddo；
+//   7. 一页一条（2026-12-02 版式）：q/Qxxx.html 是条目页，四个视图都在；registry.json 视图和题库逐字一样，
+//      TRIAGE.md 视图的行数和速查表里「出自」这一条的行数一样；关卡页列出这一关的每一条并链到条目页。
 // 这里刻意不复用构建脚本的解析，从 Markdown 另取一遍。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -76,7 +78,7 @@ const slogan = (readme.match(/<b>(.+?)<\/b>/) || [])[1];
 ok(slogan && pageOf('index.html').includes(`<title>Oh My Kiddo：${slogan}</title>`), `首页标题和 README 的「${slogan}」对不上`);
 
 // 分享卡片：每个正式页面都有 og 标签，图片是绝对地址，图本身存在且是 1280×640。
-for (const rel of ['index.html', 'triage.html', 'about.html', 'search.html', 'stage-01.html']) {
+for (const rel of ['index.html', 'triage.html', 'about.html', 'search.html', 'stage-01.html', 'q/Q073.html', 'sources.html', 'status.html']) {
   const h = pageOf(rel);
   ok(h.includes('<meta property="og:image" content="https://sunny-cloud01.github.io/oh-my-kiddo/assets/og.png">'), `${rel}：没有 og:image`);
   ok(/<meta property="og:title" content="[^"]+">/.test(h) && /<meta property="og:description" content="[^"]+">/.test(h), `${rel}：og:title / og:description 缺了`);
@@ -91,7 +93,7 @@ let red = 0;
 for (const q of done) {
   const md = read(path.join(ENTRIES, `${q.id}.md`));
   const L = md.split('\n');
-  const rel = stageFile(q.stage);
+  const rel = `q/${q.id}.html`;
   if (!fs.existsSync(path.join(SITE, rel))) { fails.push(`${q.id}：没有 ${rel}`); continue; }
   const html = pageOf(rel);
   const art = (html.match(new RegExp(`<article class="entry[^"]*" id="${q.id}"[\\s\\S]*?</article>`)) || [])[0];
@@ -161,13 +163,39 @@ for (const q of done) {
 }
 const redWant = done.filter((q) => /^> 红线：/m.test(read(path.join(ENTRIES, `${q.id}.md`)))).length;
 ok(red === redWant, `红线条目 ${red} 条，Markdown 里有「> 红线：」的是 ${redWant} 条`);
-const allEntries = Object.values(GROUPS).flatMap((g) => g.stages).map((n) => (pageOf(stageFile(n)).match(/<article class="entry/g) || []).length).reduce((a, b) => a + b, 0);
-ok(allEntries === done.length, `关卡页一共 ${allEntries} 条，应为 ${done.length}`);
-ok(GROUPS.flatMap((g) => g.stages).sort((a, b) => a - b).join() === Object.keys(reg.stages).map(Number).sort((a, b) => a - b).join(), '4 类没正好盖住 16 关');
+// 每条一页：q/ 里每页正好一条；关卡页列出这一关的每一条，行的锚点就是编号（以前分享的 stage-NN.html#Qxxx 还能落到这一行），链到条目页
 for (const q of done) {
-  const stub = path.join(SITE, 'q', `${q.id}.html`);
-  ok(fs.existsSync(stub) && read(stub).includes(`url=../${stageFile(q.stage)}#${q.id}`), `${q.id}：短链 q/${q.id}.html 不对`);
+  const n = (pageOf(`q/${q.id}.html`).match(/<article class="entry/g) || []).length;
+  ok(n === 1, `q/${q.id}.html 里有 ${n} 条，应为 1 条`);
+  ok(new RegExp(`<li id="${q.id}"><a class="q-card" href="q/${q.id}.html">`).test(pageOf(stageFile(q.stage))), `${stageFile(q.stage)} 没列出 ${q.id}，或者没链到 q/${q.id}.html`);
 }
+for (const n of Object.keys(reg.stages)) {
+  const rows = (pageOf(stageFile(Number(n))).match(/<li id="Q\d{3}"><a class="q-card"/g) || []).length;
+  ok(rows === done.filter((q) => q.stage === Number(n)).length, `${stageFile(Number(n))} 列了 ${rows} 条，题库里这一关有 ${done.filter((q) => q.stage === Number(n)).length} 条`);
+}
+// 四个视图：registry.json 视图和题库这一行逐字一样；TRIAGE.md 视图列的是速查表里「出自」这一条的行
+{
+  const triRows = [];
+  let lvl = null;
+  for (const line of triMd.split('\n')) {
+    if (/^### [一二三四]、/.test(line)) { lvl = line; continue; }
+    if (line.startsWith('## ')) lvl = null;
+    if (!lvl || !line.startsWith('| ') || /^\|\s*情况\s*\|/.test(line)) continue;
+    const c = line.trim().replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
+    if (c[1]) triRows.push(c[1]);
+  }
+  for (const q of done) {
+    const h = pageOf(`q/${q.id}.html`);
+    for (const k of ['read', 'json', 'triage', 'status']) ok(h.includes(`id="panel-${k}" role="tabpanel"`) && h.includes(`id="tab-${k}"`), `q/${q.id}.html：缺「${k}」视图`);
+    const json = (h.match(/<section class="panel" id="panel-json"[\s\S]*?<pre class="code"><code>([\s\S]*?)<\/code><\/pre>/) || [])[1];
+    same(decode(json || ''), JSON.stringify(reg.questions.find((x) => x.id === q.id), null, 2), `q/${q.id}.html：registry.json 视图和题库不一样`);
+    const panel = (h.match(/<section class="panel" id="panel-triage"[\s\S]*?<\/section>/) || [''])[0];
+    const want = triRows.filter((f) => new RegExp(`\\b${q.id}\\b`).test(f)).length;
+    ok((panel.match(/<tr><td><span class="lv /g) || []).length === want, `q/${q.id}.html：TRIAGE.md 视图应列 ${want} 行`);
+  }
+}
+ok(GROUPS.flatMap((g) => g.stages).sort((a, b) => a - b).join() === Object.keys(reg.stages).map(Number).sort((a, b) => a - b).join(), '4 类没正好盖住 16 关');
+ok(read(path.join(SITE, 'assets', 'site.js')).includes("location.replace('q/'"), 'site.js：旧链接 stage-NN.html#Qxxx 没转到条目页');
 
 // ---------- 3：速查表、免责声明 ----------
 {
