@@ -1,5 +1,5 @@
 /* Oh My Kiddo 网站样式 v3（2026-12-02 维护者给的稿子）：开发者文档式的三栏——顶栏（品牌、版本、搜索、GitHub、贡献）、
- * 左栏目录（仓库核心文件 + 全书目录）、中间正文（条目页四个视图）、右栏元数据。蓝色主色、橙色点缀、衬线大标题。
+ * 左栏目录（仓库文件 + 全书目录）、中间正文（条目页四个视图）、右栏元数据。蓝色主色、橙色点缀、衬线大标题。
  * 规矩：不加载外部字体、图标和脚本（稿子里的 Newsreader / Inter / JetBrains Mono / Material Symbols 换成系统字和内嵌 SVG）；
  * 风险用红和橙（120、马上关注、马上去医院、及时处理、尽快去），证据等级用绿（A 深、B 浅、C 描边），两套颜色不混用；
  * 「在家观察」用中性灰，不用绿（绿是证据）。只有亮色。 */
@@ -203,8 +203,8 @@ img { max-width: 100%; }
 .cost { display: contents; }
 .cost-main, .cost-hard, .fact { display: flex; flex-direction: column; gap: 4px; margin: 0 !important; padding: var(--gap-md); border-radius: var(--r); background: var(--surface-low); font-size: 13px; line-height: 20px; color: var(--ink-2); }
 .cost-main::before, .cost-hard::before, .fact-k { font-size: 12px; line-height: 16px; font-weight: 500; }
-.cost-main::before { content: "花费与耗时"; color: var(--success); }
-.cost-hard::before { content: "实操难点"; color: var(--primary); }
+.cost-main::before { content: "花多少"; color: var(--success); }
+.cost-hard::before { content: "难在哪"; color: var(--primary); }
 .fact-k { color: var(--secondary); }
 .fact p { margin: 0; }
 .call120 { margin: 0 0 var(--gap-lg); padding: 14px var(--gap-lg); border-radius: var(--r-md); background: var(--error-soft); color: var(--on-error-soft); font-weight: 600; line-height: 1.6; }
