@@ -56,7 +56,7 @@ export const stageFile = (n) => `stage-${pad(n)}.html`;
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- 行内（粗体里的链接已处理） ----------
-const INLINE_RE = /\*\*([^*]+)\*\*|\[(Q\d{3})\]\((?:\.\.\/|\.\/)?(?:entries\/)?Q\d{3}\.md\)|<(https?:[^>]+)>|\[([^\]]+)\]\(([^)]+)\)/g;
+const INLINE_RE = /\*\*([^*]+)\*\*|\[(Q\d{3})\]\((?:\.\.\/|\.\/)?(?:entries\/)?Q\d{3}\.md\)|<(https?:[^>]+)>|\[([^\]]+)\]\(([^)]+)\)|`([^`\n]+)`/g;
 export function inline(s) {
   const out = [];
   const re = new RegExp(INLINE_RE.source, 'g');
@@ -67,6 +67,7 @@ export function inline(s) {
       for (const n of inline(m[1])) out.push(n.t === 'text' ? { t: 'bold', v: n.v } : { ...n, b: true });
     } else if (m[2]) out.push({ t: 'ref', id: m[2] });
     else if (m[3]) out.push({ t: 'url', v: m[3] });
+    else if (m[6] !== undefined) out.push({ t: 'code', v: m[6] });
     else out.push({ t: 'link', v: m[4], href: m[5] });
     i = re.lastIndex;
   }
@@ -74,7 +75,7 @@ export function inline(s) {
   return out;
 }
 // 去掉 Markdown 标记后的纯文本（测试和搜索用）
-export const stripMd = (s) => s.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[(Q\d{3})\]\([^)]*\)/g, '$1').replace(/<(https?:[^>]+)>/g, '$1').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
+export const stripMd = (s) => s.replace(/`([^`\n]+)`/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[(Q\d{3})\]\([^)]*\)/g, '$1').replace(/<(https?:[^>]+)>/g, '$1').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
 
 function listTree(lines) {
   const root = { kids: [] };
@@ -294,9 +295,10 @@ export function makeRenderer(stageOf) {
     let s;
     if (n.t === 'text') return esc(n.v).replace(/\n/g, '<br>');
     if (n.t === 'bold') return `<strong>${esc(n.v).replace(/\n/g, '<br>')}</strong>`;
+    if (n.t === 'code') return `<code>${esc(n.v)}</code>`;
     if (n.t === 'ref') s = `<a href="${esc(refHref(n.id, ctx))}">${n.id}</a>`;
     else if (n.t === 'url') s = ctx.shortUrls ? `<a class="url" href="${esc(n.v)}" title="${esc(n.v)}" data-full>${esc(shortUrl(n.v))}</a>` : `<a class="url" href="${esc(n.v)}">${esc(n.v)}</a>`;
-    else s = `<a href="${esc(href(n.href, ctx))}">${esc(n.v)}</a>`;
+    else s = `<a href="${esc(href(n.href, ctx))}">${/^`[^`]+`$/.test(n.v) ? `<code>${esc(n.v.slice(1, -1))}</code>` : esc(n.v)}</a>`;
     return n.b ? `<strong>${s}</strong>` : s;
   }).join('');
   const md = (s, ctx) => inl(inline(s), ctx);
@@ -330,7 +332,6 @@ export const ICON = {
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: svg('<path d="m7 7 10 10M17 7 7 17"/>'),
   alert: svg('<path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17h.01"/>'),
-  file: svg('<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4"/>'),
   prev: svg('<path d="m14 6-6 6 6 6"/>'),
   next: svg('<path d="m10 6 6 6-6 6"/>'),
 };
@@ -513,15 +514,15 @@ function navHtml(D, ctx, cur = {}) {
   const P = ctx.prefix;
   const core = [
     ['triage.html', 'TRIAGE.md', '去医院速查', 'triage'],
-    ['index.html#toc', 'CONTENTS.md', `目录 · ${D.stageNums.length} 关（${D.entries.length}）`, 'home'],
+    ['index.html#toc', 'CONTENTS.md', `目录 · ${D.entries.length} 问`, 'home'],
     ['sources.html', 'sources.md', '出处库', 'sources'],
     ['status.html', 'STATUS.md', '核对看板', 'status'],
     ['about.html', 'README.md', '怎么读和免责声明', 'about'],
   ];
-  const coreHtml = core.map(([h, f, t, k]) => `<a href="${P}${h}"${k === cur.here ? ' aria-current="page"' : ''}>${ICON.file}<span class="nav-file">${f}</span><span class="nav-t">${t}</span></a>`).join('');
+  const coreHtml = core.map(([h, f, t, k]) => `<a href="${P}${h}"${k === cur.here ? ' aria-current="page"' : ''}><span class="nav-file">${f}</span><span class="nav-t">${t}</span></a>`).join('');
   const tree = GROUPS.map((g) => `<div class="nav-group"><p class="nav-g">${esc(g.name)}</p><ul>${g.stages.map((n) => {
     const here = n === cur.stage;
-    const entries = here ? `<ol class="nav-entries">${D.byStage[n].map((e) => `<li><a href="${ctx.inQ ? '' : `${P}q/`}${e.id}.html"${e.id === cur.entry ? ' aria-current="page"' : ''}><span class="nav-qid">${e.id}</span><span>${esc(e.q)}</span></a></li>`).join('')}</ol>` : '';
+    const entries = here ? `<ol class="nav-entries">${D.byStage[n].map((e) => `<li><a href="${ctx.inQ ? '' : `${P}q/`}${e.id}.html"${e.id === cur.entry ? ' aria-current="page"' : ` title="${esc(e.q)}"`}><span class="nav-qid">${e.id}</span><span class="nav-eq">${esc(e.q)}</span></a></li>`).join('')}</ol>` : '';
     return `<li${here ? ' class="is-current"' : ''}><a class="nav-stage" href="${P}${stageFile(n)}"${here && !cur.entry ? ' aria-current="page"' : ''}><span class="nav-n">${n}</span><span>${esc(D.reg.stages[n])}</span><span class="nav-count">${D.byStage[n].length}</span></a>${entries}</li>`;
   }).join('')}</ul></div>`).join('');
   return `<div class="nav-sec"><p class="nav-h">仓库核心文件</p><nav class="nav-core" aria-label="仓库核心文件">${coreHtml}</nav></div>
@@ -800,7 +801,7 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
   const statusMd = read(path.join(ROOT, 'STATUS.md'));
   const stb = blocks(statusMd);
   const stTitle = stb.find((b) => b.k === 'h' && b.level === 1);
-  put('status.html', page({ title: '核对看板｜Oh My Kiddo', desc: '全书进度：哪些问题写完了、核对到哪一步。', body: `<header class="page-head"><p class="crumb"><span class="mono">STATUS.md</span></p><h1>${R.md(stTitle.raw, actx)}</h1></header>\n${statusKpis}\n${statusTable(actx)}\n<div class="md-page">${R.blocksHtml(stb.filter((b) => b !== stTitle), actx, 1)}</div>`, ctx: actx, nav: topNav('status'), insp: facts, url: 'status.html', kind: 'status', D }));
+  put('status.html', page({ title: '核对看板｜Oh My Kiddo', desc: '全书进度：哪些问题写完了、核对到哪一步。', body: `<header class="page-head"><p class="crumb"><span class="mono">STATUS.md</span></p><h1>${R.md(stTitle.raw, actx)}</h1></header>\n${statusKpis}\n${statusTable(actx)}\n<div class="md-page">${R.blocksHtml(stb.filter((b) => b !== stTitle), actx, 0)}</div>`, ctx: actx, nav: topNav('status'), insp: facts, url: 'status.html', kind: 'status', D }));
 
   // 搜索
   const index = entries.map((e) => ({
