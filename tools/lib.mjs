@@ -244,7 +244,7 @@ export function lintEntry(q, { final = false } = {}) {
   need(/^<!-- 成本标签: .*钱=.*时间=.*毅力=.*收益=.*-->/m, '成本标签（钱 / 时间 / 毅力 / 收益）');
   need(/^<!-- 应用: .*月龄=.*情况=.*类别=.*-->/m, '应用标签（月龄 / 情况 / 类别）');
   need(/^<!-- 应用: .* 紧急=(马上|今天|平时)( \S+)* -->$/m, '应用标签里的紧急程度（紧急=马上 / 今天 / 平时，T18）');
-  need(/^- 说人话：\S/m, '说人话');
+  need(/^- 怎么做：\S/m, '怎么做');
   need(/^- 依据：\S/m, '依据');
   need(/^- 证据等级：[ABC]\b/m, '证据等级（A / B / C）');
   need(/^- 来源：\S/m, '来源');
@@ -254,9 +254,9 @@ export function lintEntry(q, { final = false } = {}) {
     need(/未经医生审核/, '红线层要标「未经医生审核」');
   }
   if (q.layers.length === 1 && q.layers[0] === '③') need(/^- 证据等级：C\b/m, '纯经验条目证据等级只能是 C');
-  const plain = (t.match(/^- 说人话：[\s\S]*?(?=^- 依据|^> 原文)/m) || [''])[0] + (t.match(/^- 家长经验.*$/m) || [''])[0];
+  const plain = (t.match(/^- 怎么做：[\s\S]*?(?=^- 依据|^> 原文)/m) || [''])[0] + (t.match(/^- 家长经验.*$/m) || [''])[0];
   const bold = (plain.match(/\*\*[^*]+\*\*/g) || []).length;
-  if (bold < 3 || bold > 8) errs.push(`${q.id}：说人话和家长经验里加粗 ${bold} 处，要 3 到 8 处`);
+  if (bold < 3 || bold > 8) errs.push(`${q.id}：「怎么做」和家长经验里加粗 ${bold} 处，要 3 到 8 处`);
   if (!/^- 来源：.*<https?:\/\//m.test(t)) errs.push(`${q.id}：来源里至少要有一个链接 <https://…>`);
   // 提到别的条目要用链接 [Q005](Q005.md)，而且那一条得存在
   for (const m of t.matchAll(/\]\((Q\d{3})\.md\)/g)) {

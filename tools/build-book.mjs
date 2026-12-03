@@ -57,7 +57,7 @@ fs.writeFileSync(path.join(ROOT, 'CONTENTS.md'), c.join('\n'));
 // 合订本
 const b = [];
 b.push('# Oh My Kiddo · 合订本', '', '> 由 `node tools/build-book.mjs` 从 `entries/` 生成，别手改；要改内容请改 `entries/` 里的条目。', '', DISCLAIMER, '');
-b.push(`收录已完成条目 ${done.length} 条。每条的格式：标题是结论；「说人话」是照着能做的话；「依据」和「来源」可以逐条查到原文；「复核」是最近一次核对日期。`, '');
+b.push(`收录已完成条目 ${done.length} 条。每条的格式：标题是结论；「怎么做」是照着能做的话；「依据」和「来源」可以逐条查到原文；「复核」是最近一次核对日期。`, '');
 b.push('## 本书目录', '');
 const slug = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-');
 for (const [n, name] of Object.entries(reg.stages)) b.push(`- [第 ${n} 关 ${name}](#${slug(`第 ${n} 关 ${name}`)})`);

@@ -5,11 +5,11 @@
 //   node tools/test-site.mjs         逐字核对网站和 Markdown（不过就别发布）
 //   python3 -m http.server 8790 -d site    本地预览
 //
-// 规矩：Markdown 是唯一真源，网站只换排版、不改字（标题、说人话、红线说明、原文、速查表、免责声明都逐字照搬）；
+// 规矩：Markdown 是唯一真源，网站只换排版、不改字（标题、「怎么做」、红线说明、原文、速查表、免责声明都逐字照搬）；
 // 只用 Node 自带模块；不联网；页面不引外部字体、脚本、统计，不写 cookie。
 // 网址：每条一页 q/Q005.html（也是永久链接）；第 N 关是 stage-NN.html，列出这一关的问题（行的锚点 #Q005 留着，
 // 以前分享出去的 stage-NN.html#Q005 由 site.js 转到 q/Q005.html）。
-// 版式（2026-12-02 维护者给的稿子）：顶栏（品牌、版本、搜索、GitHub、贡献）+ 左栏目录（仓库核心文件、全书目录）
+// 版式（2026-12-02 维护者给的稿子）：顶栏（品牌、版本、搜索、GitHub、贡献）+ 左栏目录（仓库文件、全书目录）
 // + 中间正文（条目页有 阅读视图 / registry.json / TRIAGE.md 速查 / STATUS.md 看板 四个视图）+ 右栏元数据。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -103,7 +103,7 @@ function listTree(lines) {
 }
 
 // ---------- 条目 ----------
-const FIELD_RE = /^- (成本|说人话|依据|证据等级|依据类型|来源|复核|有效期|备注|家长经验（C）)：(.*)$/;
+const FIELD_RE = /^- (成本|怎么做|依据|证据等级|依据类型|来源|复核|有效期|备注|家长经验（C）)：(.*)$/;
 
 // 原文块：「> 原文：」或「> 原文（标注）：」开头，后面以「> 」或单独的「>」接续（Q083 的表格那段中间有空的「>」行，出处在最后一行）
 export function quoteBlocks(text) {
@@ -135,11 +135,11 @@ export function fieldLines(text, name) {
 
 export function parseEntry(q, text) {
   const fields = {};
-  for (const name of ['成本', '说人话', '依据', '证据等级', '依据类型', '来源', '复核', '有效期', '备注', '家长经验（C）']) {
+  for (const name of ['成本', '怎么做', '依据', '证据等级', '依据类型', '来源', '复核', '有效期', '备注', '家长经验（C）']) {
     const f = fieldLines(text, name);
     if (f) fields[name] = f;
   }
-  for (const k of ['成本', '说人话', '依据', '证据等级', '依据类型', '来源', '复核', '备注']) if (!fields[k]) die(`${q.id}：解析不出「${k}」`);
+  for (const k of ['成本', '怎么做', '依据', '证据等级', '依据类型', '来源', '复核', '备注']) if (!fields[k]) die(`${q.id}：解析不出「${k}」`);
   const title = (text.match(/^### (.+)$/m) || [])[1];
   if (!title) die(`${q.id}：没有 ### 标题`);
   const layers = q.layers.split('');
@@ -159,7 +159,7 @@ export function parseEntry(q, text) {
     if (!new RegExp(`^${NOT_REVIEWED}$`, 'm').test(text)) die(`${q.id}：红线条目缺单独一行「${NOT_REVIEWED}」`);
   }
   // 正文里出现、上面没处理到的行，宁可报错也不悄悄丢字
-  const known = /^(### |<!--|- (成本|说人话|依据|证据等级|依据类型|来源|复核|有效期|备注|家长经验（C）)：|> (原文：|红线：|本条不是)|>( |$)|\s+\S|$)/;
+  const known = /^(### |<!--|- (成本|怎么做|依据|证据等级|依据类型|来源|复核|有效期|备注|家长经验（C）)：|> (原文：|红线：|本条不是)|>( |$)|\s+\S|$)/;
   for (const line of text.split('\n')) if (!known.test(line) && line !== NOT_REVIEWED) die(`${q.id}：不认识的行「${line.slice(0, 30)}…」`);
   // 引用行（「>」开头）都要有去处：红线说明、页脚，或者某个原文块；漏一行就停
   const qLines = text.split('\n').filter((l) => /^>( |$)/.test(l));
@@ -168,7 +168,7 @@ export function parseEntry(q, text) {
   const tree = (k) => ({ lead: inline(fields[k][0]), ...listTree(fields[k].slice(1)) });
   return {
     id: q.id, q: q.q, stage: q.stage, layers, isRed, title, titleC: inline(title), redNote, quotes,
-    plain: tree('说人话'), basis: tree('依据'), notes: tree('备注'),
+    plain: tree('怎么做'), basis: tree('依据'), notes: tree('备注'),
     cost: inline(fields['成本'].join('')), costRaw: fields['成本'].join(''), tags: costBadges(text, q.id), ...appTags(text, q.id),
     grade, gradeRaw: evRaw, gradeNote: evRaw.slice(1), types: fields['依据类型'][0],
     sources: fields['来源'][0].split('；'),
@@ -393,7 +393,7 @@ export function shortUrl(u) {
   return `${host}/${first.length > 14 ? first.slice(0, 12) + '…' : first}${rest.length > 1 ? '/…' : ''}`;
 }
 
-// 成本：「难在……」那半句单独一格（字不变，只分两段排）。两格的小标题「花费与耗时」「实操难点」由 CSS 画，不进正文。
+// 成本：「难在……」那半句单独一格（字不变，只分两段排）。两格的小标题「花多少」「难在哪」由 CSS 画，不进正文。
 function costHtml(e, R, ctx) {
   const raw = e.costRaw;
   const i = raw.search(/(?<=[。，；])难在/);
@@ -425,16 +425,16 @@ function entryMain(e, R, ctx, D) {
   if (kin.length) parts.push(`<p class="e-kin">同一个问题，另一个年龄的答案：${kin.join('；')}</p>`);
   parts.push(`</header>`);
 
-  parts.push(`<div class="tabs" role="tablist" aria-label="换个角度看这一条">${[['read', '阅读视图'], ['json', 'registry.json'], ['triage', 'TRIAGE.md 速查'], ['status', 'STATUS.md 看板']].map(([k, t], i) => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t}</button>`).join('')}</div>`);
+  parts.push(`<div class="tabs" role="tablist" aria-label="这一条的四种看法">${[['read', '阅读视图'], ['json', 'registry.json'], ['triage', 'TRIAGE.md 速查'], ['status', 'STATUS.md 看板']].map(([k, t], i) => `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${t}</button>`).join('')}</div>`);
 
   // 阅读视图
   const r = [];
   r.push(`<section class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read"><h2 class="panel-h">阅读视图</h2>`);
   if (e.isRed) r.push(call120Html(D.tip));
-  r.push(`<section class="card verdict" aria-labelledby="${id}-p"><h2 class="card-h" id="${id}-p">说人话 &amp; 成本</h2><div class="plain">${mark(id, '说人话', R.tree(e.plain, ctx))}</div>`);
+  r.push(`<section class="card verdict" aria-labelledby="${id}-p"><h2 class="card-h" id="${id}-p">怎么做</h2><div class="plain">${mark(id, '怎么做', R.tree(e.plain, ctx))}</div>`);
   r.push(`<div class="facts3"><div class="cost">${mark(id, '成本', costHtml(e, R, ctx))}</div><div class="fact fact-foot"><span class="fact-k">免责</span><p>${mark(id, '页脚', R.md(e.footer, ctx))}</p></div></div></section>`);
   if (e.experience) r.push(`<section class="card"><h2 class="card-h">家长经验（C）<span class="card-sub">一家人的经历，不是建议</span></h2>${mark(id, '家长经验（C）', R.tree(e.experience, ctx))}</section>`);
-  r.push(`<section class="chain" aria-labelledby="${id}-c"><h2 class="sec-h" id="${id}-c">证据链与原文引用</h2>`);
+  r.push(`<section class="chain" aria-labelledby="${id}-c"><h2 class="sec-h" id="${id}-c">依据和原文</h2>`);
   if (e.isRed) r.push(`<div class="card ev-card"><div class="ev-top"><span class="mono ev-k">红线说明</span><span class="pill pill-ok">照抄原文</span></div><p class="redline-note">${mark(id, '红线', `红线：${R.md(e.redNote, ctx)}`)}</p></div>`);
   e.quotes.forEach((q, i) => r.push(`<div class="card ev-card"><div class="ev-top"><span class="mono ev-k">原文 ${i + 1}</span>${e.isRed ? '<span class="pill pill-ok">照抄原文</span>' : ''}</div><blockquote class="quote">${mark(id, `原文${i + 1}`, renderQuote(q, R, ctx))}</blockquote></div>`));
   if (e.isRed) r.push(`<p class="not-reviewed">${mark(id, '未经医生审核', NOT_REVIEWED)}</p>`);
@@ -490,7 +490,7 @@ function entryInspector(e, ctx, D) {
   const P = ctx.prefix;
   const regRow = D.reg.questions.find((x) => x.id === e.id);
   const row = (k, v, cls = '') => `<div><dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${v}</dd></div>`;
-  return `<section class="insp-sec" aria-labelledby="insp-meta"><h2 class="insp-h" id="insp-meta">条目元数据</h2><dl class="meta">
+  return `<section class="insp-sec" aria-labelledby="insp-meta"><h2 class="insp-h" id="insp-meta">这一条的信息</h2><dl class="meta">
 ${row('条目编号', e.id, 'mono')}
 ${row('所属关卡', `<a href="${P}${stageFile(e.stage)}">第 ${e.stage} 关 · ${esc(D.reg.stages[e.stage])}</a>`)}
 ${row('年龄段', esc(e.age))}
@@ -503,13 +503,13 @@ ${row('来源', `${e.sources.length} 条`)}
 ${row('内容许可', '<a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>')}
 ${row('Issue', `<a href="${REPO_URL}/issues/${regRow.issue}">#${regRow.issue}</a>`, 'mono')}
 </dl></section>
-<section class="insp-sec" aria-labelledby="insp-help"><h2 class="insp-h" id="insp-help">纠错与共建</h2>
+<section class="insp-sec" aria-labelledby="insp-help"><h2 class="insp-h" id="insp-help">纠错和审读</h2>
 <div class="insp-box"><p class="insp-strong">还没有医生审核过</p><p>发现错误，或者你是医生、药师、护士，愿意审读这一条，请在这一条的 Issue 里留言。</p></div>
 <a class="btn btn-ghost btn-block" href="${REPO_URL}/issues/${regRow.issue}">${ICON.edit}<span>纠错 / 专业审读（Issue #${regRow.issue}）</span></a>
 </section>`;
 }
 
-// ---------- 左栏：仓库核心文件 + 全书目录（当前关卡展开到条目） ----------
+// ---------- 左栏：仓库文件 + 全书目录（当前关卡展开到条目） ----------
 function navHtml(D, ctx, cur = {}) {
   const P = ctx.prefix;
   const core = [
@@ -525,7 +525,7 @@ function navHtml(D, ctx, cur = {}) {
     const entries = here ? `<ol class="nav-entries">${D.byStage[n].map((e) => `<li><a href="${ctx.inQ ? '' : `${P}q/`}${e.id}.html"${e.id === cur.entry ? ' aria-current="page"' : ` title="${esc(e.q)}"`}><span class="nav-qid">${e.id}</span><span class="nav-eq">${esc(e.q)}</span></a></li>`).join('')}</ol>` : '';
     return `<li${here ? ' class="is-current"' : ''}><a class="nav-stage" href="${P}${stageFile(n)}"${here && !cur.entry ? ' aria-current="page"' : ''}><span class="nav-n">${n}</span><span>${esc(D.reg.stages[n])}</span><span class="nav-count">${D.byStage[n].length}</span></a>${entries}</li>`;
   }).join('')}</ul></div>`).join('');
-  return `<div class="nav-sec"><p class="nav-h">仓库核心文件</p><nav class="nav-core" aria-label="仓库核心文件">${coreHtml}</nav></div>
+  return `<div class="nav-sec"><p class="nav-h">仓库文件</p><nav class="nav-core" aria-label="仓库文件">${coreHtml}</nav></div>
 <div class="nav-sec"><p class="nav-h">条目（entries/）</p><nav class="nav-tree" aria-label="全书目录">${tree}</nav></div>`;
 }
 
@@ -564,7 +564,7 @@ ${head}</head>
 <a class="tb-menu" href="#sidebar" aria-controls="sidebar" aria-expanded="false">${ICON.menu}<span class="vh">目录</span></a>
 <div class="brand"><a class="brand-home" href="${P}index.html"><span class="brand-ic">${ICON.kid}</span><span class="brand-name">oh-my-kiddo</span></a><span class="ver mono" title="当前版本">v${esc(D.version)}</span></div>
 <form class="tb-search" action="${P}search.html" method="get" role="search">${ICON.search}<label class="vh" for="tb-q">搜索全书</label><input id="tb-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="搜索问题、结论或条目编号（Q073）"></form>
-<div class="tb-actions"><a class="tb-search-btn" href="${P}search.html" aria-label="搜索">${ICON.search}</a><a class="btn btn-ghost tb-gh" href="${REPO_URL}">${ICON.code}<span>GitHub 仓库</span></a><a class="btn btn-primary" href="${REPO_URL}/blob/main/CONTRIBUTING.md">贡献新词条</a></div>
+<div class="tb-actions"><a class="tb-search-btn" href="${P}search.html" aria-label="搜索">${ICON.search}</a><a class="btn btn-ghost tb-gh" href="${REPO_URL}">${ICON.code}<span>GitHub 仓库</span></a><a class="btn btn-primary" href="${REPO_URL}/blob/main/CONTRIBUTING.md">参与贡献</a></div>
 </header>
 <p class="notice"><span data-notice>${esc(NOTICE)}</span><a href="${P}about.html#disclaimer">免责声明</a></p>
 <div class="grid${insp ? ' has-insp' : ''}">
@@ -694,7 +694,7 @@ ${GROUPS.map((g) => `<section class="c-group" aria-label="${esc(g.name)}"><h3>${
 <header class="page-head">
 <p class="crumb"><span class="mono">CONTENTS.md</span><span>${esc(g.name)}</span></p>
 <h1>第 ${n} 关　${esc(reg.stages[n])}</h1>
-<p class="lede">属于「${esc(g.name)}」，${list.length} 个问题。点问题看全文、证据链和出处。</p>
+<p class="lede">属于「${esc(g.name)}」，${list.length} 个问题。点问题看全文、依据和出处。</p>
 </header>
 <ol class="q-list">${list.map((e) => `<li id="${e.id}"><a class="q-card" href="q/${e.id}.html"><span class="q-top"><span class="mono q-id">${e.id}</span>${e.isRed ? '<span class="pill pill-red">红线</span>' : ''}${URG_BADGES[e.urg] ? `<span class="pill urg-${URG_CLASS[e.urg]}">${URG_BADGES[e.urg]}</span>` : ''}<span class="pill grade-pill grade-pill-${e.grade}">证据 ${e.grade}</span><span class="q-age">${esc(e.age)}</span></span><span class="q-q">${esc(e.q)}</span><span class="q-t">${esc(stripMd(e.title))}</span></a></li>`).join('')}</ol>
 <nav class="pager" aria-label="上一关和下一关">
@@ -806,7 +806,7 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
   // 搜索
   const index = entries.map((e) => ({
     id: e.id, q: e.q, t: stripMd(e.title), s: e.stage, sn: reg.stages[e.stage], u: `q/${e.id}.html`, r: e.isRed ? 1 : 0,
-    b: ['说人话', '家长经验（C）', '备注', '成本'].map((k) => fieldLines(e.text, k) || [])
+    b: ['怎么做', '家长经验（C）', '备注', '成本'].map((k) => fieldLines(e.text, k) || [])
       .map((ls) => ls.map((l) => stripMd(l).replace(/^\s*(?:[-*]|\d+\.)\s+/, '').trim()).join(' ')).join(' '),
   }));
   put('search-index.js', `// 生成物，别手改：node tools/build-site.mjs\nwindow.YW_INDEX=${JSON.stringify(index)};\n`);

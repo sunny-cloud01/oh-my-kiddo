@@ -3,7 +3,7 @@
 //   node tools/build-site.mjs && node tools/test-site.mjs
 //
 // 查什么：
-//   1. 每条已完成条目的每一段（问题、标题、红线说明、说人话、每段原文、成本、家长经验、备注、依据、证据等级、依据类型、来源、复核、有效期、页脚）
+//   1. 每条已完成条目的每一段（问题、标题、红线说明、「怎么做」、每段原文、成本、家长经验、备注、依据、证据等级、依据类型、来源、复核、有效期、页脚）
 //      网页上看得到的字 == Markdown 只去掉 **、链接写法和列表记号后的字，一个字都不差（不压空格）；
 //   2. 每条红线条目（条数和 Markdown 里「> 红线：」行的条数一致）：每段原文都在、逐字；有「本条未经医生审核。」；顶部有 120 提示（TRIAGE.md「一、打 120」第一行 + README 的「香港 999……」原句）；
 //   3. 去医院速查表每一行、共用数字每一格、免责声明全文逐字；
@@ -105,7 +105,7 @@ for (const q of done) {
   };
   same(one('问题'), q.q, `${q.id}：问题和 registry.json 不一样`);
   same(one('标题'), strip(md.match(/^### (.+)$/m)[1]), `${q.id}：标题不逐字`);
-  for (const name of ['说人话', '成本', '备注', '依据', '依据类型', '家长经验（C）', '有效期']) {
+  for (const name of ['怎么做', '成本', '备注', '依据', '依据类型', '家长经验（C）', '有效期']) {
     const want = field(L, name);
     if (want === null) { ok(marks(art, `${q.id}:${name}`).length === 0, `${q.id}：Markdown 没有「${name}」，网页却有`); continue; }
     same(one(name), want, `${q.id}：「${name}」不逐字`);
@@ -154,7 +154,7 @@ for (const q of done) {
     if (tip) {
       same(visible((tip[0].match(/<span data-120>([\s\S]*?)<\/span>/) || [])[1] || ''), first120, `${q.id}：120 提示和 TRIAGE.md「一、打 120」第一行不一样`);
       same(visible((tip[0].match(/<span data-hk>([\s\S]*?)<\/span>/) || [])[1] || ''), HK, `${q.id}：120 提示里的「${HK}」不对`);
-      ok(art.indexOf(tip[0]) < art.indexOf(`<!--f:${q.id}:说人话-->`), `${q.id}：120 提示应在说人话前面`);
+      ok(art.indexOf(tip[0]) < art.indexOf(`<!--f:${q.id}:怎么做-->`), `${q.id}：120 提示应在「怎么做」前面`);
       ok(!/href="tel:/i.test(tip[0]), `${q.id}：120 提示不能是 tel: 链接`);
     }
   } else {
