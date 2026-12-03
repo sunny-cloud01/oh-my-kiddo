@@ -196,6 +196,12 @@ for (const n of Object.keys(reg.stages)) {
 }
 ok(GROUPS.flatMap((g) => g.stages).sort((a, b) => a - b).join() === Object.keys(reg.stages).map(Number).sort((a, b) => a - b).join(), '4 类没正好盖住 16 关');
 ok(read(path.join(SITE, 'assets', 'site.js')).includes("location.replace('q/'"), 'site.js：旧链接 stage-NN.html#Qxxx 没转到条目页');
+{
+  const css = read(path.join(SITE, 'assets', 'site.css'));
+  const rule = (sel) => (css.match(new RegExp('(^|\\n)' + sel.replace(/\./g, '\\.') + ' \\{([^}]*)\\}')) || [])[2] || '';
+  ok(!/max-width/.test(rule('.grid')) && !/max-width/.test(rule('.main')), 'site.css：三栏又被限宽了（要铺满整屏）');
+  ok(!/nowrap/.test(rule('.t-from')), 'site.css：「出自」一格不许 nowrap，十几个编号会把「情况」挤成竖缝');
+}
 
 // ---------- 3：速查表、免责声明 ----------
 {
