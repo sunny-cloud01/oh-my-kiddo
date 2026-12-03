@@ -89,10 +89,11 @@ img { max-width: 100%; }
 .notice { margin: 0; padding: 7px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px var(--gap-md); background: var(--surface-low); border-bottom: 1px solid var(--line-soft); font-size: 13px; line-height: 20px; color: var(--ink-2); }
 
 /* ---------- 三栏 ---------- */
-.grid { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
-.grid.has-insp { grid-template-columns: 260px minmax(0, 1fr) 300px; }
+/* 铺满整屏：两侧栏随屏宽略放宽，中间栏吃掉剩下的全部宽度 */
+.grid { --nav-w: clamp(240px, 17vw, 320px); --insp-w: clamp(280px, 19vw, 360px); display: grid; grid-template-columns: var(--nav-w) minmax(0, 1fr); align-items: start; }
+.grid.has-insp { grid-template-columns: var(--nav-w) minmax(0, 1fr) var(--insp-w); }
 .nav { position: sticky; top: var(--topbar); max-height: calc(100vh - var(--topbar)); overflow-y: auto; overscroll-behavior: contain; padding: var(--gap-lg); background: var(--surface); border-right: 1px solid var(--line); min-height: calc(100vh - var(--topbar) - 36px); scrollbar-width: thin; }
-.main { min-width: 0; max-width: 840px; padding: var(--section); }
+.main { min-width: 0; padding: var(--section) clamp(16px, 3vw, 56px); }
 .insp { position: sticky; top: var(--topbar); max-height: calc(100vh - var(--topbar)); overflow-y: auto; padding: var(--gap-lg); background: var(--surface); border-left: 1px solid var(--line); min-height: calc(100vh - var(--topbar) - 36px); scrollbar-width: thin; }
 
 /* 左栏 */
@@ -247,7 +248,9 @@ th { padding: 8px var(--gap-lg); text-align: left; vertical-align: bottom; backg
 td { padding: var(--gap-md) var(--gap-lg); vertical-align: top; border-top: 1px solid var(--line-soft); }
 tbody tr:first-child td { border-top: 0; }
 .t-mini td { font-size: 13px; line-height: 20px; }
-.t-from { font-size: 12px; white-space: nowrap; }
+/* 「出自」一格最多十几个编号：给固定宽度、在顿号处换行，编号本身不断开，免得把「情况」挤成一条竖缝 */
+.t-from { width: 13rem; min-width: 9rem; font-size: 12px; }
+.t-from a { white-space: nowrap; }
 .t-group th { background: var(--surface); border-bottom: 0; border-top: 1px solid var(--line-soft); padding-top: var(--gap-md); color: var(--ink); font-size: 13px; font-weight: 600; }
 
 /* ---------- 其他页面 ---------- */
@@ -314,7 +317,7 @@ mark { background: var(--primary-soft); color: inherit; border-radius: 2px; }
 .note { color: var(--ink-2); font-size: 14px; }
 
 /* ---------- 页脚、遮罩 ---------- */
-.site-foot { max-width: 1440px; margin: 0 auto; padding: var(--gap-xl) max(16px, env(safe-area-inset-left, 0px)) var(--section); border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.site-foot { padding: var(--gap-xl) max(16px, env(safe-area-inset-left, 0px)) var(--section); border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--ink-2); }
 .site-foot p { margin: 0 0 6px; }
 .scrim { display: none; }
 
@@ -323,7 +326,7 @@ mark { background: var(--primary-soft); color: inherit; border-radius: 2px; }
   .has-insp .main .t-jump { display: none; }
 }
 @media (max-width: 1199px) {
-  .grid.has-insp { grid-template-columns: 260px minmax(0, 1fr); }
+  .grid.has-insp { grid-template-columns: var(--nav-w) minmax(0, 1fr); }
   .insp { grid-column: 2; position: static; max-height: none; min-height: 0; overflow: visible; padding: 0 var(--section) var(--section); background: transparent; border-left: 0; }
   .insp .insp-sec { padding: var(--gap-lg); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
   .insp .insp-sec + .insp-sec { margin-top: var(--gap-md); }
@@ -352,6 +355,7 @@ mark { background: var(--primary-soft); color: inherit; border-radius: 2px; }
   .t-from { white-space: normal; }
 }
 @media (max-width: 480px) {
+  .t-from { width: 5.5rem; min-width: 0; }
   .topbar { gap: var(--gap-sm); }
   .brand-home { gap: var(--gap-sm); }
   .tb-actions { gap: var(--gap-xs); }
