@@ -110,19 +110,29 @@ for (const q of done) {
     if (want === null) { ok(marks(art, `${q.id}:${name}`).length === 0, `${q.id}：Markdown 没有「${name}」，网页却有`); continue; }
     same(one(name), want, `${q.id}：「${name}」不逐字`);
   }
-  // 来源：网址显示成短的，链接是全的。把每个短网址换回它的 href 再逐字比；短网址要来自同一个网址
+  // 来源（2026-12-07 起）：网址不单列，挂在它前面那段字上（标题或「附件 1」）。拿掉网址后逐字比；链接按原文网址的顺序一个不少，
+  // 挂链接的字要在它那个网址前面那一段里；找不出字挂的才显示短网址
   {
     const m = marks(art, `${q.id}:来源`);
     ok(m.length === 1, `${q.id}：「来源」在网页上出现 ${m.length} 次，应为 1 次`);
-    const html = (m[0] || '').replace(/<a class="url" href="([^"]+)" title="([^"]+)" data-full>([^<]*)<\/a>/g, (_, href, title, text) => {
-      const u = decode(href), t = decode(text);
-      ok(decode(title) === u, `${q.id}：来源网址的 title 和 href 不一样`);
+    const raw = (L.find((l) => l.startsWith('- 来源：')) || '').slice('- 来源：'.length);
+    const urls = [...raw.matchAll(/<(https?:[^>]+)>/g)];
+    const hrefs = [];
+    const html = (m[0] || '').replace(/<a class="src-a" href="([^"]+)" title="([^"]+)">([^<]*)<\/a>|<a class="url" href="([^"]+)" title="([^"]+)" data-full>([^<]*)<\/a>/g, (_, h1, t1, x1, h2, t2, x2) => {
+      const u = decode(h1 || h2), t = decode(x1 || x2);
+      ok(decode(t1 || t2) === u, `${q.id}：来源链接的 title 和 href 不一样`);
+      const k = hrefs.length;
+      hrefs.push(u);
+      const seg = urls[k] ? raw.slice(k ? urls[k - 1].index + urls[k - 1][0].length : 0, urls[k].index) : '';
+      if (h1) { ok(seg.includes(t), `${q.id}：来源链接的字「${t}」不在它那个网址前面`); return x1; }
       const bare = u.replace(/^https?:\/\//, '').replace(/^www\./, '');
       ok(bare.startsWith(t.replace(/….*$/s, '')) && t.length <= bare.length, `${q.id}：短网址「${t}」不是从 ${u} 截出来的`);
-      return u;
+      return '';
     });
-    same(visible(html), field(L, '来源'), `${q.id}：「来源」不逐字（短网址换回全网址后）`);
-    const n = field(L, '来源').split('；').length;
+    ok(JSON.stringify(hrefs) === JSON.stringify(urls.map((x) => x[1])), `${q.id}：来源的链接和原文的网址对不上（少了、多了或顺序不对）`);
+    same(visible(html).replace(/\s+(?=[；]|$)/g, ''), strip(raw.replace(/\s*<https?:[^>]+>/g, '')), `${q.id}：「来源」不逐字（拿掉网址后）`);
+    // 括号里的分号不算（这里另写一遍，不用 lib 的 splitSources）
+    const n = [...field(L, '来源')].reduce((a, c) => { if (c === '（' || c === '(') a.d++; else if ((c === '）' || c === ')') && a.d) a.d--; else if (c === '；' && !a.d) a.n++; return a; }, { d: 0, n: 1 }).n;
     ok(new RegExp(`（${n} 条来源）`).test(art) && art.includes(`data-count="${n}"`), `${q.id}：「依据和来源」写的条数不是 ${n}`);
   }
   // 标题下的标签：从 <!-- 成本标签 --> 换算（这里另写一遍对照表，不用构建脚本的）
