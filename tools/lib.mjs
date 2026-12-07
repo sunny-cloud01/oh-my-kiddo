@@ -232,6 +232,19 @@ export function entryPath(id) {
 }
 
 // 条目格式检查。返回问题清单，空数组表示通过。
+// 「来源」一行按「；」分成几条：括号里的分号不算（「说明书（第三方转录；药监局范本没找到）」是一条）
+export function splitSources(line) {
+  const out = [];
+  let depth = 0, cur = '';
+  for (const c of line) {
+    if (c === '（' || c === '(') depth++;
+    else if ((c === '）' || c === ')') && depth > 0) depth--;
+    if (c === '；' && depth === 0) { out.push(cur); cur = ''; } else cur += c;
+  }
+  out.push(cur);
+  return out;
+}
+
 export function lintEntry(q, { final = false } = {}) {
   const p = entryPath(q.id);
   if (!fs.existsSync(p)) return [`${q.id}：缺条目文件 entries/${q.id}.md`];

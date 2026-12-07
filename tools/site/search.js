@@ -101,7 +101,7 @@
     var r = search(query);
     out.textContent = '';
     if (!query.trim()) { status.textContent = '在全书 ' + idx.length + ' 个问题里搜。'; return; }
-    if (!r.list.length) { status.textContent = '没找到「' + query.trim() + '」。换个说法，或者少打几个字试试；也可以从目录找。'; return; }
+    if (!r.list.length) { status.textContent = '没找到「' + query.trim() + '」。换个说法或少打几个字，也可以从目录找。'; return; }
     status.textContent = r.loose ? (r.exact ? '找到 ' + r.exact + ' 条，后面是相近的。' : '没有完全对上的，下面是相近的 ' + r.list.length + ' 条。') : '找到 ' + r.list.length + ' 条' + (r.list.length >= 40 ? '（只列前 40 条）' : '') + '。';
     r.list.forEach(function (x) {
       var e = x.e;

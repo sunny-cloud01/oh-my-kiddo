@@ -13,7 +13,7 @@
 // + 中间正文（条目页有 阅读视图 / registry.json / TRIAGE.md 速查 / STATUS.md 看板 四个视图）+ 右栏元数据。
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, REG, ENTRIES, lintEntry, EVIDENCE_TYPES } from './lib.mjs';
+import { ROOT, REG, ENTRIES, lintEntry, EVIDENCE_TYPES, splitSources } from './lib.mjs';
 
 export const REPO_URL = 'https://github.com/sunny-cloud01/oh-my-kiddo';
 // 网站发布地址，分享卡片（og:url、og:image）要用绝对地址。
@@ -171,7 +171,7 @@ export function parseEntry(q, text) {
     plain: tree('怎么做'), basis: tree('依据'), notes: tree('备注'),
     cost: inline(fields['成本'].join('')), costRaw: fields['成本'].join(''), tags: costBadges(text, q.id), ...appTags(text, q.id),
     grade, gradeRaw: evRaw, gradeNote: evRaw.slice(1), types: fields['依据类型'][0],
-    sources: fields['来源'][0].split('；'),
+    sources: splitSources(fields['来源'][0]),
     reviewed: fields['复核'][0].trim(),
     validity: fields['有效期']?.[0] || null,
     experience: fields['家长经验（C）'] ? tree('家长经验（C）') : null,
@@ -297,11 +297,26 @@ export function makeRenderer(stageOf) {
     if (n.t === 'bold') return `<strong>${esc(n.v).replace(/\n/g, '<br>')}</strong>`;
     if (n.t === 'code') return `<code>${esc(n.v)}</code>`;
     if (n.t === 'ref') s = `<a href="${esc(refHref(n.id, ctx))}">${n.id}</a>`;
-    else if (n.t === 'url') s = ctx.shortUrls ? `<a class="url" href="${esc(n.v)}" title="${esc(n.v)}" data-full>${esc(shortUrl(n.v))}</a>` : `<a class="url" href="${esc(n.v)}">${esc(n.v)}</a>`;
+    else if (n.t === 'url') s = `<a class="url" href="${esc(n.v)}">${esc(n.v)}</a>`;
     else s = `<a href="${esc(href(n.href, ctx))}">${/^`[^`]+`$/.test(n.v) ? `<code>${esc(n.v.slice(1, -1))}</code>` : esc(n.v)}</a>`;
     return n.b ? `<strong>${s}</strong>` : s;
   }).join('');
   const md = (s, ctx) => inl(inline(s), ctx);
+  // 来源一条：网址不单列，挂在它前面那段字上（标题，或括号里的「附件 1」），点字就打开；网址留在 href 和悬停提示里。
+  // 字一个不改：只去掉网址和它前面的空白。前面那段找不出字的，照旧显示短网址。
+  const src = (s, ctx) => {
+    const nodes = inline(s);
+    return nodes.map((n, k) => {
+      if (n.t === 'url') {
+        const prev = nodes[k - 1];
+        const a = prev && prev.t === 'text' && !prev.b ? srcAnchor(prev.v) : null;
+        if (a) return `${esc(a.before)}<a class="src-a" href="${esc(n.v)}" title="${esc(n.v)}">${esc(a.anchor)}</a>${esc(a.after)}`;
+        return `<a class="url" href="${esc(n.v)}" title="${esc(n.v)}" data-full>${esc(shortUrl(n.v))}</a>`;
+      }
+      if (n.t === 'text' && !n.b && nodes[k + 1] && nodes[k + 1].t === 'url' && srcAnchor(n.v)) return ''; // 已经并进下一个网址那段
+      return inl([n], ctx);
+    }).join('');
+  };
   // 列表树：不在标签之间留空白，测试才能逐字比对
   const items = (list, ctx) => {
     const tag = list.ordered ? 'ol' : 'ul';
@@ -316,7 +331,7 @@ export function makeRenderer(stageOf) {
     if (b.k === 'table') return `<div class="table-wrap"><table><thead><tr>${b.head.map((c) => `<th scope="col">${md(c, ctx)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c, ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return '';
   }).join('\n');
-  return { href, refHref, inl, md, tree, items, blocksHtml };
+  return { href, refHref, inl, md, src, tree, items, blocksHtml };
 }
 
 // 字段外面包一层注释记号，test-site.mjs 靠它把这一段取出来逐字比对
@@ -384,6 +399,42 @@ export function costBadges(text, id = '') {
   return out;
 }
 
+// 来源里网址前面那段字：挂哪几个字。往回找到「. 」、没配对的左括号、分号或这段字的开头为止，成对的括号跳过；
+// 末尾的空白去掉（和网址一起不显示），末尾的英文句点、冒号留在链接外面；开头一段成对括号（「（中文全文没读到），」）不挂。
+// 找出来的是期刊卷期页（「中华儿科杂志, 54(10):723-727」）时，改挂它前面的文章标题。返回 null：找不出能挂的字。
+const segStart = (body, end) => {
+  for (let i = end - 1, depth = 0; i >= 0; i--) {
+    const c = body[i];
+    if (c === '）' || c === ')') depth++;
+    else if (c === '（' || c === '(') { if (depth === 0) return i + 1; depth--; }
+    else if (depth === 0 && (c === '；' || (c === ' ' && body[i - 1] === '.'))) return i + 1;
+  }
+  return 0;
+};
+const JOURNAL = /\d\(\d+\)|,\s*\d+:\s*\d|,\s*\d{4};/;
+export function srcAnchor(text) {
+  const body = text.replace(/\s+$/, '');
+  let end = body.length;
+  while (end > 0 && /[.:：]/.test(body[end - 1])) end--;
+  let start = segStart(body, end);
+  const trim = () => {
+    for (;;) {
+      const lead = body.slice(start, end).match(/^(?:[\s、，,：:]+|（[^（）]*）[，、]?)/);
+      if (!lead || !lead[0]) return;
+      start += lead[0].length;
+    }
+  };
+  trim();
+  if (JOURNAL.test(body.slice(start, end)) && body.slice(start - 2, start) === '. ') {
+    const tEnd = start - 2;
+    const tStart = segStart(body, tEnd);
+    if (/[\p{L}\p{N}]/u.test(body.slice(tStart, tEnd))) { start = tStart; end = tEnd; trim(); }
+  }
+  const anchor = body.slice(start, end);
+  if (!/[\p{L}\p{N}]/u.test(anchor)) return null;
+  return { before: body.slice(0, start), anchor, after: body.slice(end) };
+}
+
 // 来源里的网址：显示短的，链接是全的
 export function shortUrl(u) {
   const x = u.replace(/^https?:\/\//, '').replace(/^www\./, '');
@@ -441,7 +492,7 @@ function entryMain(e, R, ctx, D) {
   const n = e.sources.length;
   r.push(`<div class="card ev-card"><div class="ev-top"><span class="mono ev-k">依据</span><span class="pill grade-pill grade-pill-${e.grade}">证据 ${e.grade}</span></div>${mark(id, '依据', R.tree(e.basis, ctx))}</div>`);
   r.push(`<div class="card ev-card"><div class="ev-top"><span class="mono ev-k">证据等级</span></div><p>${mark(id, '证据等级', `<strong>${e.grade}</strong>${esc(e.gradeNote)}`)}</p><p class="types">依据类型：${mark(id, '依据类型', esc(e.types))}</p></div>`);
-  r.push(`<div class="card ev-card"><div class="ev-top"><span class="mono ev-k">来源</span><span class="ev-count">（${n} 条来源）</span></div>${mark(id, '来源', `<ol class="sources" data-count="${n}">${e.sources.map((x, i) => `<li>${R.md(x, { ...ctx, shortUrls: true })}${i < n - 1 ? '；' : ''}</li>`).join('')}</ol>`)}</div>`);
+  r.push(`<div class="card ev-card"><div class="ev-top"><span class="mono ev-k">来源</span><span class="ev-count">（${n} 条来源）</span></div>${mark(id, '来源', `<ol class="sources" data-count="${n}">${e.sources.map((x, i) => `<li>${R.src(x, ctx)}${i < n - 1 ? '<span class="sep">；</span>' : ''}</li>`).join('')}</ol>`)}</div>`);
   r.push(`</section>`);
   if (e.validity) r.push(`<section class="card"><h2 class="card-h">有效期</h2><p>${mark(id, '有效期', R.md(e.validity, ctx))}</p></section>`);
   r.push(`<section class="card"><h2 class="card-h">备注</h2>${mark(id, '备注', R.tree(e.notes, ctx))}</section>`);
@@ -504,7 +555,7 @@ ${row('内容许可', '<a href="https://creativecommons.org/licenses/by/4.0/deed
 ${row('Issue', `<a href="${REPO_URL}/issues/${regRow.issue}">#${regRow.issue}</a>`, 'mono')}
 </dl></section>
 <section class="insp-sec" aria-labelledby="insp-help"><h2 class="insp-h" id="insp-help">纠错和审读</h2>
-<div class="insp-box"><p class="insp-strong">还没有医生审核过</p><p>发现错误，或者你是医生、药师、护士，愿意审读这一条，请在这一条的 Issue 里留言。</p></div>
+<div class="insp-box"><p class="insp-strong">还没有医生审核过</p><p>发现错误，或者你是医生、药师、护士、愿意审读，请到这一条的 Issue 留言。</p></div>
 <a class="btn btn-ghost btn-block" href="${REPO_URL}/issues/${regRow.issue}">${ICON.edit}<span>纠错 / 专业审读（Issue #${regRow.issue}）</span></a>
 </section>`;
 }

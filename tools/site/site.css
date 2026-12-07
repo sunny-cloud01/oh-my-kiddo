@@ -223,6 +223,7 @@ img { max-width: 100%; }
 .types { font-size: 13px; color: var(--ink-2); }
 .sources { font-size: 14px; line-height: 22px; }
 a.url { word-break: break-all; }
+.sources .sep { display: none; } /* 原文分隔用的「；」：编号列表已经分开了，屏上不显示，文字还在 */
 .code { margin: 0; padding: var(--gap-lg); overflow-x: auto; border-radius: var(--r-lg); background: var(--code-bg); color: var(--code-ink); font: 500 12px/1.75 var(--font-mono); white-space: pre; }
 .alert { display: flex; gap: var(--gap-md); margin: 0 0 var(--gap-lg); padding: var(--gap-lg); border-radius: var(--r-lg); background: var(--error-soft); color: var(--on-error-soft); }
 .alert-ic .ic { width: 24px; height: 24px; }
