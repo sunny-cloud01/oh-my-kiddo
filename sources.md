@@ -905,3 +905,21 @@
 | 乙肝母婴阻断要点2020 | 国家卫生健康委办公厅《预防艾滋病、梅毒和乙肝母婴传播工作规范（2020年版）》附件 5《预防乙肝母婴传播干预服务技术要点》（文号没核到；读的是青海省卫健委网站转载 doc） | <https://wsjkw.qinghai.gov.cn/tzgg_0/202012/P020230908656135661948.doc> | 政府文件，可以直接引用。HBsAg 阳性孕产妇所生新生儿均应于出生后 12 小时内尽早注射乙肝免疫球蛋白，部位和乙肝疫苗不同（剂量不写）；乙肝免疫球蛋白是否免费没核到（Q121） | 读过（转载件全文，2026-11-30） |
 | WHO产后护理2022 | WHO. WHO recommendations on maternal and newborn care for a positive postnatal experience（2022），推荐 32a、32b | <https://www.who.int/publications/i/item/9789240045989> | CC BY-NC-SA，只转述。32a 推荐脐带清洁、干燥护理；32b 只在常往脐带上抹动物粪便等有害东西的地方，才推荐第一周每天涂 4% 氯己定（Q112） | 读过（IRIS 下载的英文 PDF，2026-11-30） |
 | NHS新生儿疱疹 | NHS. Neonatal herpes (herpes in a baby)（2025-07-24 审核） | <https://www.nhs.uk/conditions/neonatal-herpes/> | OGL v3，转述并附声明。宝宝皮肤、眼睛、嘴里起疹子或疮，马上找医生或打 111（Q113） | 读过 |
+
+## 常用药新增（2026-12-07，Q195–Q200、T21）
+
+| 简称 | 全称 | 链接 | 能怎么用 | 读过 |
+|---|---|---|---|---|
+| 药监OTC第二批2001 | 国家药监局《关于公布第二批国家非处方药目录的通知》，国药监安〔2001〕254号，2001-05-18 | <https://www.nmpa.gov.cn/directory/web/nmpa/xxgk/fgwj/gzwj/gzwjyp/20010518010101130.html> | 政府文件。炉甘石洗剂乙类；红霉素软膏 1% 乙类（Q195、Q197） | 读过（网站有反爬，用浏览器打开） |
+| 药监OTC第四批（三）2003 | 国家药监局《关于公布第四批非处方药药品目录（三）的通知》，国药监安〔2003〕112号，2003-03-24 | <https://www.nmpa.gov.cn/xxgk/fgwj/gzwj/gzwjyp/20030324010101548.html> | 政府文件。丁桂儿脐贴列在儿科用药，甲类（Q199） | 读过 |
+| 药监莫匹罗星转OTC2005 | 国家药监局《关于莫匹罗星软膏等66种药品转换为非处方药的通知》，国食药监安〔2005〕614号，2005-12-16 | <https://www.nmpa.gov.cn/directory/web/nmpa/xxgk/fgwj/gzwj/gzwjyp/20051216010101897.html> | 政府文件。莫匹罗星软膏 2% 甲类（Q197） | 读过 |
+| 药监2018-15复方鲜竹沥液 | 原食品药品监管总局《关于藿香正气水等3种药品转换为非处方药并修订非处方药说明书的公告》（2018年第15号，2018-02-06）及附件5《复方鲜竹沥液非处方药说明书范本》；附件1 为藿香正气水范本 | 公告 <https://www.nmpa.gov.cn/xxgk/ggtg/ypggtg/ypshmshxdgg/20180206163401492.html>；附件5 <https://www.nmpa.gov.cn/directory/web/nmpa/images/MjAxOMTqtdoxNbrFuau45ri9vP41LmRvYw==.doc>；附件1 <https://www.nmpa.gov.cn/directory/web/nmpa/images/MjAxOMTqtdoxNbrFuau45ri9vP4xLmRvYw==.doc> | 政府文件，可直接引用。复方鲜竹沥液为非处方药、含生半夏、儿童慎用且应有医师指导（Q196）；藿香正气水含乙醇 40%～50%、不建议儿童使用（备用） | 读过 |
+| 药监2020-138甲紫 | 国家药监局《关于修订甲紫溶液药品说明书的公告》（2020年第138号，2020-12-16）及附件 | 福建省药监局转载 <https://yjj.scjgj.fujian.gov.cn/yp/gstg/202012/t20201223_5499406.htm> | 政府文件。只能用于未破损皮肤、禁用于黏膜和开放性伤口（Q197） | 读过转载页和附件原文 |
+| 药监2021-145丁桂儿脐贴 | 国家药监局《关于修订丁桂儿脐贴药品说明书的公告》（2021年第145号，2021-12-09）及附件 | 公告 <https://www.nmpa.gov.cn/xxgk/ggtg/ypggtg/ypshmshxdgg/20211209171549182.html>；附件 <https://www.nmpa.gov.cn/directory/web/nmpa/images/1639041340373036577.docx> | 政府文件（Q199） | 读过附件；公告正文只读过药监局站内搜索摘要 |
+| 药监2026-29金银花露 | 国家药监局《关于修订金银花露等非处方药说明书的公告》（2026年第29号，2026-03-17）及附件1 | 公告 <https://www.nmpa.gov.cn/xxgk/ggtg/ypggtg/ypshmshxdgg/20260317144045104.html>；附件1 <https://www.nmpa.gov.cn/directory/web/nmpa/images/1773729614457011174.doc> | 政府文件（Q200） | 读过 |
+| 健胃消食片说明书 | 云南白药 健胃消食片说明书（0.5 克，国药准字Z20073129，2025-09-20 修订，厂家官网 PDF） | <https://www.yunnanbaiyao.com.cn/temp/1763703784854.pdf> | 厂家说明书，只为说明写法，不代表推荐牌子（Q198） | 读过 |
+| 上海卫健委炉甘石 | 上海市卫健委网站《“炉甘石洗剂”使用须知》（龙华医院皮肤科高尚璞，2022-02-25） | <https://wsjkw.sh.gov.cn/jtyx/20220225/c6f97702ebee4cff9d3c3948cf5f4d8a.html> | 政府网站，可以引用（Q195） | 读过 |
+| 北京卫健委炉甘石 | 北京市卫健委网站《“万能皮肤药”炉甘石洗剂，您了解吗？》（来源：北京清华长庚医院，2024-06-12） | <https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202406/t20240613_3711490.html> | 政府网站，可以引用（Q195） | 读过 |
+| 深圳疾控消毒剂 | 深圳市疾控中心网站《别再用酒精涂伤口！这些消毒剂，很多人都用错了》（信息来源：央视新闻，2026-09-17） | <https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12985540.html> | 政府网站，可以引用。碘伏、酒精、红药水（Q197） | 读过 |
+| 高青卫健局意外伤害 | 高青县卫生健康局网站《预防儿童意外伤害，这些急救知识值得收藏！》2023-07-08 | <http://www.gaoqing.gov.cn/gongkai/site_gqxwsjkj/channel_6342958a0e5665f34969942b/doc_64bf72f6bb2cff2332269985.html> | 县级政府网站科普，只用擦伤冲洗、异物别拔两处；文中误服催吐的说法不采用（Q197） | 读过 |
+| 吉林药监抗生素药膏 | 吉林省药监局网站转载中国医药报《抗生素药膏选用有讲究——认识常用药物》2026-01-21 | <https://mpa.jl.gov.cn/gzfw/kpzs/ypaqzs/twzs2/202601/t20260121_9402276.html> | 政府网站，可以引用。红霉素、莫匹罗星软膏（Q197） | 读过 |
