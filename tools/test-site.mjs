@@ -5,9 +5,9 @@
 // 查什么：
 //   1. 每条已完成条目的每一段（问题、标题、红线说明、「怎么做」、每段原文、成本、家长经验、备注、依据、证据等级、依据类型、来源、复核、有效期、页脚）
 //      网页上看得到的字 == Markdown 只去掉 **、链接写法和列表记号后的字，一个字都不差（不压空格）；
-//   2. 每条红线条目（条数和 Markdown 里「> 红线：」行的条数一致）：每段原文都在、逐字；有「本条未经医生审核。」；顶部有 120 提示（TRIAGE.md「一、打 120」第一行 + README 的「香港 999……」原句）；
+//   2. 每条红线条目（条数和 Markdown 里「> 红线：」行的条数一致）：每段原文都在、逐字；有「本条未经医生审核。」；顶上不放通用的 120 提示（2026-12-09 维护者定：不放大急救）；
 //   3. 去医院速查表每一行、共用数字每一格、免责声明全文逐字；
-//   4. 每一页都有「不是医疗建议，未经医生审核；紧急情况打 120。」和免责声明链接；
+//   4. 每一页都有「不是医疗建议，未经医生审核；关键时候听医生的。」和免责声明链接；哪一页都没有 120 提示框（call120 / alert）；
 //   5. 网页上没有漏出 Markdown（**、](Q、.md)）；站内链接和锚点都存在；
 //   6. 不引外部脚本、样式、字体，不用 tel: 链接，不用 cookie；没有本机路径、邮箱；仓库链接只指向 oh-my-kiddo；
 //   7. 一页一条（2026-12-02 版式）：q/Qxxx.html 是条目页，四个视图都在；registry.json 视图和题库逐字一样，
@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, REG, ENTRIES } from './lib.mjs';
-import { NOTICE, HK, NOT_REVIEWED, GROUPS, REPO_URL, stageFile } from './build-site.mjs';
+import { NOTICE, NOT_REVIEWED, GROUPS, REPO_URL, stageFile } from './build-site.mjs';
 
 const SITE = path.join(ROOT, 'site');
 const fails = [];
@@ -67,13 +67,7 @@ function quotes(L) {
 }
 
 const triMd = read(path.join(ROOT, 'TRIAGE.md'));
-const first120 = (() => {
-  const L = triMd.split('\n');
-  const i = L.findIndex((l) => /^### 一、打 120/.test(l));
-  return L.slice(i).find((l) => l.startsWith('| ') && !l.startsWith('| 情况')).split('|')[1].trim();
-})();
 const readme = read(path.join(ROOT, 'README.md'));
-ok(readme.includes(HK), `README.md 里没有「${HK}」`);
 const slogan = (readme.match(/<b>(.+?)<\/b>/) || [])[1];
 ok(slogan && pageOf('index.html').includes(`<title>Oh My Kiddo：${slogan}</title>`), `首页标题和 README 的「${slogan}」对不上`);
 
@@ -159,17 +153,8 @@ for (const q of done) {
     ok(qs.length > 0, `${q.id}：红线条目没有原文`);
     same(one('红线'), '红线：' + strip(md.match(/^> 红线：(.+)$/m)[1]), `${q.id}：红线说明行不逐字`);
     same(one('未经医生审核'), NOT_REVIEWED, `${q.id}：缺「${NOT_REVIEWED}」`);
-    const tip = art.match(/<p class="call120">[\s\S]*?<\/p>/);
-    ok(!!tip, `${q.id}：红线条目顶上没有 120 提示`);
-    if (tip) {
-      same(visible((tip[0].match(/<span data-120>([\s\S]*?)<\/span>/) || [])[1] || ''), first120, `${q.id}：120 提示和 TRIAGE.md「一、打 120」第一行不一样`);
-      same(visible((tip[0].match(/<span data-hk>([\s\S]*?)<\/span>/) || [])[1] || ''), HK, `${q.id}：120 提示里的「${HK}」不对`);
-      ok(art.indexOf(tip[0]) < art.indexOf(`<!--f:${q.id}:怎么做-->`), `${q.id}：120 提示应在「怎么做」前面`);
-      ok(!/href="tel:/i.test(tip[0]), `${q.id}：120 提示不能是 tel: 链接`);
-    }
-  } else {
-    ok(!/class="call120"/.test(art), `${q.id}：不是红线条目，却有 120 提示`);
   }
+  ok(!/class="(call120|alert)"/.test(art), `${q.id}：条目里还有 120 提示框`);
 }
 const redWant = done.filter((q) => /^> 红线：/m.test(read(path.join(ENTRIES, `${q.id}.md`)))).length;
 ok(red === redWant, `红线条目 ${red} 条，Markdown 里有「> 红线：」的是 ${redWant} 条`);
@@ -268,6 +253,7 @@ for (const rel of htmlFiles) {
   if (!rel.endsWith('.html')) continue;
   const v = visible(s.replace(/<script[\s\S]*?<\/script>/g, ''));
   ok(s.includes(`<span data-notice>${NOTICE}</span>`), `${rel}：没有「${NOTICE}」`);
+  ok(!/class="(call120|alert)"/.test(s), `${rel}：还有 120 提示框`);
   ok(/href="(\.\.\/)?about\.html#disclaimer"/.test(s), `${rel}：没有免责声明链接`);
   ok(!v.includes('**') && !/\]\(/.test(v) && !/\.md\)/.test(v) && !/\[Q\d{3}\]/.test(v), `${rel}：网页上漏出了 Markdown 记号`);
   ok(!/\]\(Q\d{3}|\*\*/.test(s.replace(/<script[\s\S]*?<\/script>/g, '')), `${rel}：HTML 里有 Markdown 记号`);

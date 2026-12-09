@@ -6,6 +6,8 @@
 
 <p align="center"><b><a href="https://sunny-cloud01.github.io/oh-my-kiddo/">在线阅读</a></b> · <a href="https://sunny-cloud01.github.io/oh-my-kiddo/triage.html">去医院速查</a> · <a href="https://sunny-cloud01.github.io/oh-my-kiddo/search.html">搜索</a> · <a href="BOOK.md">合订本</a> · <a href="CONTENTS.md">目录</a></p>
 
+<p align="center"><img src="assets/miniapp-code.jpg" alt="微信小程序「有据养娃」的小程序码" width="160"><br><sub>微信扫一扫，打开小程序「有据养娃」</sub></p>
+
 <p align="center">
   <a href="LICENSE"><img alt="内容许可 CC BY 4.0" src="https://img.shields.io/badge/内容许可-CC%20BY%204.0-2f80ed"></a>
   <a href="CONTENTS.md"><img alt="条目" src="https://img.shields.io/badge/已完成条目-194-27ae60"></a>
