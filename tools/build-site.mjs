@@ -19,8 +19,9 @@ export const REPO_URL = 'https://github.com/sunny-cloud01/oh-my-kiddo';
 // 网站发布地址，分享卡片（og:url、og:image）要用绝对地址。
 export const SITE_URL = 'https://sunny-cloud01.github.io/oh-my-kiddo/';
 export const OUT = path.join(ROOT, 'site');
-export const NOTICE = '不是医疗建议，未经医生审核；紧急情况打 120。';
-export const HK = '香港 999、台湾 119、海外打当地急救电话';
+// 不放大急救（2026-12-09 维护者定）：本书是育儿问题集，每页只提示「不是医疗建议、未经医生审核、关键时候听医生的」；
+// 首页、红线条目顶上、条目的「TRIAGE.md 速查」视图都不再放 120 提示框。条目原文和去医院速查里写了「打 120」的照旧逐字上屏。
+export const NOTICE = '不是医疗建议，未经医生审核；关键时候听医生的。';
 export const NOT_REVIEWED = '本条未经医生审核。';
 // 分组：书的关卡怎么在目录里归类。0 到 1 岁新增的第 17–19 关放在最前面（T19）；
 // 0 到 1 岁其他条目在原来的关卡里，靠条目上的年龄标签区分。
@@ -346,7 +347,6 @@ export const ICON = {
   edit: svg('<path d="M5 19h3.5L18 9.5 14.5 6 5 15.5z"/><path d="m13 7.5 3.5 3.5"/>'),
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: svg('<path d="m7 7 10 10M17 7 7 17"/>'),
-  alert: svg('<path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17h.01"/>'),
   prev: svg('<path d="m14 6-6 6 6 6"/>'),
   next: svg('<path d="m10 6 6 6-6 6"/>'),
 };
@@ -367,10 +367,6 @@ function renderQuote(raw, R, ctx) {
     html += `<p${l.startsWith('——') ? ' class="q-src"' : ''}>${R.md(l, ctx)}</p>`;
   }
   return html + (ul ? '</ul>' : '');
-}
-
-export function call120Html(tip) {
-  return `<p class="call120"><strong>打 120：</strong><span data-120>${esc(tip.line)}</span>（<span data-hk>${esc(HK)}</span>）</p>`;
 }
 
 function gradeBadge(g) {
@@ -481,7 +477,6 @@ function entryMain(e, R, ctx, D) {
   // 阅读视图
   const r = [];
   r.push(`<section class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read"><h2 class="panel-h">阅读视图</h2>`);
-  if (e.isRed) r.push(call120Html(D.tip));
   r.push(`<section class="card verdict" aria-labelledby="${id}-p"><h2 class="card-h" id="${id}-p">怎么做</h2><div class="plain">${mark(id, '怎么做', R.tree(e.plain, ctx))}</div>`);
   r.push(`<div class="facts3"><div class="cost">${mark(id, '成本', costHtml(e, R, ctx))}</div><div class="fact fact-foot"><span class="fact-k">免责</span><p>${mark(id, '页脚', R.md(e.footer, ctx))}</p></div></div></section>`);
   if (e.experience) r.push(`<section class="card"><h2 class="card-h">家长经验（C）<span class="card-sub">一家人的经历，不是建议</span></h2>${mark(id, '家长经验（C）', R.tree(e.experience, ctx))}</section>`);
@@ -515,8 +510,7 @@ function entryMain(e, R, ctx, D) {
     if (row.from && new RegExp(`\\b${id}\\b`).test(row.from)) rows.push({ lv, li, g, row });
   })));
   parts.push(`<section class="panel" id="panel-triage" role="tabpanel" aria-labelledby="tab-triage"><h2 class="panel-h">TRIAGE.md 速查</h2>
-<div class="alert"><span class="alert-ic">${ICON.alert}</span><div><p class="alert-h">打 120：${esc(D.tip.line)}</p><p>出现危险信号先打 120，别先翻手册。全书的就医分档在<a href="${P}triage.html">去医院速查</a>。</p></div></div>
-${rows.length ? `<p class="panel-lede">去医院速查里「出自」${id} 的 ${rows.length} 行：</p><div class="table-wrap"><table class="t-mini"><thead><tr><th scope="col">分档</th><th scope="col">情况</th><th scope="col">出自</th></tr></thead><tbody>${rows.map((x) => `<tr><td><span class="lv ${LEVEL_CLASS[x.li]}">${esc(x.lv.name)}</span>${x.g.name ? `<span class="lv-g">${esc(x.g.name)}</span>` : ''}</td><td>${R.md(x.row.raw, ctx)}</td><td class="t-from">${R.md(x.row.from, ctx)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="panel-lede">去医院速查里没有「出自」${id} 的行。</p>`}
+${rows.length ? `<p class="panel-lede"><a href="${P}triage.html">去医院速查</a>里「出自」${id} 的 ${rows.length} 行：</p><div class="table-wrap"><table class="t-mini"><thead><tr><th scope="col">分档</th><th scope="col">情况</th><th scope="col">出自</th></tr></thead><tbody>${rows.map((x) => `<tr><td><span class="lv ${LEVEL_CLASS[x.li]}">${esc(x.lv.name)}</span>${x.g.name ? `<span class="lv-g">${esc(x.g.name)}</span>` : ''}</td><td>${R.md(x.row.raw, ctx)}</td><td class="t-from">${R.md(x.row.from, ctx)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="panel-lede"><a href="${P}triage.html">去医院速查</a>里没有「出自」${id} 的行。</p>`}
 </section>`);
 
   // STATUS.md 看板：全书进度 + 这一条在题库里的状态
@@ -677,10 +671,7 @@ export function build({ write = true } = {}) {
   const triage = parseTriage(triageMd);
   const readme = read(path.join(ROOT, 'README.md'));
   const disclaimerMd = read(path.join(ROOT, 'DISCLAIMER.md'));
-  if (!readme.includes(HK)) die(`README.md 里找不到「${HK}」`);
   if (!disclaimerMd.includes('不是医疗建议')) die('DISCLAIMER.md 内容不对');
-  const tip = { line: triage.levels[0].groups[0].rows[0].raw };
-  if (/[*[\]]/.test(tip.line)) die('TRIAGE.md「打 120」第一行里有 Markdown 标记，120 提示要纯文字');
   const version = (read(path.join(ROOT, 'CITATION.cff')).match(/^version:\s*(\S+)/m) || [])[1];
   if (!version) die('CITATION.cff：读不出 version');
 
@@ -697,7 +688,7 @@ export function build({ write = true } = {}) {
     const ok = qs.filter((q) => q.status === '完成').length;
     return `<tr><td>${esc(g.name)}</td><td>${g.stages.map((n) => `<a href="${ctx.prefix}${stageFile(n)}">${n}</a>`).join('、')}</td><td class="num">${ok}</td><td><span class="pill ${ok === qs.length ? 'pill-ok' : 'pill-warn'}">${ok === qs.length ? '已完成' : `完成 ${ok} / ${qs.length}`}</span></td></tr>`;
   }).join('')}</tbody></table></div>`;
-  const D = { reg, entries, byStage, stageNums, triage, tip, version, statusKpis, statusTable };
+  const D = { reg, entries, byStage, stageNums, triage, version, statusKpis, statusTable };
 
   const files = new Map();
   const put = (rel, s) => files.set(rel, s);
@@ -722,7 +713,6 @@ export function build({ write = true } = {}) {
 <p class="cover-sub">${esc(tagline[1])}</p>
 <p class="cover-intro">${esc(tagline[2])}</p>
 </header>
-${call120Html(tip)}
 <form class="search-form" action="search.html" method="get" role="search">
 <label for="home-q">在全书里搜问题、结论或症状</label>
 <div class="search-row"><input id="home-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="比如：发烧 夜里"><button type="submit">搜索</button></div>
@@ -892,7 +882,7 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
       fs.writeFileSync(p, s);
     }
   }
-  return { entries, byId, triage, tip, files, reg };
+  return { entries, byId, triage, files, reg };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

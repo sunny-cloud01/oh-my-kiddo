@@ -207,7 +207,6 @@ img { max-width: 100%; }
 .cost-hard::before { content: "难在哪"; color: var(--primary); }
 .fact-k { color: var(--secondary); }
 .fact p { margin: 0; }
-.call120 { margin: 0 0 var(--gap-lg); padding: 14px var(--gap-lg); border-radius: var(--r-md); background: var(--error-soft); color: var(--on-error-soft); font-weight: 600; line-height: 1.6; }
 .chain { margin-top: var(--section); }
 .sec-h { margin: 0 0 var(--gap-md); font-size: 18px; line-height: 26px; font-weight: 600; }
 .chain .card { padding: var(--gap-lg); }
@@ -225,11 +224,6 @@ img { max-width: 100%; }
 a.url { word-break: break-all; }
 .sources .sep { display: none; } /* 原文分隔用的「；」：编号列表已经分开了，屏上不显示，文字还在 */
 .code { margin: 0; padding: var(--gap-lg); overflow-x: auto; border-radius: var(--r-lg); background: var(--code-bg); color: var(--code-ink); font: 500 12px/1.75 var(--font-mono); white-space: pre; }
-.alert { display: flex; gap: var(--gap-md); margin: 0 0 var(--gap-lg); padding: var(--gap-lg); border-radius: var(--r-lg); background: var(--error-soft); color: var(--on-error-soft); }
-.alert-ic .ic { width: 24px; height: 24px; }
-.alert p { margin: 0; font-size: 13px; line-height: 20px; }
-.alert .alert-h { margin-bottom: 4px; font-size: 14px; font-weight: 600; }
-.alert a { color: inherit; font-weight: 600; }
 .pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-md); margin-top: var(--section); }
 .pager a { display: flex; align-items: center; gap: var(--gap-sm); padding: var(--gap-md) 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 20px; transition: border-color var(--t-state); }
 .pager a:hover { border-color: var(--primary); color: var(--ink); }
