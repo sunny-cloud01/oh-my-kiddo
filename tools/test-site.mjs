@@ -74,7 +74,7 @@ ok(slogan && pageOf('index.html').includes(`<title>Oh My Kiddo：${slogan}</titl
 // 分享卡片：每个正式页面都有 og 标签，图片是绝对地址，图本身存在且是 1280×640。
 for (const rel of ['index.html', 'triage.html', 'about.html', 'search.html', 'stage-01.html', 'q/Q073.html', 'sources.html', 'status.html']) {
   const h = pageOf(rel);
-  ok(h.includes('<meta property="og:image" content="https://sunny-cloud01.github.io/oh-my-kiddo/assets/og.png">'), `${rel}：没有 og:image`);
+  ok(h.includes('<meta property="og:image" content="https://ohmykiddo.xyz/assets/og.png">'), `${rel}：没有 og:image`);
   ok(/<meta property="og:title" content="[^"]+">/.test(h) && /<meta property="og:description" content="[^"]+">/.test(h), `${rel}：og:title / og:description 缺了`);
   ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), `${rel}：没有 twitter:card`);
 }
@@ -82,6 +82,9 @@ for (const rel of ['index.html', 'triage.html', 'about.html', 'search.html', 'st
   const png = fs.readFileSync(path.join(SITE, 'assets', 'og.png'));
   ok(png.readUInt32BE(16) === 1280 && png.readUInt32BE(20) === 640, 'assets/og.png 不是 1280×640');
 }
+// 404 页在任何路径下都会被返回（比如 /q/不存在.html），靠 <base href="/"> 才能找到样式和首页；其他页不能有 <base>。
+ok(pageOf('404.html').includes('<base href="/">'), '404.html：没有 <base href="/">');
+ok(!['index.html', 'q/Q073.html'].some((rel) => pageOf(rel).includes('<base ')), '正式页面不该有 <base>');
 
 let red = 0;
 for (const q of done) {

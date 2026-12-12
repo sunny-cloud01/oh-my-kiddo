@@ -17,7 +17,7 @@ import { ROOT, REG, ENTRIES, lintEntry, EVIDENCE_TYPES, splitSources } from './l
 
 export const REPO_URL = 'https://github.com/sunny-cloud01/oh-my-kiddo';
 // 网站发布地址，分享卡片（og:url、og:image）要用绝对地址。
-export const SITE_URL = 'https://sunny-cloud01.github.io/oh-my-kiddo/';
+export const SITE_URL = 'https://ohmykiddo.xyz/';
 export const OUT = path.join(ROOT, 'site');
 // 不放大急救（2026-12-09 维护者定）：本书是育儿问题集，每页只提示「不是医疗建议、未经医生审核、关键时候听医生的」；
 // 首页、红线条目顶上、条目的「TRIAGE.md 速查」视图都不再放 120 提示框。条目原文和去医院速查里写了「打 120」的照旧逐字上屏。
@@ -592,7 +592,7 @@ ${url ? `<meta property="og:url" content="${SITE_URL}${url === 'index.html' ? ''
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${kind === '404' ? `<base href="${new URL(SITE_URL).pathname}">\n` : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="color-scheme" content="light">
@@ -864,7 +864,7 @@ ${aboutPart('license', '许可', mdSection(readme, '## 许可'))}`;
 <ol class="results" id="results"></ol>`;
   put('search.html', page({ title: '搜索｜Oh My Kiddo', desc: `在全书 ${entries.length} 个问题里搜索，离线，在你的设备上完成。`, body: searchBody, ctx: top, nav: topNav('search'), scripts: ['search-index.js', 'assets/search.js'], url: 'search.html', kind: 'search', D }));
 
-  // 404：Pages 对任何不存在的路径都返回它，链接写相对首页的（网站在项目子路径下，不能用 / 开头）
+  // 404：Pages 对任何不存在的路径都返回它（比如 /q/不存在.html），所以页头加 <base>，让相对链接和样式都从站点根目录算
   put('404.html', page({ title: '找不到这一页｜Oh My Kiddo', desc: '找不到这一页', ctx: top, nav: topNav(''), kind: '404', D, body: `<header class="page-head"><h1>找不到这一页</h1><p>可能是链接写错了。请从<a href="index.html#toc">目录</a>找，或者<a href="search.html">搜索</a>。</p></header>` }));
 
   // 静态资源
