@@ -1,6 +1,6 @@
 # 网站：用 node tools/build-site.mjs 把条目生成静态网站（site/），逐字核对通过后发布到 GitHub Pages。
 #
-# 网址：https://sunny-cloud01.github.io/oh-my-kiddo/ （仓库 Settings → Pages → Source 选的是「GitHub Actions」）。
+# 网址：https://ohmykiddo.xyz/ （仓库 Settings → Pages → Source 选的是「GitHub Actions」）。
 #
 # 第三方 action 都钉在具体提交上（后面注释是对应的版本号），升级时一起改。
 name: 网站

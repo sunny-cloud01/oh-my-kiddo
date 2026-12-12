@@ -4,7 +4,7 @@
 
 <p align="center"><b>0–3 岁有据可查的养娃手册</b><br>孩子半夜发烧、咳到吐、磕了头，每个问题一条结论：怎么做、花多少、证据多硬、原文在哪。</p>
 
-<p align="center"><b><a href="https://sunny-cloud01.github.io/oh-my-kiddo/">在线阅读</a></b> · <a href="https://sunny-cloud01.github.io/oh-my-kiddo/triage.html">去医院速查</a> · <a href="https://sunny-cloud01.github.io/oh-my-kiddo/search.html">搜索</a> · <a href="BOOK.md">合订本</a> · <a href="CONTENTS.md">目录</a></p>
+<p align="center"><b><a href="https://ohmykiddo.xyz/">在线阅读</a></b> · <a href="https://ohmykiddo.xyz/triage.html">去医院速查</a> · <a href="https://ohmykiddo.xyz/search.html">搜索</a> · <a href="BOOK.md">合订本</a> · <a href="CONTENTS.md">目录</a></p>
 
 <p align="center"><img src="assets/miniapp-code.jpg" alt="微信小程序「有据养娃」的小程序码" width="160"><br><sub>微信扫一扫，打开小程序「有据养娃」</sub></p>
 
